@@ -137,7 +137,7 @@ const BROKER_PARTNERS = [
   {
     id: 'exness',
     name: 'Exness',
-    logo: 'images/broker-exness.png',
+    logo: 'images/broker-exness.jpg',
     referralUrl: 'https://one.exness.link/a/DUMMY_EXNESS',
     referralCode: 'NEAT-EX-007',
     supportsCopyTrade: false,
@@ -147,187 +147,97 @@ const BROKER_PARTNERS = [
   {
     id: 'fp-markets',
     name: 'FP Markets',
-    logo: 'images/broker-fp-markets.png',
+    logo: 'images/broker-fp-markets.jpg',
     referralUrl: 'https://www.fpmarkets.com/?pid=DUMMY_FP_MARKETS',
     referralCode: 'NEAT-FP-002',
     supportsCopyTrade: true,
     copyNote: 'Low-latency MT5 execution suited for automated copy allocations.',
     eaCopyLinks: {
-      'gold-buzz-pro': {
-        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_GLISTEN',
-        code: 'FP-GLISTEN-01'
-      },
-      'trend-master': {
-        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_TREND',
-        code: 'FP-TREND-01'
-      },
-      'nexus-grid': {
-        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_NEXUS',
-        code: 'FP-NEXUS-01'
-      },
-      'news-flash-sniper': {
-        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_SNIPER',
-        code: 'FP-SNIPER-01'
-      },
-      'volatility-breakout': {
-        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_BREAKOUT',
-        code: 'FP-BREAKOUT-01'
-      }
+      'gold-buzz-pro': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_GLISTEN', code: 'FP-GLISTEN-01' },
+      'trend-master': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_TREND', code: 'FP-TREND-01' },
+      'nexus-grid': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_NEXUS', code: 'FP-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_SNIPER', code: 'FP-SNIPER-01' },
+      'volatility-breakout': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_BREAKOUT', code: 'FP-BREAKOUT-01' }
     }
   },
   {
     id: 'fusion-markets',
     name: 'Fusion Markets',
-    logo: 'images/broker-fusion-markets.png',
+    logo: 'images/broker-fusion-markets.jpg',
     referralUrl: 'https://fusionmarkets.com/?ref=DUMMY_FUSION',
     referralCode: 'NEAT-FM-006',
     supportsCopyTrade: true,
     copyNote: 'Low-cost trading environment for following master strategies.',
     eaCopyLinks: {
-      'gold-buzz-pro': {
-        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_GLISTEN',
-        code: 'FM-GLISTEN-01'
-      },
-      'trend-master': {
-        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_TREND',
-        code: 'FM-TREND-01'
-      },
-      'nexus-grid': {
-        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_NEXUS',
-        code: 'FM-NEXUS-01'
-      },
-      'news-flash-sniper': {
-        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_SNIPER',
-        code: 'FM-SNIPER-01'
-      },
-      'volatility-breakout': {
-        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_BREAKOUT',
-        code: 'FM-BREAKOUT-01'
-      }
+      'gold-buzz-pro': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_GLISTEN', code: 'FM-GLISTEN-01' },
+      'trend-master': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_TREND', code: 'FM-TREND-01' },
+      'nexus-grid': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_NEXUS', code: 'FM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_SNIPER', code: 'FM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_BREAKOUT', code: 'FM-BREAKOUT-01' }
     }
   },
   {
     id: 'hfm',
     name: 'HFM',
-    logo: 'images/broker-hfm.png',
+    logo: 'images/broker-hfm.jpg',
     referralUrl: 'https://www.hfm.com/?refid=DUMMY_HFM',
     referralCode: 'NEAT-HFM-004',
     supportsCopyTrade: true,
     copyNote: 'Flexible account types with built-in copy trading support.',
     eaCopyLinks: {
-      'gold-buzz-pro': {
-        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_GLISTEN',
-        code: 'HFM-GLISTEN-01'
-      },
-      'trend-master': {
-        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_TREND',
-        code: 'HFM-TREND-01'
-      },
-      'nexus-grid': {
-        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_NEXUS',
-        code: 'HFM-NEXUS-01'
-      },
-      'news-flash-sniper': {
-        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_SNIPER',
-        code: 'HFM-SNIPER-01'
-      },
-      'volatility-breakout': {
-        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_BREAKOUT',
-        code: 'HFM-BREAKOUT-01'
-      }
+      'gold-buzz-pro': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
+      'trend-master': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_TREND', code: 'HFM-TREND-01' },
+      'nexus-grid': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_NEXUS', code: 'HFM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_SNIPER', code: 'HFM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
     }
   },
   {
     id: 'ic-markets',
     name: 'IC Markets',
-    logo: 'images/broker-ic-markets.png',
+    logo: 'images/broker-ic-markets.jpg',
     referralUrl: 'https://icmarkets.com/?camp=DUMMY_IC_MARKETS',
     referralCode: 'NEAT-IC-001',
     supportsCopyTrade: true,
     copyNote: 'Raw ECN spreads and fast execution for social/copy mirroring.',
     eaCopyLinks: {
-      'gold-buzz-pro': {
-        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_GLISTEN',
-        code: 'IC-GLISTEN-01'
-      },
-      'trend-master': {
-        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_TREND',
-        code: 'IC-TREND-01'
-      },
-      'nexus-grid': {
-        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_NEXUS',
-        code: 'IC-NEXUS-01'
-      },
-      'news-flash-sniper': {
-        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_SNIPER',
-        code: 'IC-SNIPER-01'
-      },
-      'volatility-breakout': {
-        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_BREAKOUT',
-        code: 'IC-BREAKOUT-01'
-      }
+      'gold-buzz-pro': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_GLISTEN', code: 'IC-GLISTEN-01' },
+      'trend-master': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_TREND', code: 'IC-TREND-01' },
+      'nexus-grid': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_NEXUS', code: 'IC-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_SNIPER', code: 'IC-SNIPER-01' },
+      'volatility-breakout': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_BREAKOUT', code: 'IC-BREAKOUT-01' }
     }
   },
   {
     id: 'tickmill',
     name: 'Tickmill',
-    logo: 'images/broker-tickmill.png',
+    logo: 'images/broker-tickmill.jpg',
     referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
     referralCode: 'NEAT-TM-003',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.',
     eaCopyLinks: {
-      'gold-buzz-pro': {
-        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_GLISTEN',
-        code: 'TM-GLISTEN-01'
-      },
-      'trend-master': {
-        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_TREND',
-        code: 'TM-TREND-01'
-      },
-      'nexus-grid': {
-        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_NEXUS',
-        code: 'TM-NEXUS-01'
-      },
-      'news-flash-sniper': {
-        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_SNIPER',
-        code: 'TM-SNIPER-01'
-      },
-      'volatility-breakout': {
-        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_BREAKOUT',
-        code: 'TM-BREAKOUT-01'
-      }
+      'gold-buzz-pro': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_GLISTEN', code: 'TM-GLISTEN-01' },
+      'trend-master': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_TREND', code: 'TM-TREND-01' },
+      'nexus-grid': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_NEXUS', code: 'TM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_SNIPER', code: 'TM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_BREAKOUT', code: 'TM-BREAKOUT-01' }
     }
   },
   {
     id: 'xm',
     name: 'XM',
-    logo: 'images/broker-xm.png',
+    logo: 'images/broker-xm.jpg',
     referralUrl: 'https://www.xm.com/?refid=DUMMY_XM',
     referralCode: 'NEAT-XM-005',
     supportsCopyTrade: true,
     copyNote: 'Global accessibility and copy-trade functionality on supported entities.',
     eaCopyLinks: {
-      'gold-buzz-pro': {
-        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_GLISTEN',
-        code: 'XM-GLISTEN-01'
-      },
-      'trend-master': {
-        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_TREND',
-        code: 'XM-TREND-01'
-      },
-      'nexus-grid': {
-        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_NEXUS',
-        code: 'XM-NEXUS-01'
-      },
-      'news-flash-sniper': {
-        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_SNIPER',
-        code: 'XM-SNIPER-01'
-      },
-      'volatility-breakout': {
-        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_BREAKOUT',
-        code: 'XM-BREAKOUT-01'
-      }
+      'gold-buzz-pro': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_GLISTEN', code: 'XM-GLISTEN-01' },
+      'trend-master': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_TREND', code: 'XM-TREND-01' },
+      'nexus-grid': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_NEXUS', code: 'XM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_SNIPER', code: 'XM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_BREAKOUT', code: 'XM-BREAKOUT-01' }
     }
   }
 ];
@@ -337,13 +247,7 @@ function getSortedBrokersAlphabetically() {
 }
 
 let currentSelectedId = null;
-let currentCheckoutState = {
-  productId: null,
-  price: null,
-  tierName: null,
-  paymentId: null,
-  buyerEmail: ''
-};
+let currentCheckoutState = { productId: null, price: null, tierName: null, paymentId: null, buyerEmail: '' };
 
 // Navigation wiring
 const menuBtn = document.getElementById('menu-btn');
@@ -357,12 +261,14 @@ if (menuBtn) {
     backdrop.classList.add('active');
   });
 }
+
 if (closeBtn) {
   closeBtn.addEventListener('click', () => {
     sidebar.classList.remove('open');
     backdrop.classList.remove('active');
   });
 }
+
 if (backdrop) {
   backdrop.addEventListener('click', () => {
     sidebar.classList.remove('open');
@@ -374,12 +280,10 @@ if (backdrop) {
 function initHomeStageObserver() {
   const stages = document.querySelectorAll('#home-section [data-stage]');
   if (!stages.length) return;
-
   if (!('IntersectionObserver' in window)) {
     stages.forEach(st => st.classList.add('is-active-stage'));
     return;
   }
-
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(entry => {
@@ -390,7 +294,6 @@ function initHomeStageObserver() {
     },
     { threshold: 0.25 }
   );
-
   stages.forEach(st => observer.observe(st));
 }
 
@@ -434,7 +337,6 @@ function copyTextToClipboard(text, btnEl) {
       btnEl.innerHTML = orig;
     }, 1800);
   };
-
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(onCopied).catch(() => {
       fallbackCopy(text);
@@ -477,7 +379,6 @@ function initReferralBrokers() {
           </div>
           <h3 class="broker-title">${broker.name}</h3>
         </div>
-
         <div class="broker-links-col">
           <div class="broker-detail-row">
             <span class="broker-field-label">Referral Link</span>
@@ -494,7 +395,6 @@ function initReferralBrokers() {
           </div>
         </div>
       </div>
-
       <form class="broker-claim-form" onsubmit="submitReferralAccountClaim(event, '${broker.id}')">
         <div class="broker-claim-header">
           <h4>Claim Lifetime Referral EA for ${broker.name}</h4>
@@ -529,7 +429,6 @@ function initReferralBrokers() {
 
 async function submitReferralAccountClaim(event, brokerId) {
   event.preventDefault();
-
   const emailInput = document.getElementById(`ref-email-${brokerId}`);
   const accountInput = document.getElementById(`ref-account-${brokerId}`);
   const eaSelect = document.getElementById(`ref-ea-${brokerId}`);
@@ -539,7 +438,6 @@ async function submitReferralAccountClaim(event, brokerId) {
   const email = (emailInput?.value || '').trim();
   const accountNumber = (accountInput?.value || '').trim();
   const productId = eaSelect?.value || '';
-
   if (!email || !accountNumber || !productId) return;
 
   submitBtn.disabled = true;
@@ -552,15 +450,9 @@ async function submitReferralAccountClaim(event, brokerId) {
     const res = await fetch(apiUrl('/api/referral/claim-ea'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        brokerId,
-        email,
-        accountNumber,
-        productId
-      })
+      body: JSON.stringify({ brokerId, email, accountNumber, productId })
     });
     const data = await res.json();
-
     if (res.ok && data.success) {
       statusEl.className = 'broker-claim-status is-success';
       statusEl.innerHTML = `
@@ -593,7 +485,6 @@ function initCopyTradeBrokers() {
         url: `${broker.referralUrl}&ea=${ea.id}`,
         code: `${broker.id.toUpperCase()}-${ea.id.toUpperCase()}`
       };
-
       return `
         <div class="copy-ea-sub-row">
           <div class="copy-ea-sub-meta">
@@ -625,12 +516,10 @@ function initCopyTradeBrokers() {
             </div>
             <h3 class="broker-title">${broker.name}</h3>
           </div>
-
           <div class="broker-links-col">
             <p class="broker-copy-note">${broker.copyNote}</p>
           </div>
         </div>
-
         <div class="copy-ea-subsection">
           <div class="copy-ea-subsection-header">
             <h4>Expert Advisor Copy Links</h4>
@@ -650,7 +539,6 @@ function toggleFilterDrawer(forceOpen) {
   const btn = document.getElementById('filter-toggle-btn');
   const chevron = document.getElementById('filter-chevron');
   if (!drawer || !btn) return;
-
   const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
   drawer.classList.toggle('open', isOpen);
   btn.setAttribute('aria-expanded', String(isOpen));
@@ -662,7 +550,6 @@ function toggleFilterDrawer(forceOpen) {
 function updateActiveFilterBadge() {
   const badge = document.getElementById('active-filter-count');
   if (!badge) return;
-
   const nameQuery = (document.getElementById('filter-name')?.value || '').trim();
   const strategyVal = document.getElementById('filter-strategy')?.value || 'all';
   const pairVal = document.getElementById('filter-pair')?.value || 'all';
@@ -681,7 +568,6 @@ function updateActiveFilterBadge() {
 function initHomeLiveness() {
   const stream = document.getElementById('ea-icon-stream');
   if (!stream) return;
-
   const repeatedIcons = [...EAPRODUCTS, ...EAPRODUCTS, ...EAPRODUCTS];
   stream.innerHTML = repeatedIcons.map(ea => {
     if (ea.live) {
@@ -704,7 +590,6 @@ function initHomeLiveness() {
 function initFooterEAList() {
   const listEl = document.getElementById('footer-ea-list');
   if (!listEl) return;
-
   listEl.innerHTML = EAPRODUCTS.map(ea => {
     if (ea.live) {
       return `
@@ -731,13 +616,11 @@ function showPurchasePulse(amount) {
   const toastEl = document.getElementById('purchase-pulse-toast');
   const toastTextEl = document.getElementById('purchase-pulse-text');
   if (!toastEl || !toastTextEl) return;
-
   const formatted = Number(amount).toFixed(2);
   toastTextEl.textContent = `A purchase of $${formatted} has been made`;
   toastEl.classList.remove('visible');
   void toastEl.offsetWidth;
   toastEl.classList.add('visible');
-
   clearTimeout(showPurchasePulse._timer);
   showPurchasePulse._timer = setTimeout(() => {
     toastEl.classList.remove('visible');
@@ -747,12 +630,10 @@ function showPurchasePulse(amount) {
 function renderProducts(productsToRender) {
   const container = document.getElementById('products-grid-container');
   if (!container) return;
-
   if (productsToRender.length === 0) {
     container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #7E7869; padding: 3rem;">No Expert Advisors match your selected filter criteria.</p>`;
     return;
   }
-
   container.innerHTML = productsToRender.map(ea => {
     if (!ea.live) {
       return `
@@ -778,7 +659,6 @@ function renderProducts(productsToRender) {
         </div>
       `;
     }
-
     return `
       <div class="ea-card" onclick="openProductDetail('${ea.id}')">
         <div class="ea-card-body">
@@ -814,7 +694,6 @@ function filterProducts() {
     const matchesName = ea.name.toLowerCase().includes(nameQuery) || ea.desc.toLowerCase().includes(nameQuery);
     const matchesStrategy = strategyVal === 'all' || ea.strategyType === strategyVal;
     const matchesPair = pairVal === 'all' || ea.pair === pairVal;
-
     let matchesBudget = true;
     if (budgetVal === '0-150') {
       matchesBudget = ea.numericPrice <= 150;
@@ -823,7 +702,6 @@ function filterProducts() {
     } else if (budgetVal === '201-500') {
       matchesBudget = ea.numericPrice > 200 && ea.numericPrice <= 500;
     }
-
     return matchesName && matchesStrategy && matchesPair && matchesBudget;
   });
 
@@ -850,11 +728,9 @@ function openProductDetail(eaId) {
     badgeEl.className = 'ea-badge-pill detail-xau-tag';
     badgeEl.innerHTML = `<i class="fa-solid fa-coins"></i> ${ea.pair} · ${ea.badge}`;
   }
-
   document.getElementById('detail-img').src = ea.img;
   document.getElementById('detail-title').innerText = ea.name;
   document.getElementById('detail-desc').innerText = ea.desc;
-
   document.getElementById('metric-gain').innerText = ea.gain;
   document.getElementById('metric-pf').innerText = ea.pf;
   document.getElementById('metric-dd').innerText = ea.dd;
@@ -973,15 +849,11 @@ function openCheckout(productId, price, tierName) {
       },
       createOrder: function(data, actions) {
         return actions.order.create({
-          purchase_units: [{
-            amount: { value: price },
-            description: `${ea.name} (${tierName})`
-          }]
+          purchase_units: [{ amount: { value: price }, description: `${ea.name} (${tierName})` }]
         });
       },
       onApprove: function(data) {
         const buyerEmail = currentCheckoutState.buyerEmail || getValidatedBuyerEmail() || '';
-
         document.getElementById('checkout-email-group').classList.add('hidden');
         document.getElementById('payment-method-selector').classList.add('hidden');
         document.getElementById('paypal-panel').classList.add('hidden');
@@ -991,36 +863,31 @@ function openCheckout(productId, price, tierName) {
         return fetch(apiUrl('/api/verify-order'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            orderID: data.orderID,
-            productId,
-            tierName,
-            buyerEmail
-          })
+          body: JSON.stringify({ orderID: data.orderID, productId, tierName, buyerEmail })
         })
-          .then(res => res.json())
-          .then(result => {
-            document.getElementById('loading-spinner').classList.add('hidden');
-            if (result.success) {
-              showPurchasePulse(price);
-              document.getElementById('display-license-key').innerText = result.licenseKey;
-              document.getElementById('final-download-btn').href = apiUrl(`/api/download/${result.downloadToken}`);
-              document.getElementById('download-box').classList.remove('hidden');
-            } else {
-              alert('Payment verification failed: ' + result.message);
-              document.getElementById('checkout-email-group').classList.remove('hidden');
-              document.getElementById('payment-method-selector').classList.remove('hidden');
-              document.getElementById('paypal-panel').classList.remove('hidden');
-            }
-          })
-          .catch(err => {
-            console.error(err);
-            document.getElementById('loading-spinner').classList.add('hidden');
-            alert('An error occurred while verifying the order.');
+        .then(res => res.json())
+        .then(result => {
+          document.getElementById('loading-spinner').classList.add('hidden');
+          if (result.success) {
+            showPurchasePulse(price);
+            document.getElementById('display-license-key').innerText = result.licenseKey;
+            document.getElementById('final-download-btn').href = apiUrl(`/api/download/${result.downloadToken}`);
+            document.getElementById('download-box').classList.remove('hidden');
+          } else {
+            alert('Payment verification failed: ' + result.message);
             document.getElementById('checkout-email-group').classList.remove('hidden');
             document.getElementById('payment-method-selector').classList.remove('hidden');
             document.getElementById('paypal-panel').classList.remove('hidden');
-          });
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          document.getElementById('loading-spinner').classList.add('hidden');
+          alert('An error occurred while verifying the order.');
+          document.getElementById('checkout-email-group').classList.remove('hidden');
+          document.getElementById('payment-method-selector').classList.remove('hidden');
+          document.getElementById('paypal-panel').classList.remove('hidden');
+        });
       }
     }).render('#paypal-button-container');
   } else {
@@ -1046,7 +913,6 @@ async function startNowPaymentsCheckout() {
       body: JSON.stringify({ productId, price, tierName, payCurrency, buyerEmail })
     });
     const data = await res.json();
-
     if (!data.success) {
       alert(data.message || 'Could not create NOWPayments invoice.');
       return;
@@ -1089,7 +955,6 @@ async function checkNowPaymentsStatus() {
       tierName: tierName || 'License',
       buyerEmail: buyerEmail || ''
     });
-
     const res = await fetch(apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`));
     const data = await res.json();
 
@@ -1142,5 +1007,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (filterToggleBtn) {
     filterToggleBtn.addEventListener('click', () => toggleFilterDrawer());
   }
+
   updateActiveFilterBadge();
 });
