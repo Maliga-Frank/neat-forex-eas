@@ -132,6 +132,210 @@ const EAPRODUCTS = [
   }
 ];
 
+// Arranged alphabetically (Exness excluded from Copy Trading)
+const BROKER_PARTNERS = [
+  {
+    id: 'exness',
+    name: 'Exness',
+    logo: 'images/broker-exness.png',
+    referralUrl: 'https://one.exness.link/a/DUMMY_EXNESS',
+    referralCode: 'NEAT-EX-007',
+    supportsCopyTrade: false,
+    copyNote: '',
+    eaCopyLinks: {}
+  },
+  {
+    id: 'fp-markets',
+    name: 'FP Markets',
+    logo: 'images/broker-fp-markets.png',
+    referralUrl: 'https://www.fpmarkets.com/?pid=DUMMY_FP_MARKETS',
+    referralCode: 'NEAT-FP-002',
+    supportsCopyTrade: true,
+    copyNote: 'Low-latency MT5 execution suited for automated copy allocations.',
+    eaCopyLinks: {
+      'gold-buzz-pro': {
+        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_GLISTEN',
+        code: 'FP-GLISTEN-01'
+      },
+      'trend-master': {
+        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_TREND',
+        code: 'FP-TREND-01'
+      },
+      'nexus-grid': {
+        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_NEXUS',
+        code: 'FP-NEXUS-01'
+      },
+      'news-flash-sniper': {
+        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_SNIPER',
+        code: 'FP-SNIPER-01'
+      },
+      'volatility-breakout': {
+        url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_BREAKOUT',
+        code: 'FP-BREAKOUT-01'
+      }
+    }
+  },
+  {
+    id: 'fusion-markets',
+    name: 'Fusion Markets',
+    logo: 'images/broker-fusion-markets.png',
+    referralUrl: 'https://fusionmarkets.com/?ref=DUMMY_FUSION',
+    referralCode: 'NEAT-FM-006',
+    supportsCopyTrade: true,
+    copyNote: 'Low-cost trading environment for following master strategies.',
+    eaCopyLinks: {
+      'gold-buzz-pro': {
+        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_GLISTEN',
+        code: 'FM-GLISTEN-01'
+      },
+      'trend-master': {
+        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_TREND',
+        code: 'FM-TREND-01'
+      },
+      'nexus-grid': {
+        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_NEXUS',
+        code: 'FM-NEXUS-01'
+      },
+      'news-flash-sniper': {
+        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_SNIPER',
+        code: 'FM-SNIPER-01'
+      },
+      'volatility-breakout': {
+        url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_BREAKOUT',
+        code: 'FM-BREAKOUT-01'
+      }
+    }
+  },
+  {
+    id: 'hfm',
+    name: 'HFM',
+    logo: 'images/broker-hfm.png',
+    referralUrl: 'https://www.hfm.com/?refid=DUMMY_HFM',
+    referralCode: 'NEAT-HFM-004',
+    supportsCopyTrade: true,
+    copyNote: 'Flexible account types with built-in copy trading support.',
+    eaCopyLinks: {
+      'gold-buzz-pro': {
+        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_GLISTEN',
+        code: 'HFM-GLISTEN-01'
+      },
+      'trend-master': {
+        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_TREND',
+        code: 'HFM-TREND-01'
+      },
+      'nexus-grid': {
+        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_NEXUS',
+        code: 'HFM-NEXUS-01'
+      },
+      'news-flash-sniper': {
+        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_SNIPER',
+        code: 'HFM-SNIPER-01'
+      },
+      'volatility-breakout': {
+        url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_BREAKOUT',
+        code: 'HFM-BREAKOUT-01'
+      }
+    }
+  },
+  {
+    id: 'ic-markets',
+    name: 'IC Markets',
+    logo: 'images/broker-ic-markets.png',
+    referralUrl: 'https://icmarkets.com/?camp=DUMMY_IC_MARKETS',
+    referralCode: 'NEAT-IC-001',
+    supportsCopyTrade: true,
+    copyNote: 'Raw ECN spreads and fast execution for social/copy mirroring.',
+    eaCopyLinks: {
+      'gold-buzz-pro': {
+        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_GLISTEN',
+        code: 'IC-GLISTEN-01'
+      },
+      'trend-master': {
+        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_TREND',
+        code: 'IC-TREND-01'
+      },
+      'nexus-grid': {
+        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_NEXUS',
+        code: 'IC-NEXUS-01'
+      },
+      'news-flash-sniper': {
+        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_SNIPER',
+        code: 'IC-SNIPER-01'
+      },
+      'volatility-breakout': {
+        url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_BREAKOUT',
+        code: 'IC-BREAKOUT-01'
+      }
+    }
+  },
+  {
+    id: 'tickmill',
+    name: 'Tickmill',
+    logo: 'images/broker-tickmill.png',
+    referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
+    referralCode: 'NEAT-TM-003',
+    supportsCopyTrade: true,
+    copyNote: 'Competitive commission structure and tight spreads on major pairs.',
+    eaCopyLinks: {
+      'gold-buzz-pro': {
+        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_GLISTEN',
+        code: 'TM-GLISTEN-01'
+      },
+      'trend-master': {
+        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_TREND',
+        code: 'TM-TREND-01'
+      },
+      'nexus-grid': {
+        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_NEXUS',
+        code: 'TM-NEXUS-01'
+      },
+      'news-flash-sniper': {
+        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_SNIPER',
+        code: 'TM-SNIPER-01'
+      },
+      'volatility-breakout': {
+        url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_BREAKOUT',
+        code: 'TM-BREAKOUT-01'
+      }
+    }
+  },
+  {
+    id: 'xm',
+    name: 'XM',
+    logo: 'images/broker-xm.png',
+    referralUrl: 'https://www.xm.com/?refid=DUMMY_XM',
+    referralCode: 'NEAT-XM-005',
+    supportsCopyTrade: true,
+    copyNote: 'Global accessibility and copy-trade functionality on supported entities.',
+    eaCopyLinks: {
+      'gold-buzz-pro': {
+        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_GLISTEN',
+        code: 'XM-GLISTEN-01'
+      },
+      'trend-master': {
+        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_TREND',
+        code: 'XM-TREND-01'
+      },
+      'nexus-grid': {
+        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_NEXUS',
+        code: 'XM-NEXUS-01'
+      },
+      'news-flash-sniper': {
+        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_SNIPER',
+        code: 'XM-SNIPER-01'
+      },
+      'volatility-breakout': {
+        url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_BREAKOUT',
+        code: 'XM-BREAKOUT-01'
+      }
+    }
+  }
+];
+
+function getSortedBrokersAlphabetically() {
+  return [...BROKER_PARTNERS].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 let currentSelectedId = null;
 let currentCheckoutState = {
   productId: null,
@@ -167,12 +371,39 @@ if (backdrop) {
   });
 }
 
+function initHomeStageObserver() {
+  const stages = document.querySelectorAll('#home-section [data-stage]');
+  if (!stages.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    stages.forEach(st => st.classList.add('is-active-stage'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-active-stage');
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  stages.forEach(st => observer.observe(st));
+}
+
 function showSection(sectionId) {
   document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
   const target = document.getElementById(sectionId);
   if (target) {
     target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (sectionId === 'home-section') {
+      const firstStage = document.querySelector('#home-section [data-stage]');
+      if (firstStage) firstStage.classList.add('is-active-stage');
+    }
   }
   document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
     if (link.getAttribute('data-target') === sectionId) {
@@ -192,6 +423,227 @@ document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
     if (target) showSection(target);
   });
 });
+
+function copyTextToClipboard(text, btnEl) {
+  if (!text) return;
+  const onCopied = () => {
+    if (!btnEl) return;
+    const orig = btnEl.innerHTML;
+    btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+    setTimeout(() => {
+      btnEl.innerHTML = orig;
+    }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+      fallbackCopy(text);
+      onCopied();
+    });
+  } else {
+    fallbackCopy(text);
+    onCopied();
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+function initReferralBrokers() {
+  const container = document.getElementById('referral-brokers-list');
+  if (!container) return;
+
+  const eaOptionsHtml = EAPRODUCTS.map(ea =>
+    `<option value="${ea.id}" ${ea.live ? '' : 'disabled'}>${ea.name}${ea.live ? ` (${ea.pair})` : ' (Coming Soon)'}</option>`
+  ).join('');
+
+  const brokersSorted = getSortedBrokersAlphabetically();
+
+  container.innerHTML = brokersSorted.map(broker => `
+    <div class="broker-row-card" id="ref-broker-${broker.id}">
+      <div class="broker-row-top">
+        <div class="broker-logo-col">
+          <div class="broker-logo-frame">
+            <img src="${broker.logo}" alt="${broker.name} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
+          </div>
+          <h3 class="broker-title">${broker.name}</h3>
+        </div>
+
+        <div class="broker-links-col">
+          <div class="broker-detail-row">
+            <span class="broker-field-label">Referral Link</span>
+            <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-clickable-link">${broker.referralUrl}</a>
+          </div>
+          <div class="broker-detail-row">
+            <span class="broker-field-label">Referral Code</span>
+            <div class="broker-code-inline">
+              <code class="broker-code-val">${broker.referralCode}</code>
+              <button type="button" class="btn demo broker-copy-btn" onclick="copyTextToClipboard('${broker.referralCode}', this)">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="broker-claim-form" onsubmit="submitReferralAccountClaim(event, '${broker.id}')">
+        <div class="broker-claim-header">
+          <h4>Claim Lifetime Referral EA for ${broker.name}</h4>
+          <span>1 Account Number = 1 Lifetime EA (Updates Included)</span>
+        </div>
+        <div class="broker-claim-grid">
+          <div class="filter-group">
+            <label for="ref-email-${broker.id}">Your Email Address</label>
+            <input type="email" id="ref-email-${broker.id}" placeholder="you@example.com" required>
+          </div>
+          <div class="filter-group">
+            <label for="ref-account-${broker.id}">${broker.name} Account Number</label>
+            <input type="text" id="ref-account-${broker.id}" placeholder="e.g. 8849201" required>
+          </div>
+          <div class="filter-group">
+            <label for="ref-ea-${broker.id}">Select EA for This Account</label>
+            <select id="ref-ea-${broker.id}" required>
+              ${eaOptionsHtml}
+            </select>
+          </div>
+          <div class="broker-claim-submit-wrap">
+            <button type="submit" id="ref-submit-${broker.id}" class="btn buy broker-submit-btn">
+              <i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA
+            </button>
+          </div>
+        </div>
+        <div id="ref-status-${broker.id}" class="broker-claim-status hidden" aria-live="polite"></div>
+      </form>
+    </div>
+  `).join('');
+}
+
+async function submitReferralAccountClaim(event, brokerId) {
+  event.preventDefault();
+
+  const emailInput = document.getElementById(`ref-email-${brokerId}`);
+  const accountInput = document.getElementById(`ref-account-${brokerId}`);
+  const eaSelect = document.getElementById(`ref-ea-${brokerId}`);
+  const submitBtn = document.getElementById(`ref-submit-${brokerId}`);
+  const statusEl = document.getElementById(`ref-status-${brokerId}`);
+
+  const email = (emailInput?.value || '').trim();
+  const accountNumber = (accountInput?.value || '').trim();
+  const productId = eaSelect?.value || '';
+
+  if (!email || !accountNumber || !productId) return;
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking Referral...';
+  statusEl.className = 'broker-claim-status is-pending';
+  statusEl.textContent = 'Verifying referral registration with AWS Lambda...';
+  statusEl.classList.remove('hidden');
+
+  try {
+    const res = await fetch(apiUrl('/api/referral/claim-ea'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        brokerId,
+        email,
+        accountNumber,
+        productId
+      })
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      statusEl.className = 'broker-claim-status is-success';
+      statusEl.innerHTML = `
+        <span>${data.message || 'Referral verified! Your EA has been sent to your email.'}</span>
+        ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
+      `;
+    } else {
+      statusEl.className = 'broker-claim-status is-error';
+      statusEl.textContent = data.message || 'Unable to verify referral account.';
+    }
+  } catch (err) {
+    console.error(err);
+    statusEl.className = 'broker-claim-status is-error';
+    statusEl.textContent = 'Network error while verifying your referral account.';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA';
+  }
+}
+
+function initCopyTradeBrokers() {
+  const container = document.getElementById('copy-trade-brokers-list');
+  if (!container) return;
+
+  const copyBrokers = getSortedBrokersAlphabetically().filter(b => b.supportsCopyTrade);
+
+  container.innerHTML = copyBrokers.map(broker => {
+    const eaSubRowsHtml = EAPRODUCTS.map(ea => {
+      const linkInfo = (broker.eaCopyLinks && broker.eaCopyLinks[ea.id]) || {
+        url: `${broker.referralUrl}&ea=${ea.id}`,
+        code: `${broker.id.toUpperCase()}-${ea.id.toUpperCase()}`
+      };
+
+      return `
+        <div class="copy-ea-sub-row">
+          <div class="copy-ea-sub-meta">
+            <span class="copy-ea-sub-name">${ea.name}</span>
+            <span class="copy-ea-sub-pair">${ea.pair} · ${ea.live ? 'Live' : 'Coming Soon'}</span>
+          </div>
+          <div class="copy-ea-sub-actions">
+            <a href="${linkInfo.url}" target="_blank" rel="noopener noreferrer" class="broker-clickable-link copy-ea-sub-link">
+              ${linkInfo.url}
+            </a>
+            <div class="broker-code-inline">
+              <code class="broker-code-val">${linkInfo.code}</code>
+              <button type="button" class="btn demo broker-copy-btn" onclick="copyTextToClipboard('${linkInfo.code}', this)">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="broker-row-card" id="copy-broker-${broker.id}">
+        <div class="broker-row-top">
+          <div class="broker-logo-col">
+            <div class="broker-logo-frame">
+              <img src="${broker.logo}" alt="${broker.name} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+              <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
+            </div>
+            <h3 class="broker-title">${broker.name}</h3>
+          </div>
+
+          <div class="broker-links-col">
+            <p class="broker-copy-note">${broker.copyNote}</p>
+          </div>
+        </div>
+
+        <div class="copy-ea-subsection">
+          <div class="copy-ea-subsection-header">
+            <h4>Expert Advisor Copy Links</h4>
+            <span>Select an EA link below to follow on ${broker.name}</span>
+          </div>
+          <div class="copy-ea-sub-list">
+            ${eaSubRowsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 
 function toggleFilterDrawer(forceOpen) {
   const drawer = document.getElementById('filter-drawer');
@@ -681,6 +1133,9 @@ function closeCheckout() {
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts(EAPRODUCTS);
   initHomeLiveness();
+  initHomeStageObserver();
+  initReferralBrokers();
+  initCopyTradeBrokers();
   initFooterEAList();
 
   const filterToggleBtn = document.getElementById('filter-toggle-btn');
