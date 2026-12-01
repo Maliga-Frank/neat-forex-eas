@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neat Forex EAs | Institutional Expert Advisors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -11,28 +14,25 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="nav-left">
+      <div class="logo" onclick="showSection('home-section')">Neat Forex EAs</div>
+    </div>
+    <div class="nav-right">
       <button id="menu-btn" class="menu-btn" aria-label="Open Navigation">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <div class="logo" onclick="showSection('home-section')">Neat Forex EAs</div>
     </div>
-    <nav class="desktop-nav">
-      <a href="#" class="nav-link active" data-target="home-section">Home</a>
-      <a href="#" class="nav-link" data-target="products-section">Expert Advisors</a>
-      <a href="#" class="nav-link" data-target="contact-section">Support</a>
-    </nav>
   </header>
 
   <!-- Sidebar Drawer -->
   <div id="sidebar" class="sidebar">
     <div class="sidebar-header">
-      <h3>Neat Forex EAs Menu</h3>
+      <h3>Neat Forex EAs</h3>
       <button id="close-btn" class="close-btn">&times;</button>
     </div>
     <ul class="sidebar-links">
-      <li><a href="#" class="sidebar-link active" data-target="home-section"><i class="fa-solid fa-house"></i> Home</a></li>
-      <li><a href="#" class="sidebar-link" data-target="products-section"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
-      <li><a href="#" class="sidebar-link" data-target="contact-section"><i class="fa-solid fa-headset"></i> Support</a></li>
+      <li><a href="#home-section" class="sidebar-link active" data-target="home-section"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#products-section" class="sidebar-link" data-target="products-section"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
+      <li><a href="#contact-section" class="sidebar-link" data-target="contact-section"><i class="fa-solid fa-headset"></i> Support</a></li>
     </ul>
     <div class="sidebar-support-note">
       <i class="fa-solid fa-envelope"></i>
@@ -51,8 +51,9 @@
   <main class="main-container">
 
     <!-- HOME SECTION -->
-    <section id="home-section" class="content-section active">
+    <section id="home-section" class="content-section section-home active">
       <div class="hero">
+        <span class="editorial-kicker">MT5 Algorithmic Suite</span>
         <h1>Algorithmic Precision for Traders</h1>
         <p class="subtitle">Deploy institutional-grade MetaTrader 5 Expert Advisors engineered for maximum edge, strict risk control, and flawless automated execution.</p>
       </div>
@@ -75,6 +76,7 @@
             <img src="images/service-execution.jpg" alt="MT5 Algorithms">
           </div>
           <div class="service-row-text">
+            <span class="row-index-mono">01 / EXECUTION</span>
             <h3>Native MQL5 Execution</h3>
             <p>Built directly for MetaTrader 5 with microsecond execution speeds, zero slippage tolerances, and built-in 5-device server licensing protection.</p>
           </div>
@@ -85,6 +87,7 @@
             <img src="images/service-automation.jpg" alt="Strategy Development">
           </div>
           <div class="service-row-text">
+            <span class="row-index-mono">02 / AUTOMATION</span>
             <h3>Custom Strategy Automation</h3>
             <p>Turn your manual trading rules into a robust, backtested, and fully automated Expert Advisor built by professional MQL5 programmers.</p>
           </div>
@@ -95,6 +98,7 @@
             <img src="images/service-risk.jpg" alt="Risk Controls">
           </div>
           <div class="service-row-text">
+            <span class="row-index-mono">03 / RISK PROTOCOL</span>
             <h3>Advanced Risk Protocols</h3>
             <p>Every algorithm features automated spread filters, news event breakers, and dynamic compound lot-scaling to protect capital during high-impact market shifts.</p>
           </div>
@@ -103,13 +107,14 @@
     </section>
 
     <!-- EXPERT ADVISORS / PRODUCTS SECTION -->
-    <section id="products-section" class="content-section">
+    <section id="products-section" class="content-section section-products">
       <div class="hero">
+        <span class="editorial-kicker">Available Systems</span>
         <h1>Expert Advisor Fleet</h1>
         <p class="subtitle">Filter our institutional algorithms by name, asset pair, MQL5 strategy type (Hedging, Martingale, Averaging), or budget range.</p>
       </div>
 
-      <!-- Collapsible Filter Drawer (Whop-style toggle) -->
+      <!-- Collapsible Filter Drawer -->
       <div class="filter-toolbar">
         <button type="button" id="filter-toggle-btn" class="filter-toggle-btn" aria-expanded="false" aria-controls="filter-drawer">
           <i class="fa-solid fa-sliders"></i>
@@ -124,7 +129,7 @@
         <div class="filter-bar">
           <div class="filter-group">
             <label for="filter-name">Search by Name</label>
-            <input type="text" id="filter-name" placeholder="e.g. Glisten, Trend..." oninput="filterProducts()">
+            <input type="text" id="filter-name" placeholder="e.g. Glisten Bars, Trend..." oninput="filterProducts()">
           </div>
           <div class="filter-group">
             <label for="filter-strategy">Strategy Type</label>
@@ -165,21 +170,21 @@
       </div>
     </section>
 
-    <!-- INDIVIDUAL EA SHOWCASE PAGE -->
-    <section id="product-detail-section" class="content-section">
+    <!-- INDIVIDUAL EA SHOWCASE PAGE (Matched to XAUUSD tag blue) -->
+    <section id="product-detail-section" class="content-section section-detail">
       <button class="back-btn" onclick="showSection('products-section')"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</button>
 
       <div class="strategy-rules-container-full">
         <div class="detail-top-header">
-          <span id="detail-badge" class="ea-badge-pill" style="position: static; display: inline-block;">Flagship</span>
+          <span id="detail-badge" class="ea-badge-pill detail-xau-tag">XAUUSD · Live · Best Seller</span>
         </div>
         <div class="detail-inline-pic-wrap">
           <img id="detail-img" src="" alt="EA Showcase Image">
         </div>
         <h2 id="detail-title">EA Title</h2>
-        <p id="detail-desc" style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">Detailed description...</p>
+        <p id="detail-desc" class="detail-lead-desc">Detailed description...</p>
 
-        <h3 style="font-size: 1rem; color: #38bdf8; font-weight: 700; margin-bottom: 0.75rem;"><i class="fa-solid fa-list-check"></i> Strategy Rules & Characteristics</h3>
+        <h3 class="detail-sub-heading"><i class="fa-solid fa-list-check"></i> Strategy Rules &amp; Characteristics</h3>
         <div class="floating-rules-grid" id="characteristics-container">
           <!-- Populated dynamically -->
         </div>
@@ -188,8 +193,8 @@
       <div class="showcase-bottom-row-two">
         <div class="showcase-sub-box">
           <div class="sub-box-header">
-            <h3><i class="fa-solid fa-shield-halved" style="color: #34d399;"></i> License & Purchase</h3>
-            <p>Instant download, email receipt & 5-device key.</p>
+            <h3><i class="fa-solid fa-shield-halved"></i> License &amp; Purchase</h3>
+            <p>Instant download, email receipt &amp; 5-device key.</p>
           </div>
           <div class="pricing-options-stack" id="pricing-options-stack">
             <!-- Populated dynamically -->
@@ -204,7 +209,7 @@
           <div class="metrics-mini-grid">
             <div class="metric-mini-item">
               <div class="metric-mini-label">Gain</div>
-              <div class="metric-mini-val" id="metric-gain">+342%</div>
+              <div class="metric-mini-val" id="metric-gain">+342.8%</div>
             </div>
             <div class="metric-mini-item">
               <div class="metric-mini-label">Profit Factor</div>
@@ -229,8 +234,8 @@
       </div>
 
       <div class="youtube-sliding-section">
-        <h3 style="font-size: 1.05rem; font-weight: 700; color: #38bdf8;"><i class="fa-brands fa-youtube" style="color: #ef4444;"></i> Historical Backtest & Strategy Videos</h3>
-        <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 0.2rem;">Scroll horizontally to watch backtest executions and setup walkthroughs.</p>
+        <h3><i class="fa-brands fa-youtube"></i> Historical Backtest &amp; Strategy Videos</h3>
+        <p class="sub-box-caption">Scroll horizontally to watch backtest executions and setup walkthroughs.</p>
 
         <div class="videos-horizontal-strip">
           <div class="video-thumb-card">
@@ -262,8 +267,9 @@
     </section>
 
     <!-- SUPPORT & EMAIL SECTION -->
-    <section id="contact-section" class="content-section">
-      <div class="hero" style="border-left-color: #34d399;">
+    <section id="contact-section" class="content-section section-support">
+      <div class="hero">
+        <span class="editorial-kicker">Client Desk</span>
         <h1>Support Desk</h1>
         <p class="subtitle">Reach our team directly via live chat or support email for licensing, setup, and custom EA inquiries.</p>
       </div>
@@ -274,7 +280,7 @@
             <i class="fa-solid fa-envelope-open-text"></i>
             <div>
               <h3>Support Email</h3>
-              <p>Direct ticket & licensing assistance</p>
+              <p>Direct ticket &amp; licensing assistance</p>
             </div>
           </div>
           <a href="mailto:support@maliga-frank.github.io" class="support-email-link">support@maliga-frank.github.io</a>
@@ -308,7 +314,7 @@
         <h2>Terms of Service</h2>
         <div class="policy-date">Last updated: November 2026</div>
         <p>By downloading, purchasing, or activating any Neat Forex EAs Expert Advisor, you agree to comply with our institutional licensing and risk disclosure terms.</p>
-        <h3>1. License & Device Limit</h3>
+        <h3>1. License &amp; Device Limit</h3>
         <p>Each license grants activation rights for up to 5 distinct MetaTrader 5 accounts or hardware devices as verified by our automated licensing server upon startup.</p>
         <h3>2. Financial Risk Warning</h3>
         <p>Trading leveraged financial instruments involves substantial risk of loss. Past algorithmic performance does not guarantee future results.</p>
@@ -329,7 +335,7 @@
     <!-- REFUND POLICY SECTION -->
     <section id="refund-section" class="content-section">
       <div class="policy-card-white">
-        <h2>Refund & License Policy</h2>
+        <h2>Refund &amp; License Policy</h2>
         <div class="policy-date">Last updated: November 2026</div>
         <p>Due to the instantaneous digital delivery of compiled MQL5 binaries (.ex5) and license keys, all sales are final.</p>
         <h3>1. Free Trial Evaluation</h3>
@@ -371,10 +377,10 @@
       <div class="footer-col">
         <h4>Store Policies</h4>
         <ul class="footer-links">
-          <li><a href="#" data-target="terms-section" class="footer-nav-link">Terms of Service</a></li>
-          <li><a href="#" data-target="privacy-section" class="footer-nav-link">Privacy Policy</a></li>
-          <li><a href="#" data-target="refund-section" class="footer-nav-link">Refund Policy</a></li>
-          <li><a href="#" data-target="contact-section" class="footer-nav-link">Support</a></li>
+          <li><a href="#terms-section" data-target="terms-section" class="footer-nav-link">Terms of Service</a></li>
+          <li><a href="#privacy-section" data-target="privacy-section" class="footer-nav-link">Privacy Policy</a></li>
+          <li><a href="#refund-section" data-target="refund-section" class="footer-nav-link">Refund Policy</a></li>
+          <li><a href="#contact-section" data-target="contact-section" class="footer-nav-link">Support</a></li>
         </ul>
       </div>
     </div>
@@ -387,7 +393,7 @@
   <div id="checkout-modal" class="modal">
     <div class="modal-box">
       <span class="close-modal" onclick="closeCheckout()">&times;</span>
-      <h3 id="modal-product-title" style="color: #f8fafc; font-size: 1.25rem; font-weight: 700;">Secure Checkout</h3>
+      <h3 id="modal-product-title">Secure Checkout</h3>
       <div id="modal-product-price" class="modal-price-display"></div>
 
       <!-- Buyer Email Input for AWS SES Delivery -->
@@ -408,7 +414,7 @@
 
       <div id="loading-spinner" class="hidden">
         <div class="spinner"></div>
-        <p id="loading-status-text" style="color: #94a3b8; font-size: 0.9rem;">Verifying payment &amp; sending license email...</p>
+        <p id="loading-status-text" class="loading-status-copy">Verifying payment &amp; sending license email...</p>
       </div>
 
       <!-- PayPal / PayPal Card Panel -->
@@ -453,12 +459,12 @@
       </div>
 
       <div id="download-box" class="hidden">
-        <h4 style="color: #34d399; margin-bottom: 0.5rem;">🎉 Payment Successful!</h4>
-        <p style="color: #94a3b8; font-size: 0.88rem;">Your 5-Device License Key (also sent to your email):</p>
+        <h4 class="success-heading">Payment Successful!</h4>
+        <p class="license-helper-text">Your 5-Device License Key (also sent to your email):</p>
         <div class="license-box-code">
           <code id="display-license-key">NF-XXXX-XXXX</code>
         </div>
-        <a id="final-download-btn" href="#" class="btn buy" style="width: 100%; margin-top: 0.5rem;"><i class="fa-solid fa-download"></i> Download .ex5 File Now</a>
+        <a id="final-download-btn" href="#" class="btn buy full-width-btn"><i class="fa-solid fa-download"></i> Download .ex5 File Now</a>
       </div>
     </div>
   </div>
