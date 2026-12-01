@@ -32,6 +32,9 @@
     <ul class="sidebar-links">
       <li><a href="#home-section" class="sidebar-link active" data-target="home-section"><i class="fa-solid fa-house"></i> Home</a></li>
       <li><a href="#products-section" class="sidebar-link" data-target="products-section"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
+      <li><a href="#referrals-section" class="sidebar-link" data-target="referrals-section"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
+      <li><a href="#copy-trading-section" class="sidebar-link" data-target="copy-trading-section"><i class="fa-solid fa-copy"></i> Copy Trading</a></li>
+      <li><a href="#knowledge-hub-section" class="sidebar-link" data-target="knowledge-hub-section"><i class="fa-solid fa-book-open"></i> Knowledge Hub</a></li>
       <li><a href="#contact-section" class="sidebar-link" data-target="contact-section"><i class="fa-solid fa-headset"></i> Support</a></li>
     </ul>
     <div class="sidebar-support-note">
@@ -50,64 +53,113 @@
   <!-- Main Container -->
   <main class="main-container">
 
-    <!-- HOME SECTION -->
+    <!-- HOME SECTION (Full-page spacious floating chapters with distinct shades) -->
     <section id="home-section" class="content-section section-home active">
-      <div class="hero">
-        <span class="editorial-kicker">MT5 Algorithmic Suite</span>
-        <h1>Algorithmic Precision for Traders</h1>
-        <p class="subtitle">Deploy institutional-grade MetaTrader 5 Expert Advisors engineered for maximum edge, strict risk control, and flawless automated execution.</p>
-      </div>
+      <div class="home-fullpage-stack">
 
-      <!-- Liveness Strip: Drifting EA Icon Thumbnails with Edge Fade -->
-      <div class="ea-liveness-strip" aria-label="Live EA activity strip">
-        <div class="ea-liveness-label">
-          <i class="fa-solid fa-wave-square"></i> Fleet Activity
-        </div>
-        <div class="ea-liveness-viewport">
-          <div id="ea-icon-stream" class="ea-icon-stream">
-            <!-- Populated dynamically via JS -->
-          </div>
-        </div>
-      </div>
-
-      <div class="services-flow">
-        <div class="service-row-card">
-          <div class="service-row-img">
-            <img src="images/service-execution.jpg" alt="MT5 Algorithms">
-          </div>
-          <div class="service-row-text">
-            <span class="row-index-mono">01 / EXECUTION</span>
-            <h3>Native MQL5 Execution</h3>
-            <p>Built directly for MetaTrader 5 with microsecond execution speeds, zero slippage tolerances, and built-in 5-device server licensing protection.</p>
+        <!-- 1. Intro & Expanded Services -->
+        <div class="home-stage-band band-shade-overview" data-stage>
+          <div class="home-stage-inner">
+            <span class="editorial-kicker">MT5 Algorithmic Suite</span>
+            <h1>Algorithmic Precision for Traders</h1>
+            <p class="subtitle">
+              Neat Forex EAs builds and delivers automated trading systems, custom MQL5 strategy development and conversion, risk-filtered execution setups, server licensing protection, referral EA access, and copy-trading options for MetaTrader 5 traders. Everything we offer is designed around disciplined execution, transparent rules, and practical tools that work together rather than split into disconnected silos.
+            </p>
+            <div class="home-service-gallery" aria-label="Core service visuals">
+              <figure class="home-service-card">
+                <img src="images/service-automation.jpg" alt="Automated trading systems">
+                <figcaption>Automated Systems</figcaption>
+              </figure>
+              <figure class="home-service-card">
+                <img src="images/service-execution.jpg" alt="Execution and strategy engineering">
+                <figcaption>Execution Engineering</figcaption>
+              </figure>
+              <figure class="home-service-card">
+                <img src="images/service-risk.jpg" alt="Risk controls and licensing">
+                <figcaption>Risk &amp; Licensing</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
 
-        <div class="service-row-card">
-          <div class="service-row-img">
-            <img src="images/service-automation.jpg" alt="Strategy Development">
-          </div>
-          <div class="service-row-text">
-            <span class="row-index-mono">02 / AUTOMATION</span>
-            <h3>Custom Strategy Automation</h3>
-            <p>Turn your manual trading rules into a robust, backtested, and fully automated Expert Advisor built by professional MQL5 programmers.</p>
+        <!-- 2. Expert Advisors Section -->
+        <div class="home-stage-band band-shade-ea" data-stage>
+          <div class="home-stage-inner">
+            <div class="ea-liveness-strip strip-only" aria-label="EA Fleet Strip">
+              <div class="ea-liveness-viewport">
+                <div id="ea-icon-stream" class="ea-icon-stream">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </div>
+            </div>
+            <span class="editorial-kicker">Expert Advisors</span>
+            <h2>Automated MetaTrader 5 Systems</h2>
+            <p class="home-block-copy">
+              Explore our Expert Advisors built for MetaTrader 5 across assets like XAUUSD, EURUSD, and multi-pair setups, spanning scalping, trend, grid/averaging, hedging, and breakout approaches with demo testing and multi-device licensing.
+            </p>
+            <div class="home-block-actions">
+              <button type="button" class="btn buy home-toggle-btn" onclick="showSection('products-section')">
+                Explore Expert Advisors <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="service-row-card">
-          <div class="service-row-img">
-            <img src="images/service-risk.jpg" alt="Risk Controls">
-          </div>
-          <div class="service-row-text">
-            <span class="row-index-mono">03 / RISK PROTOCOL</span>
-            <h3>Advanced Risk Protocols</h3>
-            <p>Every algorithm features automated spread filters, news event breakers, and dynamic compound lot-scaling to protect capital during high-impact market shifts.</p>
+        <!-- 3. Referrals Plan Section -->
+        <div class="home-stage-band band-shade-referrals" data-stage>
+          <div class="home-stage-inner">
+            <span class="editorial-kicker">Referrals Plan</span>
+            <h2>Free Referral EA Access</h2>
+            <p class="home-block-copy">
+              Open a trading account through our partner referral links or codes and claim an eligible Expert Advisor for a single trading account number with lifetime updates included once verified.
+            </p>
+            <div class="home-block-actions">
+              <button type="button" class="btn buy home-toggle-btn" onclick="showSection('referrals-section')">
+                Explore Referrals Plan <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
           </div>
         </div>
+
+        <!-- 4. Copy Trading Section -->
+        <div class="home-stage-band band-shade-copy" data-stage>
+          <div class="home-stage-inner">
+            <span class="editorial-kicker">Copy Trading</span>
+            <h2>Mirror Strategies Automatically</h2>
+            <p class="home-block-copy">
+              Follow our strategies on supported brokers without managing your own VPS or chart settings, with dedicated links and codes organized per broker and per Expert Advisor.
+            </p>
+            <div class="home-block-actions">
+              <button type="button" class="btn buy home-toggle-btn" onclick="showSection('copy-trading-section')">
+                Explore Copy Trading <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Knowledge Hub Section -->
+        <div class="home-stage-band band-shade-knowledge" data-stage>
+          <div class="home-stage-inner">
+            <span class="editorial-kicker">Knowledge Hub</span>
+            <h2>Guides, Setup &amp; Playbooks</h2>
+            <p class="home-block-copy">
+              Access playbooks, installation walkthroughs, risk parameters, and trading notes in our Knowledge Hub as new guides roll out.
+            </p>
+            <div class="home-block-actions">
+              <button type="button" class="btn buy home-toggle-btn" onclick="showSection('knowledge-hub-section')">
+                Explore Knowledge Hub <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- EXPERT ADVISORS / PRODUCTS SECTION -->
     <section id="products-section" class="content-section section-products">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
       <div class="hero">
         <span class="editorial-kicker">Available Systems</span>
         <h1>Expert Advisor Fleet</h1>
@@ -170,9 +222,101 @@
       </div>
     </section>
 
+    <!-- REFERRALS PLAN SECTION -->
+    <section id="referrals-section" class="content-section section-referrals">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
+      <div class="hero">
+        <span class="editorial-kicker">IB Partner Program</span>
+        <h1>Referrals Plan</h1>
+        <p class="subtitle">
+          New traders who create accounts using our referral links or referral codes get offers to access our Expert Advisors for free. Each referral EA is tied strictly to <strong>1 trading account number</strong> for a lifetime—and whenever updates are released, eligible referral accounts can download updates. Choose your EA after submitting your details: once your referral status is verified by our AWS Lambda backend, that specific EA is sent directly to your email, and you can return anytime with your account number to retrieve your EA (strictly one EA per account number).
+        </p>
+      </div>
+
+      <div id="referral-brokers-list" class="broker-rows-stack">
+        <!-- Populated dynamically via JS in alphabetical order -->
+      </div>
+    </section>
+
+    <!-- COPY TRADING SECTION -->
+    <section id="copy-trading-section" class="content-section section-copy-trading">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
+      <div class="hero">
+        <span class="editorial-kicker">Mirror Execution</span>
+        <h1>Copy Trading</h1>
+        <p class="subtitle">
+          Mirror trades automatically from our master accounts onto your own trading account without managing VPS installations or manual chart settings. Select one of our supported copy-trading brokers below and choose the Expert Advisor strategy link you want to follow.
+        </p>
+      </div>
+
+      <div id="copy-trade-brokers-list" class="broker-rows-stack">
+        <!-- Populated dynamically via JS in alphabetical order with per-EA sub-sections -->
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE HUB SECTION -->
+    <section id="knowledge-hub-section" class="content-section section-knowledge">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
+      <div class="hero">
+        <span class="editorial-kicker">Playbooks &amp; Guides</span>
+        <h1>Knowledge Hub</h1>
+        <p class="subtitle">Coming soon</p>
+      </div>
+    </section>
+
+    <!-- SUPPORT & EMAIL SECTION -->
+    <section id="contact-section" class="content-section section-support">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
+      <div class="hero">
+        <span class="editorial-kicker">Client Desk</span>
+        <h1>Support Desk</h1>
+        <p class="subtitle">Reach our team directly via live chat or support email for licensing, setup, and custom EA inquiries.</p>
+      </div>
+
+      <div class="support-layout-grid">
+        <div class="support-card">
+          <div class="support-card-header">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <div>
+              <h3>Support Email</h3>
+              <p>Direct ticket &amp; licensing assistance</p>
+            </div>
+          </div>
+          <a href="mailto:support@maliga-frank.github.io" class="support-email-link">support@maliga-frank.github.io</a>
+          <p class="support-meta">Typical response time: under 24 hours on business days.</p>
+        </div>
+
+        <div class="support-card">
+          <div class="support-card-header">
+            <i class="fa-solid fa-comments"></i>
+            <div>
+              <h3>Live Chat Support</h3>
+              <p>Powered by tawk.to · NeatForexEas</p>
+            </div>
+          </div>
+          <div id="live-chat-widget-slot" class="live-chat-slot">
+            <p class="chat-placeholder-title"><i class="fa-solid fa-circle-dot"></i> Live Support Desk Online</p>
+            <p class="chat-placeholder-sub">
+              Our tawk.to chat widget is connected for <strong>maliga-frank.github.io</strong>. Click below to open the live chat window.
+            </p>
+            <button type="button" class="btn buy" onclick="triggerLiveChat()">
+              <i class="fa-solid fa-comment-dots"></i> Launch Chat Widget
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- INDIVIDUAL EA SHOWCASE PAGE (Matched to XAUUSD tag blue) -->
     <section id="product-detail-section" class="content-section section-detail">
-      <button class="back-btn" onclick="showSection('products-section')"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</button>
+      <div class="detail-nav-actions">
+        <button type="button" class="back-btn" onclick="showSection('products-section')"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</button>
+        <button type="button" class="back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-house"></i> Back to Home</button>
+      </div>
 
       <div class="strategy-rules-container-full">
         <div class="detail-top-header">
@@ -266,50 +410,10 @@
       </div>
     </section>
 
-    <!-- SUPPORT & EMAIL SECTION -->
-    <section id="contact-section" class="content-section section-support">
-      <div class="hero">
-        <span class="editorial-kicker">Client Desk</span>
-        <h1>Support Desk</h1>
-        <p class="subtitle">Reach our team directly via live chat or support email for licensing, setup, and custom EA inquiries.</p>
-      </div>
-
-      <div class="support-layout-grid">
-        <div class="support-card">
-          <div class="support-card-header">
-            <i class="fa-solid fa-envelope-open-text"></i>
-            <div>
-              <h3>Support Email</h3>
-              <p>Direct ticket &amp; licensing assistance</p>
-            </div>
-          </div>
-          <a href="mailto:support@maliga-frank.github.io" class="support-email-link">support@maliga-frank.github.io</a>
-          <p class="support-meta">Typical response time: under 24 hours on business days.</p>
-        </div>
-
-        <div class="support-card">
-          <div class="support-card-header">
-            <i class="fa-solid fa-comments"></i>
-            <div>
-              <h3>Live Chat Support</h3>
-              <p>Powered by tawk.to · NeatForexEas</p>
-            </div>
-          </div>
-          <div id="live-chat-widget-slot" class="live-chat-slot">
-            <p class="chat-placeholder-title"><i class="fa-solid fa-circle-dot"></i> Live Support Desk Online</p>
-            <p class="chat-placeholder-sub">
-              Our tawk.to chat widget is connected for <strong>maliga-frank.github.io</strong>. Click below to open the live chat window.
-            </p>
-            <button type="button" class="btn buy" onclick="triggerLiveChat()">
-              <i class="fa-solid fa-comment-dots"></i> Launch Chat Widget
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- TERMS OF SERVICE SECTION -->
     <section id="terms-section" class="content-section">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
       <div class="policy-card-white">
         <h2>Terms of Service</h2>
         <div class="policy-date">Last updated: November 2026</div>
@@ -323,6 +427,8 @@
 
     <!-- PRIVACY POLICY SECTION -->
     <section id="privacy-section" class="content-section">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
       <div class="policy-card-white">
         <h2>Privacy Policy</h2>
         <div class="policy-date">Last updated: November 2026</div>
@@ -334,6 +440,8 @@
 
     <!-- REFUND POLICY SECTION -->
     <section id="refund-section" class="content-section">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+
       <div class="policy-card-white">
         <h2>Refund &amp; License Policy</h2>
         <div class="policy-date">Last updated: November 2026</div>
@@ -377,6 +485,9 @@
       <div class="footer-col">
         <h4>Store Policies</h4>
         <ul class="footer-links">
+          <li><a href="#referrals-section" data-target="referrals-section" class="footer-nav-link">Referrals Plan</a></li>
+          <li><a href="#copy-trading-section" data-target="copy-trading-section" class="footer-nav-link">Copy Trading</a></li>
+          <li><a href="#knowledge-hub-section" data-target="knowledge-hub-section" class="footer-nav-link">Knowledge Hub</a></li>
           <li><a href="#terms-section" data-target="terms-section" class="footer-nav-link">Terms of Service</a></li>
           <li><a href="#privacy-section" data-target="privacy-section" class="footer-nav-link">Privacy Policy</a></li>
           <li><a href="#refund-section" data-target="refund-section" class="footer-nav-link">Refund Policy</a></li>
