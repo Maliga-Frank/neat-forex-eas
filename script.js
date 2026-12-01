@@ -1,6 +1,4 @@
-// Replace with your API Gateway base URL (no trailing slash), e.g.:
-// https://abc123def.execute-api.us-east-1.amazonaws.com
-const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws'; //
+const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
 
 function apiUrl(routePath) {
   return `${API_BASE_URL}${routePath}`;
@@ -165,6 +163,7 @@ if (backdrop) {
   backdrop.addEventListener('click', () => {
     sidebar.classList.remove('open');
     backdrop.classList.remove('active');
+    closeCheckout();
   });
 }
 
@@ -175,7 +174,7 @@ function showSection(sectionId) {
     target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  document.querySelectorAll('.nav-link, .sidebar-link, .footer-nav-link').forEach(link => {
+  document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
     if (link.getAttribute('data-target') === sectionId) {
       link.classList.add('active');
     } else {
@@ -186,7 +185,7 @@ function showSection(sectionId) {
   if (backdrop) backdrop.classList.remove('active');
 }
 
-document.querySelectorAll('.nav-link, .sidebar-link, .footer-nav-link').forEach(link => {
+document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
     const target = link.getAttribute('data-target');
@@ -258,7 +257,7 @@ function initFooterEAList() {
     if (ea.live) {
       return `
         <li>
-          <a href="#" class="footer-ea-link" onclick="event.preventDefault(); openProductDetail('${ea.id}');">
+          <a href="#product-detail-section" class="footer-ea-link" onclick="event.preventDefault(); openProductDetail('${ea.id}');">
             <span>${ea.name}</span>
             <span class="footer-ea-tag live-tag">Live</span>
           </a>
@@ -267,7 +266,7 @@ function initFooterEAList() {
     }
     return `
       <li>
-        <a href="#" class="footer-ea-link is-muted" onclick="event.preventDefault(); showSection('products-section');">
+        <a href="#products-section" class="footer-ea-link is-muted" onclick="event.preventDefault(); showSection('products-section');">
           <span>${ea.name}</span>
           <span class="footer-ea-tag soon-tag">Soon</span>
         </a>
@@ -298,7 +297,7 @@ function renderProducts(productsToRender) {
   if (!container) return;
 
   if (productsToRender.length === 0) {
-    container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 3rem;">No Expert Advisors match your selected filter criteria.</p>`;
+    container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #7E7869; padding: 3rem;">No Expert Advisors match your selected filter criteria.</p>`;
     return;
   }
 
@@ -394,8 +393,13 @@ function openProductDetail(eaId) {
   if (!ea || !ea.live) return;
   currentSelectedId = eaId;
 
+  const badgeEl = document.getElementById('detail-badge');
+  if (badgeEl) {
+    badgeEl.className = 'ea-badge-pill detail-xau-tag';
+    badgeEl.innerHTML = `<i class="fa-solid fa-coins"></i> ${ea.pair} · ${ea.badge}`;
+  }
+
   document.getElementById('detail-img').src = ea.img;
-  document.getElementById('detail-badge').innerText = ea.badge;
   document.getElementById('detail-title').innerText = ea.name;
   document.getElementById('detail-desc').innerText = ea.desc;
 
@@ -568,7 +572,7 @@ function openCheckout(productId, price, tierName) {
       }
     }).render('#paypal-button-container');
   } else {
-    document.getElementById('paypal-button-container').innerHTML = '<p style="color: #ef4444;">PayPal SDK failed to load.</p>';
+    document.getElementById('paypal-button-container').innerHTML = '<p style="color: #b85224;">PayPal SDK failed to load.</p>';
   }
 }
 
@@ -668,7 +672,10 @@ function triggerLiveChat() {
 }
 
 function closeCheckout() {
-  document.getElementById('checkout-modal').classList.remove('open');
+  document.getElementById('checkout-modal')?.classList.remove('open');
+  if (!sidebar?.classList.contains('open')) {
+    backdrop?.classList.remove('active');
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
