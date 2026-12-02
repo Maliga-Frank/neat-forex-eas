@@ -587,6 +587,19 @@ function initHomeLiveness() {
   }).join('');
 }
 
+function initReferralHomeLiveness() {
+  const stream = document.getElementById('broker-icon-stream');
+  if (!stream) return;
+  const brokersSorted = getSortedBrokersAlphabetically();
+  const repeatedBrokers = [...brokersSorted, ...brokersSorted, ...brokersSorted];
+  stream.innerHTML = repeatedBrokers.map(broker => `
+    <span class="broker-drift-circle" aria-hidden="true">
+      <img src="${broker.logo}" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+      <span class="broker-circle-fallback" style="display:none;">${broker.name.slice(0, 2).toUpperCase()}</span>
+    </span>
+  `).join('');
+}
+
 function initFooterEAList() {
   const listEl = document.getElementById('footer-ea-list');
   if (!listEl) return;
@@ -998,6 +1011,7 @@ function closeCheckout() {
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts(EAPRODUCTS);
   initHomeLiveness();
+  initReferralHomeLiveness();
   initHomeStageObserver();
   initReferralBrokers();
   initCopyTradeBrokers();
