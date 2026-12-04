@@ -138,8 +138,8 @@ const BROKER_PARTNERS = [
     id: 'exness',
     name: 'Exness',
     logo: 'images/broker-exness.jpg',
-    referralUrl: 'https://one.exness.link/a/DUMMY_EXNESS',
-    referralCode: 'NEAT-EX-007',
+    referralUrl: 'https://one.toexness.com/boarding/sign-up/a/10kxpmq2kh',
+    referralCode: '10kxpmq2kh',
     supportsCopyTrade: false,
     copyNote: '',
     eaCopyLinks: {}
