@@ -572,15 +572,16 @@
 
         <!-- NOWPayments Crypto Panel -->
         <div id="crypto-panel" class="payment-panel hidden">
-          <p class="payment-sub-hint">Select a coin to generate a NOWPayments invoice (BTC, ETH, USDT, LTC, SOL).</p>
+          <p class="payment-sub-hint">Select a coin and network to generate a NOWPayments invoice.</p>
           <div class="crypto-currency-row">
-            <label for="crypto-currency-select">Pay With Coin</label>
+            <label for="crypto-currency-select">Pay With Coin &amp; Network</label>
             <select id="crypto-currency-select">
-              <option value="usdttrc20">USDT (TRC20)</option>
-              <option value="btc">Bitcoin (BTC)</option>
-              <option value="eth">Ethereum (ETH)</option>
-              <option value="ltc">Litecoin (LTC)</option>
-              <option value="sol">Solana (SOL)</option>
+              <option value="usdtbep20">USDT (BEP20 / BSC)</option>
+              <option value="usdttrc20">USDT (TRC20 / TRON)</option>
+              <option value="btc">Bitcoin (BTC Network)</option>
+              <option value="eth">Ethereum (ERC20)</option>
+              <option value="ltc">Litecoin (LTC Network)</option>
+              <option value="sol">Solana (SOL Network)</option>
             </select>
           </div>
           <button type="button" id="create-crypto-invoice-btn" class="btn crypto-pay-btn" onclick="startNowPaymentsCheckout()">
@@ -636,3 +637,4 @@
   <!--End of Tawk.to Script-->
 </body>
 </html>
+```[cite: 1]
