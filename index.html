@@ -295,7 +295,7 @@
               <p>Direct ticket &amp; licensing assistance</p>
             </div>
           </div>
-          <a href="mailto:support@maliga-frank.github.io" class="support-email-link">support@maliga-frank.github.io</a>
+          <a href="mailto:support@neatforexeas.com" class="support-email-link">support@neatforexeas.com</a>
           <p class="support-meta">Typical response time: under 24 hours on business days.</p>
         </div>
 
@@ -310,7 +310,7 @@
           <div id="live-chat-widget-slot" class="live-chat-slot">
             <p class="chat-placeholder-title"><i class="fa-solid fa-circle-dot"></i> Live Support Desk Online</p>
             <p class="chat-placeholder-sub">
-              Our tawk.to chat widget is connected for <strong>maliga-frank.github.io</strong>. Click below to open the live chat window.
+              Our tawk.to chat widget is connected for <strong>neatforexeas.com</strong>. Click below to open the live chat window.
             </p>
             <button type="button" class="btn buy" onclick="triggerLiveChat()">
               <i class="fa-solid fa-comment-dots"></i> Launch Chat Widget
@@ -513,7 +513,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 Neat Forex EAs (maliga-frank.github.io). All rights reserved. High Risk Trading Disclaimer applies.</p>
+      <p>&copy; 2026 Neat Forex EAs (neatforexeas.com). All rights reserved. High Risk Trading Disclaimer applies.</p>
     </div>
   </footer>
 
@@ -524,64 +524,84 @@
       <h3 id="modal-product-title">Secure Checkout</h3>
       <div id="modal-product-price" class="modal-price-display"></div>
 
-      <!-- Buyer Email Input for AWS SES Delivery -->
+      <!-- Buyer Email Input + Pre-Payment Verification -->
       <div id="checkout-email-group" class="checkout-email-group">
         <label for="checkout-email">Email for License Key &amp; .ex5 Download Link</label>
-        <input type="email" id="checkout-email" placeholder="you@example.com" autocomplete="email" required>
-      </div>
-
-      <!-- Payment Method Selector -->
-      <div id="payment-method-selector" class="payment-method-tabs">
-        <button type="button" id="tab-paypal" class="payment-tab active" onclick="switchPaymentMethod('paypal')">
-          <i class="fa-brands fa-paypal"></i> PayPal / Card
-        </button>
-        <button type="button" id="tab-crypto" class="payment-tab" onclick="switchPaymentMethod('crypto')">
-          <i class="fa-brands fa-bitcoin"></i> Crypto (NOWPayments)
-        </button>
-      </div>
-
-      <div id="loading-spinner" class="hidden">
-        <div class="spinner"></div>
-        <p id="loading-status-text" class="loading-status-copy">Verifying payment &amp; sending license email...</p>
-      </div>
-
-      <!-- PayPal / PayPal Card Panel -->
-      <div id="paypal-panel" class="payment-panel">
-        <p class="payment-sub-hint">Pay securely with your PayPal balance or debit/credit card via PayPal.</p>
-        <div id="paypal-button-container"></div>
-      </div>
-
-      <!-- NOWPayments Crypto Panel -->
-      <div id="crypto-panel" class="payment-panel hidden">
-        <p class="payment-sub-hint">Select a coin to generate a NOWPayments invoice (BTC, ETH, USDT, LTC, SOL).</p>
-        <div class="crypto-currency-row">
-          <label for="crypto-currency-select">Pay With Coin</label>
-          <select id="crypto-currency-select">
-            <option value="usdttrc20">USDT (TRC20)</option>
-            <option value="btc">Bitcoin (BTC)</option>
-            <option value="eth">Ethereum (ETH)</option>
-            <option value="ltc">Litecoin (LTC)</option>
-            <option value="sol">Solana (SOL)</option>
-          </select>
+        <div class="email-verify-row">
+          <input type="email" id="checkout-email" placeholder="you@example.com" autocomplete="email" required>
+          <button type="button" id="checkout-send-code-btn" class="btn demo verify-action-btn" onclick="sendCheckoutVerificationCode()">
+            <i class="fa-solid fa-envelope-circle-check"></i> Verify
+          </button>
         </div>
-        <button type="button" id="create-crypto-invoice-btn" class="btn crypto-pay-btn" onclick="startNowPaymentsCheckout()">
-          <i class="fa-solid fa-coins"></i> Pay with Crypto
-        </button>
 
-        <div id="crypto-invoice-box" class="crypto-invoice-box hidden">
-          <p class="invoice-label">Send Exact Crypto Amount:</p>
-          <div id="crypto-pay-amount" class="crypto-amount-text">0.00 BTC</div>
-          <div class="crypto-address-box">
-            <code id="crypto-pay-address">bc1q...</code>
-          </div>
-          <p id="crypto-invoice-status" class="invoice-status-text">Waiting for payment...</p>
-          <div class="crypto-actions-row">
-            <a id="crypto-invoice-link" href="#" target="_blank" rel="noopener" class="btn demo">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open NOWPayments Page
-            </a>
-            <button type="button" class="btn buy" onclick="checkNowPaymentsStatus()">
-              <i class="fa-solid fa-rotate"></i> Check Payment
+        <div id="checkout-code-panel" class="code-verify-panel hidden">
+          <label for="checkout-code-input">Enter 6-Digit Code Sent to Your Email</label>
+          <div class="email-verify-row">
+            <input type="text" id="checkout-code-input" inputmode="numeric" maxlength="6" placeholder="123456">
+            <button type="button" id="checkout-confirm-code-btn" class="btn buy verify-action-btn" onclick="confirmCheckoutVerificationCode()">
+              Confirm
             </button>
+          </div>
+        </div>
+
+        <div id="checkout-verify-status" class="email-verify-status hidden" aria-live="polite"></div>
+      </div>
+
+      <!-- Locked until email is verified -->
+      <div id="checkout-payment-gate" class="payment-gate-locked">
+        <!-- Payment Method Selector -->
+        <div id="payment-method-selector" class="payment-method-tabs">
+          <button type="button" id="tab-paypal" class="payment-tab active" onclick="switchPaymentMethod('paypal')">
+            <i class="fa-brands fa-paypal"></i> PayPal / Card
+          </button>
+          <button type="button" id="tab-crypto" class="payment-tab" onclick="switchPaymentMethod('crypto')">
+            <i class="fa-brands fa-bitcoin"></i> Crypto (NOWPayments)
+          </button>
+        </div>
+
+        <div id="loading-spinner" class="hidden">
+          <div class="spinner"></div>
+          <p id="loading-status-text" class="loading-status-copy">Verifying payment &amp; sending license email...</p>
+        </div>
+
+        <!-- PayPal / PayPal Card Panel -->
+        <div id="paypal-panel" class="payment-panel">
+          <p class="payment-sub-hint">Pay securely with your PayPal balance or debit/credit card via PayPal.</p>
+          <div id="paypal-button-container"></div>
+        </div>
+
+        <!-- NOWPayments Crypto Panel -->
+        <div id="crypto-panel" class="payment-panel hidden">
+          <p class="payment-sub-hint">Select a coin to generate a NOWPayments invoice (BTC, ETH, USDT, LTC, SOL).</p>
+          <div class="crypto-currency-row">
+            <label for="crypto-currency-select">Pay With Coin</label>
+            <select id="crypto-currency-select">
+              <option value="usdttrc20">USDT (TRC20)</option>
+              <option value="btc">Bitcoin (BTC)</option>
+              <option value="eth">Ethereum (ETH)</option>
+              <option value="ltc">Litecoin (LTC)</option>
+              <option value="sol">Solana (SOL)</option>
+            </select>
+          </div>
+          <button type="button" id="create-crypto-invoice-btn" class="btn crypto-pay-btn" onclick="startNowPaymentsCheckout()">
+            <i class="fa-solid fa-coins"></i> Pay with Crypto
+          </button>
+
+          <div id="crypto-invoice-box" class="crypto-invoice-box hidden">
+            <p class="invoice-label">Send Exact Crypto Amount:</p>
+            <div id="crypto-pay-amount" class="crypto-amount-text">0.00 BTC</div>
+            <div class="crypto-address-box">
+              <code id="crypto-pay-address">bc1q...</code>
+            </div>
+            <p id="crypto-invoice-status" class="invoice-status-text">Waiting for payment...</p>
+            <div class="crypto-actions-row">
+              <a id="crypto-invoice-link" href="#" target="_blank" rel="noopener" class="btn demo">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open NOWPayments Page
+              </a>
+              <button type="button" class="btn buy" onclick="checkNowPaymentsStatus()">
+                <i class="fa-solid fa-rotate"></i> Check Payment
+              </button>
+            </div>
           </div>
         </div>
       </div>
