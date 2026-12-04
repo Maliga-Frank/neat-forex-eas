@@ -901,7 +901,7 @@ code, pre, .license-box-code code, .crypto-address-box code, .row-index-mono, .b
 
 .broker-claim-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.85rem;
   align-items: end;
 }
@@ -929,6 +929,92 @@ code, pre, .license-box-code code, .crypto-address-box code, .row-index-mono, .b
   width: 100%;
   padding: 0.62rem 0.9rem;
   font-size: 0.85rem;
+}
+
+.broker-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Email Verification Controls (Checkout + Referral) */
+.email-verify-row {
+  display: flex;
+  gap: 0.45rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.email-verify-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.verify-action-btn {
+  flex-shrink: 0;
+  padding: 0.52rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.code-verify-panel {
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-editorial);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+}
+
+.code-verify-panel label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.email-verify-status {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-editorial);
+  width: 100%;
+  text-align: left;
+}
+
+.email-verify-status.is-info {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  color: var(--ink-soft);
+}
+
+.email-verify-status.is-verified {
+  background: var(--brand-primary-tint);
+  border: 1px solid rgba(77, 107, 87, 0.35);
+  color: var(--brand-primary-deep);
+  font-weight: 600;
+}
+
+.email-verify-status.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.payment-gate-locked {
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.payment-gate-locked.is-unlocked {
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
 }
 
 .broker-claim-status {
