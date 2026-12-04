@@ -1161,6 +1161,7 @@ function openCheckout(productId, price, tierName) {
       },
       onApprove: function(data) {
         const buyerEmail = currentCheckoutState.buyerEmail || getValidatedBuyerEmail() || '';
+        const verifiedEmailToken = currentCheckoutState.verifiedEmailToken || '';
         document.getElementById('checkout-email-group').classList.add('hidden');
         document.getElementById('payment-method-selector').classList.add('hidden');
         document.getElementById('paypal-panel').classList.add('hidden');
@@ -1170,7 +1171,7 @@ function openCheckout(productId, price, tierName) {
         return fetch(apiUrl('/api/verify-order'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderID: data.orderID, productId, tierName, buyerEmail })
+          body: JSON.stringify({ orderID: data.orderID, productId, tierName, buyerEmail, verifiedEmailToken })
         })
         .then(res => res.json())
         .then(result => {
@@ -1181,19 +1182,27 @@ function openCheckout(productId, price, tierName) {
             document.getElementById('final-download-btn').href = apiUrl(`/api/download/${result.downloadToken}`);
             document.getElementById('download-box').classList.remove('hidden');
           } else {
-            alert('Payment verification failed: ' + result.message);
             document.getElementById('checkout-email-group').classList.remove('hidden');
             document.getElementById('payment-method-selector').classList.remove('hidden');
             document.getElementById('paypal-panel').classList.remove('hidden');
+            setVerifyStatusEl(
+              document.getElementById('checkout-verify-status'),
+              'Payment verification failed: ' + (result.message || 'Unable to verify order.'),
+              'is-error'
+            );
           }
         })
         .catch(err => {
           console.error(err);
           document.getElementById('loading-spinner').classList.add('hidden');
-          alert('An error occurred while verifying the order.');
           document.getElementById('checkout-email-group').classList.remove('hidden');
           document.getElementById('payment-method-selector').classList.remove('hidden');
           document.getElementById('paypal-panel').classList.remove('hidden');
+          setVerifyStatusEl(
+            document.getElementById('checkout-verify-status'),
+            'An error occurred while verifying the order. Please try again.',
+            'is-error'
+          );
         });
       }
     }).render('#paypal-button-container');
