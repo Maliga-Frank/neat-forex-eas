@@ -54,7 +54,7 @@
   <!-- Main Container -->
   <main class="main-container">
 
-    <!-- HOME SECTION (Full-page spacious floating chapters with distinct shades) -->
+    <!-- HOME SECTION -->
     <section id="home-section" class="content-section section-home active">
       <div class="home-fullpage-stack">
 
@@ -240,12 +240,32 @@
         <span class="editorial-kicker">IB Partner Program</span>
         <h1>Referrals Plan</h1>
         <p class="subtitle">
-          New traders who create accounts using our referral links or referral codes get offers to access our Expert Advisors for free. Each referral EA is tied strictly to <strong>1 trading account number</strong> for a lifetime—and whenever updates are released, eligible referral accounts can download updates. Choose your EA after submitting your details: once your referral status is verified by our AWS Lambda backend, that specific EA is sent directly to your email, and you can return anytime with your account number to retrieve your EA (strictly one EA per account number).
+          New traders who create accounts using our referral links or referral codes get offers to access our Expert Advisors for free. Each referral EA is tied strictly to <strong>1 trading account number</strong> for a lifetime—and whenever updates are released, eligible referral accounts can download updates. Choose your EA after submitting your details: automatic brokers verify directly through our backend, while manual brokers move to <strong>Pending Approval</strong> (up to 24 hours) with an email confirmation and persistent status for your account number and email together when you return.
         </p>
       </div>
 
-      <div id="referral-brokers-list" class="broker-rows-stack">
-        <!-- Populated dynamically via JS in alphabetical order -->
+      <!-- 1. Automatic Verification Brokers -->
+      <div class="referral-mode-block">
+        <div class="referral-mode-header">
+          <span class="referral-mode-badge is-auto"><i class="fa-solid fa-bolt"></i> Automatic Verification</span>
+          <h2>Automatic Verification Brokers</h2>
+          <p>Instant partner verification through our API. Once verified, your EA license and .ex5 download link are sent to your email right away.</p>
+        </div>
+        <div id="referral-auto-brokers-list" class="broker-rows-stack">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- 2. Manual Verification Brokers -->
+      <div class="referral-mode-block">
+        <div class="referral-mode-header">
+          <span class="referral-mode-badge is-manual"><i class="fa-solid fa-user-check"></i> Manual Verification</span>
+          <h2>Manual Verification Brokers</h2>
+          <p>After verifying your email, entering your account number, and clicking Verify &amp; Send EA, your request enters <strong>Pending Approval</strong> and you receive an email with a wait window of up to <strong>24 hours</strong>. If approved, your EA is sent to your email automatically, and your status for that account number and email together stays saved when you leave and return later.</p>
+        </div>
+        <div id="referral-manual-brokers-list" class="broker-rows-stack">
+          <!-- Populated dynamically via JS -->
+        </div>
       </div>
     </section>
 
@@ -262,7 +282,7 @@
       </div>
 
       <div id="copy-trade-brokers-list" class="broker-rows-stack">
-        <!-- Populated dynamically via JS in alphabetical order with per-EA sub-sections -->
+        <!-- Populated dynamically via JS -->
       </div>
     </section>
 
@@ -321,7 +341,7 @@
       </div>
     </section>
 
-    <!-- INDIVIDUAL EA SHOWCASE PAGE (Matched to XAUUSD tag blue) -->
+    <!-- INDIVIDUAL EA SHOWCASE PAGE -->
     <section id="product-detail-section" class="content-section section-detail">
       <div class="detail-nav-actions">
         <button type="button" class="back-btn" onclick="showSection('products-section')"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</button>
