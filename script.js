@@ -160,7 +160,7 @@ const BROKER_PARTNERS = [
     verificationMode: 'manual',
     logo: 'images/broker-hfm.jpg',
     referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
-    referralCode: 'NEAT-HFM-004',
+    referralCode: '30612472',
     supportsCopyTrade: true,
     copyNote: 'Flexible account types with built-in copy trading support.',
     eaCopyLinks: {
@@ -176,7 +176,7 @@ const BROKER_PARTNERS = [
     name: 'Tickmill',
     verificationMode: 'manual',
     logo: 'images/broker-tickmill.jpg',
-    referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
+    referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
     referralCode: 'IB41276012',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.',
