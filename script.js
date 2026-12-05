@@ -159,16 +159,16 @@ const BROKER_PARTNERS = [
     name: 'HFM',
     verificationMode: 'manual',
     logo: 'images/broker-hfm.jpg',
-    referralUrl: 'https://www.hfm.com/?refid=DUMMY_HFM',
+    referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
     referralCode: 'NEAT-HFM-004',
     supportsCopyTrade: true,
     copyNote: 'Flexible account types with built-in copy trading support.',
     eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
-      'trend-master': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_TREND', code: 'HFM-TREND-01' },
-      'nexus-grid': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_NEXUS', code: 'HFM-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_SNIPER', code: 'HFM-SNIPER-01' },
-      'volatility-breakout': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
+      'gold-buzz-pro': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
+      'trend-master': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_TREND', code: 'HFM-TREND-01' },
+      'nexus-grid': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_NEXUS', code: 'HFM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_SNIPER', code: 'HFM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
     }
   },
   {
@@ -177,7 +177,7 @@ const BROKER_PARTNERS = [
     verificationMode: 'manual',
     logo: 'images/broker-tickmill.jpg',
     referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
-    referralCode: 'NEAT-TM-003',
+    referralCode: 'IB41276012',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.',
     eaCopyLinks: {
