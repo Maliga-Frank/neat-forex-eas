@@ -141,11 +141,12 @@ const EAPRODUCTS = [
   }
 ];
 
-// Arranged alphabetically (Exness excluded from Copy Trading)
+// Only Exness (Automatic), Tickmill (Manual), and HFM (Manual)
 const BROKER_PARTNERS = [
   {
     id: 'exness',
     name: 'Exness',
+    verificationMode: 'automatic',
     logo: 'images/broker-exness.jpg',
     referralUrl: 'https://one.toexness.com/boarding/sign-up/a/10kxpmq2kh',
     referralCode: '10kxpmq2kh',
@@ -154,40 +155,9 @@ const BROKER_PARTNERS = [
     eaCopyLinks: {}
   },
   {
-    id: 'fp-markets',
-    name: 'FP Markets',
-    logo: 'images/broker-fp-markets.jpg',
-    referralUrl: 'https://www.fpmarkets.com/?pid=DUMMY_FP_MARKETS',
-    referralCode: 'NEAT-FP-002',
-    supportsCopyTrade: true,
-    copyNote: 'Low-latency MT5 execution suited for automated copy allocations.',
-    eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_GLISTEN', code: 'FP-GLISTEN-01' },
-      'trend-master': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_TREND', code: 'FP-TREND-01' },
-      'nexus-grid': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_NEXUS', code: 'FP-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_SNIPER', code: 'FP-SNIPER-01' },
-      'volatility-breakout': { url: 'https://www.fpmarkets.com/?pid=DUMMY_FP_COPY_BREAKOUT', code: 'FP-BREAKOUT-01' }
-    }
-  },
-  {
-    id: 'fusion-markets',
-    name: 'Fusion Markets',
-    logo: 'images/broker-fusion-markets.jpg',
-    referralUrl: 'https://fusionmarkets.com/?ref=DUMMY_FUSION',
-    referralCode: 'NEAT-FM-006',
-    supportsCopyTrade: true,
-    copyNote: 'Low-cost trading environment for following master strategies.',
-    eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_GLISTEN', code: 'FM-GLISTEN-01' },
-      'trend-master': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_TREND', code: 'FM-TREND-01' },
-      'nexus-grid': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_NEXUS', code: 'FM-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_SNIPER', code: 'FM-SNIPER-01' },
-      'volatility-breakout': { url: 'https://fusionmarkets.com/?ref=DUMMY_FM_COPY_BREAKOUT', code: 'FM-BREAKOUT-01' }
-    }
-  },
-  {
     id: 'hfm',
     name: 'HFM',
+    verificationMode: 'manual',
     logo: 'images/broker-hfm.jpg',
     referralUrl: 'https://www.hfm.com/?refid=DUMMY_HFM',
     referralCode: 'NEAT-HFM-004',
@@ -202,24 +172,9 @@ const BROKER_PARTNERS = [
     }
   },
   {
-    id: 'ic-markets',
-    name: 'IC Markets',
-    logo: 'images/broker-ic-markets.jpg',
-    referralUrl: 'https://icmarkets.com/?camp=DUMMY_IC_MARKETS',
-    referralCode: 'NEAT-IC-001',
-    supportsCopyTrade: true,
-    copyNote: 'Raw ECN spreads and fast execution for social/copy mirroring.',
-    eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_GLISTEN', code: 'IC-GLISTEN-01' },
-      'trend-master': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_TREND', code: 'IC-TREND-01' },
-      'nexus-grid': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_NEXUS', code: 'IC-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_SNIPER', code: 'IC-SNIPER-01' },
-      'volatility-breakout': { url: 'https://icmarkets.com/?camp=DUMMY_IC_COPY_BREAKOUT', code: 'IC-BREAKOUT-01' }
-    }
-  },
-  {
     id: 'tickmill',
     name: 'Tickmill',
+    verificationMode: 'manual',
     logo: 'images/broker-tickmill.jpg',
     referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
     referralCode: 'NEAT-TM-003',
@@ -231,22 +186,6 @@ const BROKER_PARTNERS = [
       'nexus-grid': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_NEXUS', code: 'TM-NEXUS-01' },
       'news-flash-sniper': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_SNIPER', code: 'TM-SNIPER-01' },
       'volatility-breakout': { url: 'https://tickmill.com/?utm_campaign=DUMMY_TM_COPY_BREAKOUT', code: 'TM-BREAKOUT-01' }
-    }
-  },
-  {
-    id: 'xm',
-    name: 'XM',
-    logo: 'images/broker-xm.jpg',
-    referralUrl: 'https://www.xm.com/?refid=DUMMY_XM',
-    referralCode: 'NEAT-XM-005',
-    supportsCopyTrade: true,
-    copyNote: 'Global accessibility and copy-trade functionality on supported entities.',
-    eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_GLISTEN', code: 'XM-GLISTEN-01' },
-      'trend-master': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_TREND', code: 'XM-TREND-01' },
-      'nexus-grid': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_NEXUS', code: 'XM-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_SNIPER', code: 'XM-SNIPER-01' },
-      'volatility-breakout': { url: 'https://www.xm.com/?refid=DUMMY_XM_COPY_BREAKOUT', code: 'XM-BREAKOUT-01' }
     }
   }
 ];
@@ -397,94 +336,111 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
+function renderReferralBrokerCard(broker, eaOptionsHtml) {
+  if (!referralVerifyState[broker.id]) {
+    referralVerifyState[broker.id] = { challengeToken: '', verifiedEmail: '', verifiedEmailToken: '' };
+  }
+
+  const isManual = broker.verificationMode === 'manual';
+  const modePill = isManual
+    ? `<span class="referral-mode-badge is-manual"><i class="fa-solid fa-user-check"></i> Manual Verification · Up to 24h</span>`
+    : `<span class="referral-mode-badge is-auto"><i class="fa-solid fa-bolt"></i> Automatic Verification</span>`;
+
+  const helperNote = isManual
+    ? 'After clicking Verify & Send EA, status enters Pending Approval (up to 24h) and an email is sent. Your status for this account number and email together stays saved when you return.'
+    : '1 Account Number = 1 Lifetime EA (Updates Included)';
+
+  return `
+    <div class="broker-row-card" id="ref-broker-${broker.id}">
+      <div class="broker-row-top">
+        <div class="broker-logo-col">
+          <div class="broker-logo-frame">
+            <img src="${broker.logo}" alt="${broker.name} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
+          </div>
+          <h3 class="broker-title">${broker.name}</h3>
+          ${modePill}
+        </div>
+        <div class="broker-links-col">
+          <div class="broker-detail-row">
+            <span class="broker-field-label">Referral Link</span>
+            <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-clickable-link">${broker.referralUrl}</a>
+          </div>
+          <div class="broker-detail-row">
+            <span class="broker-field-label">Referral Code</span>
+            <div class="broker-code-inline">
+              <code class="broker-code-val">${broker.referralCode}</code>
+              <button type="button" class="btn demo broker-copy-btn" onclick="copyTextToClipboard('${broker.referralCode}', this)">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="broker-claim-form" onsubmit="submitReferralAccountClaim(event, '${broker.id}')">
+        <div class="broker-claim-header">
+          <h4>Claim Lifetime Referral EA for ${broker.name}</h4>
+          <span>${helperNote}</span>
+        </div>
+        <div class="broker-claim-grid">
+          <div class="filter-group">
+            <label for="ref-email-${broker.id}">Your Email Address</label>
+            <div class="email-verify-row">
+              <input type="email" id="ref-email-${broker.id}" placeholder="you@example.com" oninput="onReferralEmailChanged('${broker.id}')" required>
+              <button type="button" id="ref-send-code-${broker.id}" class="btn demo verify-action-btn" onclick="sendReferralVerificationCode('${broker.id}')">
+                <i class="fa-solid fa-envelope-circle-check"></i> Verify
+              </button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="ref-account-${broker.id}">${broker.name} Account Number</label>
+            <input type="text" id="ref-account-${broker.id}" placeholder="e.g. 8849201" oninput="onReferralInputChanged('${broker.id}')" required>
+          </div>
+          <div class="filter-group">
+            <label for="ref-ea-${broker.id}">Select EA for This Account</label>
+            <select id="ref-ea-${broker.id}" onchange="onReferralInputChanged('${broker.id}')" required>
+              ${eaOptionsHtml}
+            </select>
+          </div>
+          <div class="broker-claim-submit-wrap">
+            <button type="submit" id="ref-submit-${broker.id}" class="btn buy broker-submit-btn" disabled>
+              <i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA
+            </button>
+          </div>
+        </div>
+
+        <div id="ref-code-panel-${broker.id}" class="code-verify-panel hidden">
+          <label for="ref-code-input-${broker.id}">Enter 6-Digit Code Sent to Your Email</label>
+          <div class="email-verify-row">
+            <input type="text" id="ref-code-input-${broker.id}" inputmode="numeric" maxlength="6" placeholder="123456">
+            <button type="button" id="ref-confirm-code-${broker.id}" class="btn buy verify-action-btn" onclick="confirmReferralVerificationCode('${broker.id}')">
+              Confirm
+            </button>
+          </div>
+        </div>
+
+        <div id="ref-verify-status-${broker.id}" class="email-verify-status hidden" aria-live="polite"></div>
+        <div id="ref-status-${broker.id}" class="broker-claim-status hidden" aria-live="polite"></div>
+      </form>
+    </div>
+  `;
+}
+
 function initReferralBrokers() {
-  const container = document.getElementById('referral-brokers-list');
-  if (!container) return;
+  const autoContainer = document.getElementById('referral-auto-brokers-list');
+  const manualContainer = document.getElementById('referral-manual-brokers-list');
+  if (!autoContainer || !manualContainer) return;
 
   const eaOptionsHtml = EAPRODUCTS.map(ea =>
     `<option value="${ea.id}" ${ea.live ? '' : 'disabled'}>${ea.name}${ea.live ? ` (${ea.pair})` : ' (Coming Soon)'}</option>`
   ).join('');
 
   const brokersSorted = getSortedBrokersAlphabetically();
+  const autoBrokers = brokersSorted.filter(b => b.verificationMode === 'automatic');
+  const manualBrokers = brokersSorted.filter(b => b.verificationMode === 'manual');
 
-  container.innerHTML = brokersSorted.map(broker => {
-    if (!referralVerifyState[broker.id]) {
-      referralVerifyState[broker.id] = { challengeToken: '', verifiedEmail: '', verifiedEmailToken: '' };
-    }
-    return `
-      <div class="broker-row-card" id="ref-broker-${broker.id}">
-        <div class="broker-row-top">
-          <div class="broker-logo-col">
-            <div class="broker-logo-frame">
-              <img src="${broker.logo}" alt="${broker.name} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-              <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
-            </div>
-            <h3 class="broker-title">${broker.name}</h3>
-          </div>
-          <div class="broker-links-col">
-            <div class="broker-detail-row">
-              <span class="broker-field-label">Referral Link</span>
-              <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-clickable-link">${broker.referralUrl}</a>
-            </div>
-            <div class="broker-detail-row">
-              <span class="broker-field-label">Referral Code</span>
-              <div class="broker-code-inline">
-                <code class="broker-code-val">${broker.referralCode}</code>
-                <button type="button" class="btn demo broker-copy-btn" onclick="copyTextToClipboard('${broker.referralCode}', this)">
-                  <i class="fa-regular fa-copy"></i> Copy
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <form class="broker-claim-form" onsubmit="submitReferralAccountClaim(event, '${broker.id}')">
-          <div class="broker-claim-header">
-            <h4>Claim Lifetime Referral EA for ${broker.name}</h4>
-            <span>1 Account Number = 1 Lifetime EA (Updates Included)</span>
-          </div>
-          <div class="broker-claim-grid">
-            <div class="filter-group">
-              <label for="ref-email-${broker.id}">Your Email Address</label>
-              <div class="email-verify-row">
-                <input type="email" id="ref-email-${broker.id}" placeholder="you@example.com" oninput="onReferralEmailChanged('${broker.id}')" required>
-                <button type="button" id="ref-send-code-${broker.id}" class="btn demo verify-action-btn" onclick="sendReferralVerificationCode('${broker.id}')">
-                  <i class="fa-solid fa-envelope-circle-check"></i> Verify
-                </button>
-              </div>
-            </div>
-            <div class="filter-group">
-              <label for="ref-account-${broker.id}">${broker.name} Account Number</label>
-              <input type="text" id="ref-account-${broker.id}" placeholder="e.g. 8849201" oninput="onReferralInputChanged('${broker.id}')" required>
-            </div>
-            <div class="filter-group">
-              <label for="ref-ea-${broker.id}">Select EA for This Account</label>
-              <select id="ref-ea-${broker.id}" onchange="onReferralInputChanged('${broker.id}')" required>
-                ${eaOptionsHtml}
-              </select>
-            </div>
-            <div class="broker-claim-submit-wrap">
-              <button type="submit" id="ref-submit-${broker.id}" class="btn buy broker-submit-btn" disabled>
-                <i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA
-              </button>
-            </div>
-          </div>
-
-          <div id="ref-code-panel-${broker.id}" class="code-verify-panel hidden">
-            <label for="ref-code-input-${broker.id}">Enter 6-Digit Code Sent to Your Email</label>
-            <div class="email-verify-row">
-              <input type="text" id="ref-code-input-${broker.id}" inputmode="numeric" maxlength="6" placeholder="123456">
-              <button type="button" id="ref-confirm-code-${broker.id}" class="btn buy verify-action-btn" onclick="confirmReferralVerificationCode('${broker.id}')">
-                Confirm
-              </button>
-            </div>
-          </div>
-
-          <div id="ref-verify-status-${broker.id}" class="email-verify-status hidden" aria-live="polite"></div>
-          <div id="ref-status-${broker.id}" class="broker-claim-status hidden" aria-live="polite"></div>
-        </form>
-      </div>
-    `;
-  }).join('');
+  autoContainer.innerHTML = autoBrokers.map(b => renderReferralBrokerCard(b, eaOptionsHtml)).join('');
+  manualContainer.innerHTML = manualBrokers.map(b => renderReferralBrokerCard(b, eaOptionsHtml)).join('');
 }
 
 function setVerifyStatusEl(el, text, mode) {
@@ -633,7 +589,7 @@ async function submitReferralAccountClaim(event, brokerId) {
   submitBtn.disabled = true;
   submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking Referral...';
   statusEl.className = 'broker-claim-status is-pending';
-  statusEl.textContent = 'Verifying referral account registration...';
+  statusEl.textContent = 'Checking referral status & account registration...';
   statusEl.classList.remove('hidden');
 
   try {
@@ -644,12 +600,23 @@ async function submitReferralAccountClaim(event, brokerId) {
       productId,
       verifiedEmailToken: st.verifiedEmailToken
     });
+
     if (res.ok && data.success) {
-      statusEl.className = 'broker-claim-status is-success';
-      statusEl.innerHTML = `
-        <span>${data.message || 'Referral verified! Your EA has been sent to your email.'}</span>
-        ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
-      `;
+      if (data.status === 'PENDING_APPROVAL') {
+        statusEl.className = 'broker-claim-status is-pending';
+        statusEl.innerHTML = `
+          <span><strong>Status: Pending Approval</strong> — ${data.message || 'Please wait up to 24 hours. If approved, your EA will be sent to your email automatically, and your status for this account number and email together will not be lost if you leave and come back later.'}</span>
+        `;
+      } else {
+        statusEl.className = 'broker-claim-status is-success';
+        statusEl.innerHTML = `
+          <span>${data.message || 'Referral verified! Your EA has been sent to your email.'}</span>
+          ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
+        `;
+      }
+    } else if (data.status === 'DENIED') {
+      statusEl.className = 'broker-claim-status is-error';
+      statusEl.innerHTML = `<span><strong>Status: Denied</strong> — ${data.message || 'This referral account was not approved.'}</span>`;
     } else {
       statusEl.className = 'broker-claim-status is-error';
       statusEl.textContent = data.message || 'Unable to verify referral account.';
