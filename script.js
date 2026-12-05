@@ -273,6 +273,20 @@ function isValidEmailFormat(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
 }
 
+async function postJsonApi(routePath, payload) {
+  const res = await fetch(apiUrl(routePath), {
+    method: 'POST',
+    mode: 'cors',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+  const data = await parseJsonSafe(res);
+  return { res, data };
+}
+
 // Navigation wiring
 const menuBtn = document.getElementById('menu-btn');
 const closeBtn = document.getElementById('close-btn');
@@ -440,11 +454,11 @@ function initReferralBrokers() {
             </div>
             <div class="filter-group">
               <label for="ref-account-${broker.id}">${broker.name} Account Number</label>
-              <input type="text" id="ref-account-${broker.id}" placeholder="e.g. 8849201" required>
+              <input type="text" id="ref-account-${broker.id}" placeholder="e.g. 8849201" oninput="onReferralInputChanged('${broker.id}')" required>
             </div>
             <div class="filter-group">
               <label for="ref-ea-${broker.id}">Select EA for This Account</label>
-              <select id="ref-ea-${broker.id}" required>
+              <select id="ref-ea-${broker.id}" onchange="onReferralInputChanged('${broker.id}')" required>
                 ${eaOptionsHtml}
               </select>
             </div>
@@ -480,7 +494,16 @@ function setVerifyStatusEl(el, text, mode) {
   el.classList.remove('hidden');
 }
 
+function onReferralInputChanged(brokerId) {
+  const statusEl = document.getElementById(`ref-status-${brokerId}`);
+  if (statusEl) {
+    statusEl.classList.add('hidden');
+    statusEl.textContent = '';
+  }
+}
+
 function onReferralEmailChanged(brokerId) {
+  onReferralInputChanged(brokerId);
   const emailVal = (document.getElementById(`ref-email-${brokerId}`)?.value || '').trim().toLowerCase();
   const st = referralVerifyState[brokerId] || {};
   if (st.verifiedEmail && st.verifiedEmail !== emailVal) {
@@ -513,12 +536,11 @@ async function sendReferralVerificationCode(brokerId) {
   setVerifyStatusEl(statusEl, 'Sending 6-digit verification code...', 'is-info');
 
   try {
-    const res = await fetch(apiUrl('/api/email/send-code'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, purpose: 'referral', contextId: brokerId })
+    const { res, data } = await postJsonApi('/api/email/send-code', {
+      email,
+      purpose: 'referral',
+      contextId: brokerId
     });
-    const data = await parseJsonSafe(res);
     if (res.ok && data.success) {
       referralVerifyState[brokerId] = {
         challengeToken: data.challengeToken,
@@ -532,11 +554,11 @@ async function sendReferralVerificationCode(brokerId) {
       setVerifyStatusEl(statusEl, data.message || `Code sent to ${email}. Enter it above.`, 'is-info');
     } else {
       console.error('Referral send-code failed:', res.status, data);
-      setVerifyStatusEl(statusEl, data.message || `Failed (${res.status}).`, 'is-error');
+      setVerifyStatusEl(statusEl, data.message || `Verification request failed (${res.status}).`, 'is-error');
     }
   } catch (err) {
     console.error('Referral send-code network error:', err);
-    setVerifyStatusEl(statusEl, `Network error: ${err.message || 'Could not reach server.'}`, 'is-error');
+    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}). Check connection or CORS.`, 'is-error');
   } finally {
     sendBtn.disabled = false;
     sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
@@ -563,12 +585,11 @@ async function confirmReferralVerificationCode(brokerId) {
   confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
 
   try {
-    const res = await fetch(apiUrl('/api/email/verify-code'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, code, challengeToken: st.challengeToken })
+    const { res, data } = await postJsonApi('/api/email/verify-code', {
+      email,
+      code,
+      challengeToken: st.challengeToken
     });
-    const data = await parseJsonSafe(res);
     if (res.ok && data.success) {
       referralVerifyState[brokerId].verifiedEmail = email;
       referralVerifyState[brokerId].verifiedEmailToken = data.verifiedEmailToken;
@@ -581,7 +602,7 @@ async function confirmReferralVerificationCode(brokerId) {
     }
   } catch (err) {
     console.error('Referral verify-code network error:', err);
-    setVerifyStatusEl(statusEl, `Network error: ${err.message || 'Could not reach server.'}`, 'is-error');
+    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
   } finally {
     confirmBtn.disabled = false;
     confirmBtn.innerHTML = 'Confirm';
@@ -612,22 +633,17 @@ async function submitReferralAccountClaim(event, brokerId) {
   submitBtn.disabled = true;
   submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking Referral...';
   statusEl.className = 'broker-claim-status is-pending';
-  statusEl.textContent = 'Verifying referral registration with AWS Lambda...';
+  statusEl.textContent = 'Verifying referral account registration...';
   statusEl.classList.remove('hidden');
 
   try {
-    const res = await fetch(apiUrl('/api/referral/claim-ea'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        brokerId,
-        email,
-        accountNumber,
-        productId,
-        verifiedEmailToken: st.verifiedEmailToken
-      })
+    const { res, data } = await postJsonApi('/api/referral/claim-ea', {
+      brokerId,
+      email,
+      accountNumber,
+      productId,
+      verifiedEmailToken: st.verifiedEmailToken
     });
-    const data = await parseJsonSafe(res);
     if (res.ok && data.success) {
       statusEl.className = 'broker-claim-status is-success';
       statusEl.innerHTML = `
@@ -641,7 +657,7 @@ async function submitReferralAccountClaim(event, brokerId) {
   } catch (err) {
     console.error(err);
     statusEl.className = 'broker-claim-status is-error';
-    statusEl.textContent = `Network error: ${err.message || 'Could not verify your referral account.'}`;
+    statusEl.textContent = `Connection error (${err.message || 'could not verify your referral account'}).`;
   } finally {
     submitBtn.disabled = false;
     submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA';
@@ -1014,12 +1030,11 @@ async function sendCheckoutVerificationCode() {
   setVerifyStatusEl(statusEl, 'Sending 6-digit verification code...', 'is-info');
 
   try {
-    const res = await fetch(apiUrl('/api/email/send-code'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, purpose: 'checkout', contextId: currentCheckoutState.productId || '' })
+    const { res, data } = await postJsonApi('/api/email/send-code', {
+      email,
+      purpose: 'checkout',
+      contextId: currentCheckoutState.productId || ''
     });
-    const data = await parseJsonSafe(res);
     if (res.ok && data.success) {
       currentCheckoutState.challengeToken = data.challengeToken;
       currentCheckoutState.verifiedEmail = '';
@@ -1030,11 +1045,11 @@ async function sendCheckoutVerificationCode() {
       setVerifyStatusEl(statusEl, data.message || `Code sent to ${email}. Enter it above.`, 'is-info');
     } else {
       console.error('Checkout send-code failed:', res.status, data);
-      setVerifyStatusEl(statusEl, data.message || `Failed (${res.status}).`, 'is-error');
+      setVerifyStatusEl(statusEl, data.message || `Verification request failed (${res.status}).`, 'is-error');
     }
   } catch (err) {
     console.error('Checkout send-code network error:', err);
-    setVerifyStatusEl(statusEl, `Network error: ${err.message || 'Could not reach server.'}`, 'is-error');
+    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
   } finally {
     sendBtn.disabled = false;
     sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
@@ -1060,12 +1075,11 @@ async function confirmCheckoutVerificationCode() {
   confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
 
   try {
-    const res = await fetch(apiUrl('/api/email/verify-code'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, code, challengeToken: currentCheckoutState.challengeToken })
+    const { res, data } = await postJsonApi('/api/email/verify-code', {
+      email,
+      code,
+      challengeToken: currentCheckoutState.challengeToken
     });
-    const data = await parseJsonSafe(res);
     if (res.ok && data.success) {
       currentCheckoutState.buyerEmail = email;
       currentCheckoutState.verifiedEmail = email;
@@ -1078,7 +1092,7 @@ async function confirmCheckoutVerificationCode() {
     }
   } catch (err) {
     console.error('Checkout verify-code network error:', err);
-    setVerifyStatusEl(statusEl, `Network error: ${err.message || 'Could not reach server.'}`, 'is-error');
+    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
   } finally {
     confirmBtn.disabled = false;
     confirmBtn.innerHTML = 'Confirm';
@@ -1171,7 +1185,7 @@ function openCheckout(productId, price, tierName) {
         });
       },
       onApprove: function(data) {
-        const buyerEmail = currentCheckoutState.buyerEmail || getValidatedBuyerEmail() || '';
+        const buyerEmail = currentCheckoutState.buyerEmail || '';
         const verifiedEmailToken = currentCheckoutState.verifiedEmailToken || '';
         document.getElementById('checkout-email-group').classList.add('hidden');
         document.getElementById('payment-method-selector').classList.add('hidden');
@@ -1179,13 +1193,14 @@ function openCheckout(productId, price, tierName) {
         document.getElementById('loading-status-text').innerText = 'Verifying PayPal payment, generating license & sending email...';
         document.getElementById('loading-spinner').classList.remove('hidden');
 
-        return fetch(apiUrl('/api/verify-order'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderID: data.orderID, productId, tierName, buyerEmail, verifiedEmailToken })
+        return postJsonApi('/api/verify-order', {
+          orderID: data.orderID,
+          productId,
+          tierName,
+          buyerEmail,
+          verifiedEmailToken
         })
-        .then(res => parseJsonSafe(res))
-        .then(result => {
+        .then(({ data: result }) => {
           document.getElementById('loading-spinner').classList.add('hidden');
           if (result.success) {
             showPurchasePulse(price);
@@ -1211,7 +1226,7 @@ function openCheckout(productId, price, tierName) {
           document.getElementById('paypal-panel').classList.remove('hidden');
           setVerifyStatusEl(
             document.getElementById('checkout-verify-status'),
-            `Network error: ${err.message || 'An error occurred while verifying the order.'}`,
+            `Connection error (${err.message || 'an error occurred while verifying the order'}).`,
             'is-error'
           );
         });
@@ -1234,12 +1249,13 @@ async function startNowPaymentsCheckout() {
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating Crypto Address...';
 
   try {
-    const res = await fetch(apiUrl('/api/nowpayments/create-payment'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ productId, price, tierName, payCurrency, buyerEmail })
+    const { data } = await postJsonApi('/api/nowpayments/create-payment', {
+      productId,
+      price,
+      tierName,
+      payCurrency,
+      buyerEmail
     });
-    const data = await parseJsonSafe(res);
     if (!data.success) {
       alert(data.message || 'Could not create NOWPayments invoice.');
       return;
@@ -1282,7 +1298,10 @@ async function checkNowPaymentsStatus() {
       tierName: tierName || 'License',
       buyerEmail: buyerEmail || ''
     });
-    const res = await fetch(apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`));
+    const res = await fetch(apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`), {
+      mode: 'cors',
+      headers: { 'Accept': 'application/json' }
+    });
     const data = await parseJsonSafe(res);
 
     if (data.success && data.paid) {
