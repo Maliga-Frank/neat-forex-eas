@@ -494,6 +494,12 @@ function setVerifyStatusEl(el, text, mode) {
   el.classList.remove('hidden');
 }
 
+function hideStatusEl(el) {
+  if (!el) return;
+  el.classList.add('hidden');
+  el.textContent = '';
+}
+
 function onReferralInputChanged(brokerId) {
   const statusEl = document.getElementById(`ref-status-${brokerId}`);
   if (statusEl) {
@@ -1127,6 +1133,7 @@ function switchPaymentMethod(method) {
     tabCrypto.classList.add('active');
     paypalPanel.classList.add('hidden');
     cryptoPanel.classList.remove('hidden');
+    hideStatusEl(document.getElementById('crypto-status-message'));
   } else {
     tabCrypto.classList.remove('active');
     tabPaypal.classList.add('active');
@@ -1160,6 +1167,7 @@ function openCheckout(productId, price, tierName) {
 
   document.getElementById('checkout-code-panel')?.classList.add('hidden');
   document.getElementById('checkout-verify-status')?.classList.add('hidden');
+  hideStatusEl(document.getElementById('crypto-status-message'));
   setCheckoutGateUnlocked(false);
 
   document.getElementById('checkout-email-group').classList.remove('hidden');
@@ -1241,43 +1249,76 @@ async function startNowPaymentsCheckout() {
   const buyerEmail = getValidatedBuyerEmail();
   if (!buyerEmail) return;
 
-  const { productId, price, tierName } = currentCheckoutState;
-  const payCurrency = document.getElementById('crypto-currency-select').value;
+  const { productId, price, tierName, verifiedEmailToken } = currentCheckoutState;
+  const payCurrency = document.getElementById('crypto-currency-select')?.value || 'usdtbsc';
   const btn = document.getElementById('create-crypto-invoice-btn');
+  const statusMsgEl = document.getElementById('crypto-status-message');
+  const invoiceBoxEl = document.getElementById('crypto-invoice-box');
+
+  if (!btn) return;
+
+  currentCheckoutState.paymentId = null;
+  invoiceBoxEl?.classList.add('hidden');
+  setVerifyStatusEl(statusMsgEl, 'Generating NOWPayments invoice and deposit address...', 'is-info');
 
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating Crypto Address...';
 
   try {
-    const { data } = await postJsonApi('/api/nowpayments/create-payment', {
+    const { res, data } = await postJsonApi('/api/nowpayments/create-payment', {
       productId,
       price,
       tierName,
       payCurrency,
-      buyerEmail
+      buyerEmail,
+      verifiedEmailToken
     });
-    if (!data.success) {
-      alert(data.message || 'Could not create NOWPayments invoice.');
+
+    if (!res.ok || !data || !data.success) {
+      const msg = (data && data.message) || `Could not create NOWPayments invoice (HTTP ${res.status}).`;
+      console.error('NOWPayments create-payment failed:', res.status, data);
+      setVerifyStatusEl(statusMsgEl, msg, 'is-error');
       return;
     }
 
-    currentCheckoutState.paymentId = data.paymentId;
-    document.getElementById('crypto-pay-amount').textContent = `${data.payAmount} ${String(data.payCurrency).toUpperCase()}`;
-    document.getElementById('crypto-pay-address').textContent = data.payAddress;
-    document.getElementById('crypto-invoice-status').textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()}`;
+    const paymentId = data.paymentId || data.payment_id || data.id || '';
+    const payAmount = data.payAmount ?? data.pay_amount ?? '';
+    const payAddress = data.payAddress ?? data.pay_address ?? '';
+    const resolvedCurrency = String(data.payCurrency || data.pay_currency || payCurrency).toUpperCase();
+    const paymentStatus = String(data.paymentStatus || data.payment_status || 'waiting').toUpperCase();
+    const invoiceUrl = data.invoiceUrl || data.invoice_url || '';
 
-    const linkEl = document.getElementById('crypto-invoice-link');
-    if (data.invoiceUrl) {
-      linkEl.href = data.invoiceUrl;
-      linkEl.classList.remove('hidden');
-    } else {
-      linkEl.classList.add('hidden');
+    if (!paymentId && !payAddress && !invoiceUrl) {
+      console.error('NOWPayments response missing payment details:', data);
+      setVerifyStatusEl(statusMsgEl, 'Invoice response was missing payment details. Please try again or contact support.', 'is-error');
+      return;
     }
 
-    document.getElementById('crypto-invoice-box').classList.remove('hidden');
+    currentCheckoutState.paymentId = paymentId;
+    document.getElementById('crypto-pay-amount').textContent = `${payAmount} ${resolvedCurrency}`.trim();
+    document.getElementById('crypto-pay-address').textContent = payAddress || 'See NOWPayments invoice link below';
+    document.getElementById('crypto-invoice-status').textContent = `Status: ${paymentStatus}`;
+
+    const linkEl = document.getElementById('crypto-invoice-link');
+    if (linkEl) {
+      if (invoiceUrl) {
+        linkEl.href = invoiceUrl;
+        linkEl.classList.remove('hidden');
+      } else {
+        linkEl.href = '#';
+        linkEl.classList.add('hidden');
+      }
+    }
+
+    hideStatusEl(statusMsgEl);
+    invoiceBoxEl?.classList.remove('hidden');
   } catch (err) {
-    console.error(err);
-    alert(`Failed to connect to crypto payment service: ${err.message || err}`);
+    console.error('NOWPayments create-payment error:', err);
+    setVerifyStatusEl(
+      statusMsgEl,
+      `Connection error (${err.message || 'failed to reach crypto payment service'}).`,
+      'is-error'
+    );
   } finally {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-coins"></i> Pay with Crypto';
@@ -1285,18 +1326,25 @@ async function startNowPaymentsCheckout() {
 }
 
 async function checkNowPaymentsStatus() {
-  const { paymentId, productId, price, tierName, buyerEmail } = currentCheckoutState;
-  if (!paymentId) return;
-
+  const { paymentId, productId, price, tierName, buyerEmail, verifiedEmailToken } = currentCheckoutState;
   const statusEl = document.getElementById('crypto-invoice-status');
-  statusEl.textContent = 'Checking blockchain confirmation...';
+  const statusMsgEl = document.getElementById('crypto-status-message');
+
+  if (!paymentId) {
+    setVerifyStatusEl(statusMsgEl, 'No active payment ID found. Click "Pay with Crypto" to generate an invoice first.', 'is-error');
+    return;
+  }
+
+  hideStatusEl(statusMsgEl);
+  if (statusEl) statusEl.textContent = 'Checking blockchain confirmation...';
 
   try {
     const params = new URLSearchParams({
       productId: productId || '',
       price: price || '',
       tierName: tierName || 'License',
-      buyerEmail: buyerEmail || ''
+      buyerEmail: buyerEmail || '',
+      verifiedEmailToken: verifiedEmailToken || ''
     });
     const res = await fetch(apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`), {
       mode: 'cors',
@@ -1304,7 +1352,7 @@ async function checkNowPaymentsStatus() {
     });
     const data = await parseJsonSafe(res);
 
-    if (data.success && data.paid) {
+    if (res.ok && data.success && data.paid) {
       showPurchasePulse(price);
       document.getElementById('checkout-email-group').classList.add('hidden');
       document.getElementById('payment-method-selector').classList.add('hidden');
@@ -1312,12 +1360,19 @@ async function checkNowPaymentsStatus() {
       document.getElementById('display-license-key').innerText = data.licenseKey;
       document.getElementById('final-download-btn').href = apiUrl(`/api/download/${data.downloadToken}`);
       document.getElementById('download-box').classList.remove('hidden');
+    } else if (!res.ok || (data && data.success === false)) {
+      const errMsg = (data && data.message) || `Status check failed (HTTP ${res.status}).`;
+      if (statusEl) statusEl.textContent = errMsg;
     } else {
-      statusEl.textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()} — Not confirmed yet.`;
+      if (statusEl) {
+        statusEl.textContent = `Status: ${String(data.paymentStatus || data.payment_status || 'waiting').toUpperCase()} — Not confirmed yet.`;
+      }
     }
   } catch (err) {
-    console.error(err);
-    statusEl.textContent = `Unable to check payment status right now: ${err.message || err}`;
+    console.error('NOWPayments status error:', err);
+    if (statusEl) {
+      statusEl.textContent = `Unable to check payment status right now: ${err.message || err}`;
+    }
   }
 }
 
