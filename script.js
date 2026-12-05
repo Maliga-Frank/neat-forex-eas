@@ -1241,124 +1241,83 @@ async function startNowPaymentsCheckout() {
   const buyerEmail = getValidatedBuyerEmail();
   if (!buyerEmail) return;
 
-  const { productId, tierName, verifiedEmailToken } = currentCheckoutState;
-  const currencySelect = document.getElementById('crypto-currency-select');
-  const payCurrency = currencySelect ? currencySelect.value : 'usdtbep20';
+  const { productId, price, tierName } = currentCheckoutState;
+  const payCurrency = document.getElementById('crypto-currency-select').value;
   const btn = document.getElementById('create-crypto-invoice-btn');
-  const invoiceBox = document.getElementById('crypto-invoice-box');
-  const statusEl = document.getElementById('crypto-invoice-status');
 
-  if (btn) {
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating Crypto Address...';
-  }
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating Crypto Address...';
 
   try {
-    const { res, data } = await postJsonApi('/api/nowpayments/create-payment', {
+    const { data } = await postJsonApi('/api/nowpayments/create-payment', {
       productId,
+      price,
       tierName,
       payCurrency,
-      buyerEmail,
-      verifiedEmailToken
+      buyerEmail
     });
-
-    if (!res.ok || !data.success || !data.paymentId) {
-      const errMsg = data?.message || `Could not create NOWPayments invoice (HTTP ${res.status}).`;
-      if (invoiceBox) {
-        document.getElementById('crypto-pay-amount').textContent = '—';
-        document.getElementById('crypto-pay-address').textContent = '—';
-        invoiceBox.classList.remove('hidden');
-        document.getElementById('crypto-invoice-link')?.classList.add('hidden');
-      }
-      if (statusEl) statusEl.textContent = `Error: ${errMsg}`;
+    if (!data.success) {
+      alert(data.message || 'Could not create NOWPayments invoice.');
       return;
     }
 
     currentCheckoutState.paymentId = data.paymentId;
-    document.getElementById('crypto-pay-amount').textContent =
-      `${data.payAmount ?? ''} ${String(data.payCurrency || payCurrency).toUpperCase()}`.trim();
-    document.getElementById('crypto-pay-address').textContent = data.payAddress || 'Pending address';
-    if (statusEl) {
-      statusEl.textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()} — Send exact amount above, then click Check Payment.`;
-    }
+    document.getElementById('crypto-pay-amount').textContent = `${data.payAmount} ${String(data.payCurrency).toUpperCase()}`;
+    document.getElementById('crypto-pay-address').textContent = data.payAddress;
+    document.getElementById('crypto-invoice-status').textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()}`;
 
     const linkEl = document.getElementById('crypto-invoice-link');
-    if (linkEl) {
-      if (data.invoiceUrl) {
-        linkEl.href = data.invoiceUrl;
-        linkEl.classList.remove('hidden');
-      } else {
-        linkEl.classList.add('hidden');
-      }
+    if (data.invoiceUrl) {
+      linkEl.href = data.invoiceUrl;
+      linkEl.classList.remove('hidden');
+    } else {
+      linkEl.classList.add('hidden');
     }
 
-    invoiceBox?.classList.remove('hidden');
+    document.getElementById('crypto-invoice-box').classList.remove('hidden');
   } catch (err) {
-    console.error('NOWPayments create error:', err);
-    if (invoiceBox) invoiceBox.classList.remove('hidden');
-    if (statusEl) {
-      statusEl.textContent = `Connection error: ${err?.message || 'Unable to reach crypto payment service.'}`;
-    }
+    console.error(err);
+    alert(`Failed to connect to crypto payment service: ${err.message || err}`);
   } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-coins"></i> Pay with Crypto';
-    }
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-coins"></i> Pay with Crypto';
   }
 }
 
 async function checkNowPaymentsStatus() {
-  const { paymentId, productId, price, tierName, buyerEmail, verifiedEmailToken } = currentCheckoutState;
+  const { paymentId, productId, price, tierName, buyerEmail } = currentCheckoutState;
+  if (!paymentId) return;
+
   const statusEl = document.getElementById('crypto-invoice-status');
-
-  if (!paymentId) {
-    if (statusEl) statusEl.textContent = 'Generate a crypto address first using "Pay with Crypto".';
-    return;
-  }
-
-  if (statusEl) statusEl.textContent = 'Checking blockchain confirmation...';
+  statusEl.textContent = 'Checking blockchain confirmation...';
 
   try {
     const params = new URLSearchParams({
       productId: productId || '',
       price: price || '',
       tierName: tierName || 'License',
-      buyerEmail: buyerEmail || '',
-      verifiedEmailToken: verifiedEmailToken || ''
+      buyerEmail: buyerEmail || ''
     });
-
-    const res = await fetch(
-      apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`),
-      {
-        mode: 'cors',
-        headers: { 'Accept': 'application/json' }
-      }
-    );
+    const res = await fetch(apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`), {
+      mode: 'cors',
+      headers: { 'Accept': 'application/json' }
+    });
     const data = await parseJsonSafe(res);
 
-    if (!res.ok || !data.success) {
-      if (statusEl) {
-        statusEl.textContent = `Status check failed: ${data?.message || `HTTP ${res.status}`}`;
-      }
-      return;
-    }
-
-    if (data.paid) {
+    if (data.success && data.paid) {
       showPurchasePulse(price);
-      document.getElementById('checkout-email-group')?.classList.add('hidden');
-      document.getElementById('payment-method-selector')?.classList.add('hidden');
-      document.getElementById('crypto-panel')?.classList.add('hidden');
+      document.getElementById('checkout-email-group').classList.add('hidden');
+      document.getElementById('payment-method-selector').classList.add('hidden');
+      document.getElementById('crypto-panel').classList.add('hidden');
       document.getElementById('display-license-key').innerText = data.licenseKey;
       document.getElementById('final-download-btn').href = apiUrl(`/api/download/${data.downloadToken}`);
-      document.getElementById('download-box')?.classList.remove('hidden');
-    } else if (statusEl) {
+      document.getElementById('download-box').classList.remove('hidden');
+    } else {
       statusEl.textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()} — Not confirmed yet.`;
     }
   } catch (err) {
-    console.error('NOWPayments status error:', err);
-    if (statusEl) {
-      statusEl.textContent = `Unable to check payment status right now: ${err?.message || err}`;
-    }
+    console.error(err);
+    statusEl.textContent = `Unable to check payment status right now: ${err.message || err}`;
   }
 }
 
