@@ -159,16 +159,16 @@ const BROKER_PARTNERS = [
     name: 'HFM',
     verificationMode: 'manual',
     logo: 'images/broker-hfm.jpg',
-    referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
+    referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
     referralCode: '30612472',
     supportsCopyTrade: true,
     copyNote: 'Flexible account types with built-in copy trading support.',
     eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
-      'trend-master': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_TREND', code: 'HFM-TREND-01' },
-      'nexus-grid': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_NEXUS', code: 'HFM-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_SNIPER', code: 'HFM-SNIPER-01' },
-      'volatility-breakout': { url: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
+      'gold-buzz-pro': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
+      'trend-master': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_TREND', code: 'HFM-TREND-01' },
+      'nexus-grid': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_NEXUS', code: 'HFM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_SNIPER', code: 'HFM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
     }
   },
   {
@@ -176,7 +176,7 @@ const BROKER_PARTNERS = [
     name: 'Tickmill',
     verificationMode: 'manual',
     logo: 'images/broker-tickmill.jpg',
-    referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
+    referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
     referralCode: 'IB41276012',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.',
