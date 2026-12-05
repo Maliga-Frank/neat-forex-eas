@@ -577,15 +577,19 @@
           <div class="crypto-currency-row">
             <label for="crypto-currency-select">Pay With Coin &amp; Network</label>
             <select id="crypto-currency-select">
-              <option value="usdtbep20">USDT (BEP20 / BSC)</option>
+              <option value="usdtbsc">USDT (BEP20 / BSC)</option>
               <option value="usdttrc20">USDT (TRC20 / TRON)</option>
               <option value="usdcbsc">USDC (BEP20 / BSC)</option>
+              <option value="usdctrc20">USDC (TRC20 / TRON)</option>
               <option value="bnbbsc">BNB (BEP20 / BSC)</option>
+              <option value="eth">ETH (Ethereum Mainnet)</option>
             </select>
           </div>
           <button type="button" id="create-crypto-invoice-btn" class="btn crypto-pay-btn" onclick="startNowPaymentsCheckout()">
             <i class="fa-solid fa-coins"></i> Pay with Crypto
           </button>
+
+          <div id="crypto-error-banner" class="email-verify-status is-error hidden" aria-live="polite"></div>
 
           <div id="crypto-invoice-box" class="crypto-invoice-box hidden">
             <p class="invoice-label">Send Exact Crypto Amount:</p>
