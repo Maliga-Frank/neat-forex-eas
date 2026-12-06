@@ -27,7 +27,7 @@ const EAPRODUCTS = [
     priceOnce: '199.00',
     desc: 'High-frequency momentum scalper engineered specifically for XAUUSD (Gold). Low drawdown, smart trailing stop, and automated news filter to dodge high volatility spikes.',
     img: 'images/glisten-bars.jpg',
-    myfxbookUrl: 'https://www.myfxbook.com/members/neatforexeas/glisten-bars-xauusd',
+    myfxbookUrl: 'https://www.myfxbook.com/members/tradoquent/glisten-bars-xauusd',
     gain: '+342.8%',
     pf: '2.45',
     dd: '8.2%',
@@ -42,7 +42,7 @@ const EAPRODUCTS = [
   {
     id: 'trend-master',
     live: false,
-    name: 'Neat Forex Trend Master EA',
+    name: 'Tradoquent Trend Master EA',
     badge: 'Coming Soon',
     pair: 'EURUSD',
     strategyType: 'Trend',
@@ -67,7 +67,7 @@ const EAPRODUCTS = [
   {
     id: 'nexus-grid',
     live: false,
-    name: 'Neat Forex Nexus Grid EA',
+    name: 'Tradoquent Nexus Grid EA',
     badge: 'Coming Soon',
     pair: 'Multi',
     strategyType: 'Averaging',
@@ -92,7 +92,7 @@ const EAPRODUCTS = [
   {
     id: 'news-flash-sniper',
     live: false,
-    name: 'Neat Forex News Flash Sniper',
+    name: 'Tradoquent News Flash Sniper',
     badge: 'Coming Soon',
     pair: 'XAUUSD',
     strategyType: 'Hedging',
@@ -117,7 +117,7 @@ const EAPRODUCTS = [
   {
     id: 'volatility-breakout',
     live: false,
-    name: 'Neat Forex Volatility Breakout',
+    name: 'Tradoquent Volatility Breakout',
     badge: 'Coming Soon',
     pair: 'EURUSD',
     strategyType: 'Breakout',
@@ -159,16 +159,16 @@ const BROKER_PARTNERS = [
     name: 'HFM',
     verificationMode: 'manual',
     logo: 'images/broker-hfm.jpg',
-    referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
-    referralCode: '30612472',
+    referralUrl: 'https://www.hfm.com/?refid=DUMMY_HFM',
+    referralCode: 'TQ-HFM-004',
     supportsCopyTrade: true,
     copyNote: 'Flexible account types with built-in copy trading support.',
     eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
-      'trend-master': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_TREND', code: 'HFM-TREND-01' },
-      'nexus-grid': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_NEXUS', code: 'HFM-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_SNIPER', code: 'HFM-SNIPER-01' },
-      'volatility-breakout': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
+      'gold-buzz-pro': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
+      'trend-master': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_TREND', code: 'HFM-TREND-01' },
+      'nexus-grid': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_NEXUS', code: 'HFM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_SNIPER', code: 'HFM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
     }
   },
   {
@@ -176,8 +176,8 @@ const BROKER_PARTNERS = [
     name: 'Tickmill',
     verificationMode: 'manual',
     logo: 'images/broker-tickmill.jpg',
-    referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
-    referralCode: 'IB41276012',
+    referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
+    referralCode: 'TQ-TM-003',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.',
     eaCopyLinks: {
