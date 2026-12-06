@@ -25,47 +25,49 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="nav-left">
-      <div class="logo" onclick="showSection('home-section')">Tradoquent</div>
+      <button type="button" class="logo" onclick="showSection('home-section')" aria-label="Tradoquent Home">Tradoquent</button>
     </div>
     <div class="nav-right">
-      <button id="menu-btn" class="menu-btn" aria-label="Open Navigation">
-        <i class="fa-solid fa-bars"></i>
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open Navigation" aria-controls="sidebar" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </div>
   </header>
 
   <!-- Sidebar Drawer -->
-  <div id="sidebar" class="sidebar">
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
     <div class="sidebar-header">
       <h3>Tradoquent</h3>
-      <button id="close-btn" class="close-btn">&times;</button>
+      <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
     </div>
-    <ul class="sidebar-links">
-      <li><a href="/" class="sidebar-link active" data-target="home-section"><i class="fa-solid fa-house"></i> Home</a></li>
-      <li><a href="/products" class="sidebar-link" data-target="products-section"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
-      <li><a href="/referrals" class="sidebar-link" data-target="referrals-section"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
-      <li><a href="/copy-trading" class="sidebar-link" data-target="copy-trading-section"><i class="fa-solid fa-copy"></i> Copy Trading</a></li>
-      <li><a href="/knowledge-hub" class="sidebar-link" data-target="knowledge-hub-section"><i class="fa-solid fa-book-open"></i> Knowledge Hub</a></li>
-      <li><a href="/contact" class="sidebar-link" data-target="contact-section"><i class="fa-solid fa-headset"></i> Support &amp; Socials</a></li>
-    </ul>
+    <nav>
+      <ul class="sidebar-links">
+        <li><a href="/" class="sidebar-link active" data-target="home-section"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+        <li><a href="/products" class="sidebar-link" data-target="products-section"><i class="fa-solid fa-robot" aria-hidden="true"></i> Expert Advisors</a></li>
+        <li><a href="/referrals" class="sidebar-link" data-target="referrals-section"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Referrals Plan</a></li>
+        <li><a href="/copy-trading" class="sidebar-link" data-target="copy-trading-section"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy Trading</a></li>
+        <li><a href="/knowledge-hub" class="sidebar-link" data-target="knowledge-hub-section"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Knowledge Hub</a></li>
+        <li><a href="/contact" class="sidebar-link" data-target="contact-section"><i class="fa-solid fa-headset" aria-hidden="true"></i> Support &amp; Socials</a></li>
+      </ul>
+    </nav>
     <div class="sidebar-support-note">
-      <i class="fa-solid fa-envelope"></i>
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
       <a href="mailto:support@tradoquent.com">support@tradoquent.com</a>
     </div>
-  </div>
-  <div id="backdrop" class="backdrop"></div>
+  </aside>
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
   <!-- Live Purchase Pulse Toast -->
-  <div id="purchase-pulse-toast" class="purchase-pulse-toast" aria-live="polite">
-    <span class="pulse-dot"></span>
+  <div id="purchase-pulse-toast" class="purchase-pulse-toast" role="status" aria-live="polite">
+    <span class="pulse-dot" aria-hidden="true"></span>
     <span id="purchase-pulse-text">A purchase of $199.00 has been made</span>
   </div>
 
   <!-- Main Container -->
-  <main class="main-container">
+  <main id="main-content" class="main-container">
 
     <!-- HOME SECTION -->
-    <section id="home-section" class="content-section section-home active">
+    <section id="home-section" class="content-section section-home active" aria-label="Overview">
       <div class="home-fullpage-stack">
 
         <!-- 1. Concise Intro + Floating Lifelike EA Preview Below -->
@@ -78,7 +80,7 @@
               </p>
               <div class="home-block-actions">
                 <button type="button" class="btn buy home-toggle-btn" onclick="showSection('products-section')">
-                  Explore Expert Advisors <i class="fa-solid fa-arrow-right"></i>
+                  Explore Expert Advisors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -101,7 +103,7 @@
               </p>
               <div class="ea-floating-actions">
                 <button type="button" class="btn buy ea-floating-primary-btn" onclick="showSection('products-section')">
-                  <i class="fa-solid fa-robot"></i> Explore Expert Advisors
+                  <i class="fa-solid fa-robot" aria-hidden="true"></i> Explore Expert Advisors
                 </button>
               </div>
             </div>
@@ -130,7 +132,7 @@
 
             <div class="home-block-actions">
               <button type="button" class="btn buy home-toggle-btn" onclick="showSection('referrals-section')">
-                Explore Referrals Plan <i class="fa-solid fa-arrow-right"></i>
+                Explore Referrals Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -145,7 +147,7 @@
             </p>
             <div class="home-block-actions">
               <button type="button" class="btn buy home-toggle-btn" onclick="showSection('copy-trading-section')">
-                Explore Copy Trading <i class="fa-solid fa-arrow-right"></i>
+                Explore Copy Trading <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -160,7 +162,7 @@
             </p>
             <div class="home-block-actions">
               <button type="button" class="btn buy home-toggle-btn" onclick="showSection('knowledge-hub-section')">
-                Explore Knowledge Hub <i class="fa-solid fa-arrow-right"></i>
+                Explore Knowledge Hub <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -170,8 +172,10 @@
     </section>
 
     <!-- EXPERT ADVISORS / PRODUCTS SECTION -->
-    <section id="products-section" class="content-section section-products">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="products-section" class="content-section section-products" aria-label="Expert Advisors">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
       <div class="hero">
         <span class="editorial-kicker">Available Systems</span>
@@ -182,10 +186,10 @@
       <!-- Collapsible Filter Drawer -->
       <div class="filter-toolbar">
         <button type="button" id="filter-toggle-btn" class="filter-toggle-btn" aria-expanded="false" aria-controls="filter-drawer">
-          <i class="fa-solid fa-sliders"></i>
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i>
           <span>Filters</span>
           <span id="active-filter-count" class="filter-count-pill hidden">0</span>
-          <i id="filter-chevron" class="fa-solid fa-chevron-down filter-chevron"></i>
+          <i id="filter-chevron" class="fa-solid fa-chevron-down filter-chevron" aria-hidden="true"></i>
         </button>
         <button type="button" class="reset-filter-btn inline-reset-btn" onclick="resetFilters()">Reset</button>
       </div>
@@ -236,8 +240,10 @@
     </section>
 
     <!-- REFERRALS PLAN SECTION -->
-    <section id="referrals-section" class="content-section section-referrals">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="referrals-section" class="content-section section-referrals" aria-label="Referrals Plan">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
       <div class="hero">
         <span class="editorial-kicker">IB Partner Program</span>
@@ -250,7 +256,7 @@
       <!-- 1. Automatic Verification Brokers -->
       <div class="referral-mode-block">
         <div class="referral-mode-header">
-          <span class="referral-mode-badge is-auto"><i class="fa-solid fa-bolt"></i> Automatic Verification</span>
+          <span class="referral-mode-badge is-auto"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Automatic Verification</span>
           <h2>Automatic Verification Brokers</h2>
           <p>Instant partner verification through our API. Once verified, your EA license and .ex5 download link are sent to your email right away.</p>
         </div>
@@ -262,7 +268,7 @@
       <!-- 2. Manual Verification Brokers -->
       <div class="referral-mode-block">
         <div class="referral-mode-header">
-          <span class="referral-mode-badge is-manual"><i class="fa-solid fa-user-check"></i> Manual Verification</span>
+          <span class="referral-mode-badge is-manual"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Manual Verification</span>
           <h2>Manual Verification Brokers</h2>
           <p>After verifying your email, entering your account number, and clicking Verify &amp; Send EA, your request enters <strong>Pending Approval</strong> and you receive an email with a wait window of up to <strong>24 hours</strong>. If approved, your EA is sent to your email automatically, and your status for that account number and email together stays saved when you leave and return later.</p>
         </div>
@@ -273,8 +279,10 @@
     </section>
 
     <!-- COPY TRADING SECTION -->
-    <section id="copy-trading-section" class="content-section section-copy-trading">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="copy-trading-section" class="content-section section-copy-trading" aria-label="Copy Trading">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
       <div class="hero">
         <span class="editorial-kicker">Mirror Execution</span>
@@ -290,8 +298,10 @@
     </section>
 
     <!-- KNOWLEDGE HUB SECTION -->
-    <section id="knowledge-hub-section" class="content-section section-knowledge">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="knowledge-hub-section" class="content-section section-knowledge" aria-label="Knowledge Hub">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
       <div class="hero">
         <span class="editorial-kicker">Playbooks &amp; Guides</span>
@@ -301,8 +311,10 @@
     </section>
 
     <!-- SUPPORT & SOCIALS SECTION -->
-    <section id="contact-section" class="content-section section-support">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="contact-section" class="content-section section-support" aria-label="Support and Socials">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
       <div class="hero">
         <span class="editorial-kicker">Client Desk</span>
@@ -313,7 +325,7 @@
       <div class="support-layout-grid">
         <div class="support-card" id="support-email-card">
           <div class="support-card-header">
-            <i class="fa-solid fa-envelope-open-text"></i>
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
             <div>
               <h3>Support Desk</h3>
               <p>Direct ticket, licensing &amp; setup assistance</p>
@@ -326,15 +338,15 @@
             <span class="support-socials-label">Official Channels &amp; Statements</span>
             <div class="support-social-icons" aria-label="Join Tradoquent social channels and Myfxbook">
               <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link" title="Telegram Channel" aria-label="Telegram Channel">
-                <i class="fa-brands fa-telegram"></i>
+                <i class="fa-brands fa-telegram" aria-hidden="true"></i>
                 <span>Telegram Channel</span>
               </a>
               <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link" title="Discord" aria-label="Discord">
-                <i class="fa-brands fa-discord"></i>
+                <i class="fa-brands fa-discord" aria-hidden="true"></i>
                 <span>Discord</span>
               </a>
               <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link" title="WhatsApp Channel" aria-label="WhatsApp Channel">
-                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                 <span>WhatsApp Channel</span>
               </a>
               <a href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="support-social-link" title="Myfxbook" aria-label="Myfxbook">
@@ -353,13 +365,17 @@
     </section>
 
     <!-- INDIVIDUAL EA SHOWCASE PAGE -->
-    <section id="product-detail-section" class="content-section section-detail">
+    <section id="product-detail-section" class="content-section section-detail" aria-label="Expert Advisor Details">
       <div class="detail-nav-actions">
-        <button type="button" class="back-btn" onclick="showSection('products-section')"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</button>
-        <button type="button" class="back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-house"></i> Back to Home</button>
+        <button type="button" class="back-btn" onclick="showSection('products-section')">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Fleet
+        </button>
+        <button type="button" class="back-btn" onclick="showSection('home-section')">
+          <i class="fa-solid fa-house" aria-hidden="true"></i> Back to Home
+        </button>
       </div>
 
-      <div class="strategy-rules-container-full">
+      <article class="strategy-rules-container-full">
         <div class="detail-top-header">
           <span id="detail-badge" class="ea-badge-pill detail-xau-tag">XAUUSD · Live · Best Seller</span>
         </div>
@@ -369,16 +385,16 @@
         <h2 id="detail-title">EA Title</h2>
         <p id="detail-desc" class="detail-lead-desc">Detailed description...</p>
 
-        <h3 class="detail-sub-heading"><i class="fa-solid fa-list-check"></i> Strategy Rules &amp; Characteristics</h3>
+        <h3 class="detail-sub-heading"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Strategy Rules &amp; Characteristics</h3>
         <div class="floating-rules-grid" id="characteristics-container">
           <!-- Populated dynamically -->
         </div>
-      </div>
+      </article>
 
       <div class="showcase-bottom-row-two">
         <div class="showcase-sub-box">
           <div class="sub-box-header">
-            <h3><i class="fa-solid fa-shield-halved"></i> License &amp; Purchase</h3>
+            <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> License &amp; Purchase</h3>
             <p>Instant download, email receipt &amp; 5-device key.</p>
           </div>
           <div class="pricing-options-stack" id="pricing-options-stack">
@@ -388,7 +404,7 @@
 
         <div class="showcase-sub-box">
           <div class="sub-box-header">
-            <h3><i class="fa-solid fa-chart-line"></i> Verified Performance</h3>
+            <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Verified Performance</h3>
             <p>Audited track record on Myfxbook.</p>
           </div>
           <div class="metrics-mini-grid">
@@ -407,44 +423,44 @@
           </div>
           <a id="myfxbook-link-card" href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="myfxbook-verify-box">
             <div class="myfxbook-verify-left">
-              <span class="myfxbook-badge-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+              <span class="myfxbook-badge-icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span>
               <div>
                 <div class="myfxbook-verify-title">View Live Results on Myfxbook</div>
                 <div id="myfxbook-verify-sub" class="myfxbook-verify-sub">Opens verified statement for this EA</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square myfxbook-ext-icon"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square myfxbook-ext-icon" aria-hidden="true"></i>
           </a>
         </div>
       </div>
 
       <div class="youtube-sliding-section">
-        <h3><i class="fa-brands fa-youtube"></i> Historical Backtest &amp; Strategy Videos</h3>
+        <h3><i class="fa-brands fa-youtube" aria-hidden="true"></i> Historical Backtest &amp; Strategy Videos</h3>
         <p class="sub-box-caption">Scroll horizontally to watch backtest executions and setup walkthroughs.</p>
 
         <div class="videos-horizontal-strip">
           <div class="video-thumb-card">
             <h4>1. Stress Test Walkthrough</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 1" frameborder="0" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Stress Test Walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>
           <div class="video-thumb-card">
             <h4>2. Live ECN Broker Feed</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 2" frameborder="0" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Live ECN Broker Feed" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>
           <div class="video-thumb-card">
             <h4>3. Risk Management Guide</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 3" frameborder="0" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Risk Management Guide" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>
           <div class="video-thumb-card">
             <h4>4. Multi-Pair Setup</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 4" frameborder="0" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Multi-Pair Setup" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>
         </div>
@@ -452,10 +468,12 @@
     </section>
 
     <!-- TERMS OF SERVICE SECTION -->
-    <section id="terms-section" class="content-section">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="terms-section" class="content-section" aria-label="Terms of Service">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
-      <div class="policy-card-white">
+      <article class="policy-card-white">
         <h2>Terms of Service</h2>
         <div class="policy-date">Last updated: December 2026</div>
         <p>By downloading, purchasing, or activating any Tradoquent Expert Advisor, you agree to comply with our institutional licensing and risk disclosure terms.</p>
@@ -463,33 +481,37 @@
         <p>Each license grants activation rights for up to 5 distinct MetaTrader 5 accounts or hardware devices as verified by our automated licensing server upon startup.</p>
         <h3>2. Financial Risk Warning</h3>
         <p>Trading leveraged financial instruments involves substantial risk of loss. Past algorithmic performance does not guarantee future results.</p>
-      </div>
+      </article>
     </section>
 
     <!-- PRIVACY POLICY SECTION -->
-    <section id="privacy-section" class="content-section">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="privacy-section" class="content-section" aria-label="Privacy Policy">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
-      <div class="policy-card-white">
+      <article class="policy-card-white">
         <h2>Privacy Policy</h2>
         <div class="policy-date">Last updated: December 2026</div>
         <p>Tradoquent respects client confidentiality and ensures secure handling of transaction metadata.</p>
         <h3>1. Information Processing</h3>
         <p>Checkout and payments are processed via PayPal and NOWPayments crypto gateway. We retain order identifiers, delivery email addresses, and assigned license keys necessary for delivery and device verification.</p>
-      </div>
+      </article>
     </section>
 
     <!-- REFUND POLICY SECTION -->
-    <section id="refund-section" class="content-section">
-      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+    <section id="refund-section" class="content-section" aria-label="Refund Policy">
+      <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
+      </button>
 
-      <div class="policy-card-white">
+      <article class="policy-card-white">
         <h2>Refund &amp; License Policy</h2>
         <div class="policy-date">Last updated: December 2026</div>
         <p>Due to the instantaneous digital delivery of compiled MQL5 binaries (.ex5) and license keys, all sales are final.</p>
         <h3>1. Free Trial Evaluation</h3>
         <p>We provide fully functional demo versions for live Expert Advisors. Clients are strongly encouraged to test on demo accounts prior to purchasing lifetime or monthly subscriptions.</p>
-      </div>
+      </article>
     </section>
 
   </main>
@@ -502,13 +524,13 @@
         <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
         <div class="footer-social-row" aria-label="Official community and results links">
           <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Telegram Channel" aria-label="Telegram Channel">
-            <i class="fa-brands fa-telegram"></i>
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
           </a>
           <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Discord" aria-label="Discord">
-            <i class="fa-brands fa-discord"></i>
+            <i class="fa-brands fa-discord" aria-hidden="true"></i>
           </a>
           <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="WhatsApp Channel" aria-label="WhatsApp Channel">
-            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
           </a>
           <a href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Myfxbook" aria-label="Myfxbook">
             <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -521,7 +543,7 @@
         </div>
       </div>
 
-      <div class="footer-col">
+      <nav class="footer-col" aria-label="Footer Navigation">
         <h4>Navigation</h4>
         <ul class="footer-links">
           <li><a href="/" data-target="home-section" class="footer-nav-link">Home</a></li>
@@ -531,7 +553,7 @@
           <li><a href="/knowledge-hub" data-target="knowledge-hub-section" class="footer-nav-link">Knowledge Hub</a></li>
           <li><a href="/contact" data-target="contact-section" class="footer-nav-link">Support &amp; Socials</a></li>
         </ul>
-      </div>
+      </nav>
 
       <div class="footer-col">
         <h4>Expert Advisors</h4>
@@ -540,14 +562,14 @@
         </ul>
       </div>
 
-      <div class="footer-col">
+      <nav class="footer-col" aria-label="Store Policies">
         <h4>Store Policies</h4>
         <ul class="footer-links">
           <li><a href="/terms" data-target="terms-section" class="footer-nav-link">Terms of Service</a></li>
           <li><a href="/privacy" data-target="privacy-section" class="footer-nav-link">Privacy Policy</a></li>
           <li><a href="/refund" data-target="refund-section" class="footer-nav-link">Refund Policy</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 Tradoquent (tradoquent.com). All rights reserved. High Risk Trading Disclaimer applies.</p>
@@ -555,9 +577,9 @@
   </footer>
 
   <!-- Checkout Modal (PayPal / PayPal Card + NOWPayments Crypto) -->
-  <div id="checkout-modal" class="modal">
+  <div id="checkout-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
     <div class="modal-box">
-      <span class="close-modal" onclick="closeCheckout()">&times;</span>
+      <button type="button" class="close-modal" onclick="closeCheckout()" aria-label="Close Checkout">&times;</button>
       <h3 id="modal-product-title">Secure Checkout</h3>
       <div id="modal-product-price" class="modal-price-display"></div>
 
@@ -567,7 +589,7 @@
         <div class="email-verify-row">
           <input type="email" id="checkout-email" placeholder="you@example.com" autocomplete="email" required>
           <button type="button" id="checkout-send-code-btn" class="btn demo verify-action-btn" onclick="sendCheckoutVerificationCode()">
-            <i class="fa-solid fa-envelope-circle-check"></i> Verify
+            <i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i> Verify
           </button>
         </div>
 
@@ -587,28 +609,28 @@
       <!-- Locked until email is verified -->
       <div id="checkout-payment-gate" class="payment-gate-locked">
         <!-- Payment Method Selector -->
-        <div id="payment-method-selector" class="payment-method-tabs">
-          <button type="button" id="tab-paypal" class="payment-tab active" onclick="switchPaymentMethod('paypal')">
-            <i class="fa-brands fa-paypal"></i> PayPal / Card
+        <div id="payment-method-selector" class="payment-method-tabs" role="tablist" aria-label="Payment Methods">
+          <button type="button" id="tab-paypal" class="payment-tab active" role="tab" aria-selected="true" onclick="switchPaymentMethod('paypal')">
+            <i class="fa-brands fa-paypal" aria-hidden="true"></i> PayPal / Card
           </button>
-          <button type="button" id="tab-crypto" class="payment-tab" onclick="switchPaymentMethod('crypto')">
-            <i class="fa-brands fa-bitcoin"></i> Crypto (NOWPayments)
+          <button type="button" id="tab-crypto" class="payment-tab" role="tab" aria-selected="false" onclick="switchPaymentMethod('crypto')">
+            <i class="fa-brands fa-bitcoin" aria-hidden="true"></i> Crypto (NOWPayments)
           </button>
         </div>
 
-        <div id="loading-spinner" class="hidden">
-          <div class="spinner"></div>
+        <div id="loading-spinner" class="hidden" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
           <p id="loading-status-text" class="loading-status-copy">Verifying payment &amp; sending license email...</p>
         </div>
 
         <!-- PayPal / PayPal Card Panel -->
-        <div id="paypal-panel" class="payment-panel">
+        <div id="paypal-panel" class="payment-panel" role="tabpanel" aria-labelledby="tab-paypal">
           <p class="payment-sub-hint">Pay securely with your PayPal balance or debit/credit card via PayPal.</p>
           <div id="paypal-button-container"></div>
         </div>
 
         <!-- NOWPayments Crypto Panel -->
-        <div id="crypto-panel" class="payment-panel hidden">
+        <div id="crypto-panel" class="payment-panel hidden" role="tabpanel" aria-labelledby="tab-crypto">
           <p class="payment-sub-hint">Select a coin and network to generate a NOWPayments invoice.</p>
           <div class="crypto-currency-row">
             <label for="crypto-currency-select">Pay With Coin &amp; Network</label>
@@ -622,7 +644,7 @@
             </select>
           </div>
           <button type="button" id="create-crypto-invoice-btn" class="btn crypto-pay-btn" onclick="startNowPaymentsCheckout()">
-            <i class="fa-solid fa-coins"></i> Pay with Crypto
+            <i class="fa-solid fa-coins" aria-hidden="true"></i> Pay with Crypto
           </button>
 
           <div id="crypto-error-banner" class="email-verify-status is-error hidden" aria-live="polite"></div>
@@ -635,11 +657,11 @@
             </div>
             <p id="crypto-invoice-status" class="invoice-status-text">Waiting for payment...</p>
             <div class="crypto-actions-row">
-              <a id="crypto-invoice-link" href="#" target="_blank" rel="noopener" class="btn demo">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open NOWPayments Page
+              <a id="crypto-invoice-link" href="#" target="_blank" rel="noopener noreferrer" class="btn demo">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open NOWPayments Page
               </a>
               <button type="button" class="btn buy" onclick="checkNowPaymentsStatus()">
-                <i class="fa-solid fa-rotate"></i> Check Payment
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Check Payment
               </button>
             </div>
           </div>
@@ -652,7 +674,9 @@
         <div class="license-box-code">
           <code id="display-license-key">TQ-XXXX-XXXX</code>
         </div>
-        <a id="final-download-btn" href="#" class="btn buy full-width-btn"><i class="fa-solid fa-download"></i> Download .ex5 File Now</a>
+        <a id="final-download-btn" href="#" class="btn buy full-width-btn">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Download .ex5 File Now
+        </a>
       </div>
     </div>
   </div>
@@ -662,4 +686,3 @@
   <script src="/script.js"></script>
 </body>
 </html>
-
