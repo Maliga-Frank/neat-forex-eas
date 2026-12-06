@@ -176,8 +176,8 @@ const BROKER_PARTNERS = [
     name: 'Tickmill',
     verificationMode: 'manual',
     logo: 'images/broker-tickmill.jpg',
-    referralUrl: 'https://tickmill.com/?utm_campaign=DUMMY_TICKMILL',
-    referralCode: 'TQ-TM-003',
+    referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
+    referralCode: 'IB41276012',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.',
     eaCopyLinks: {
