@@ -159,16 +159,16 @@ const BROKER_PARTNERS = [
     name: 'HFM',
     verificationMode: 'manual',
     logo: 'images/broker-hfm.jpg',
-    referralUrl: 'https://www.hfm.com/?refid=DUMMY_HFM',
+    referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
     referralCode: 'TQ-HFM-004',
     supportsCopyTrade: true,
     copyNote: 'Flexible account types with built-in copy trading support.',
     eaCopyLinks: {
-      'gold-buzz-pro': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
-      'trend-master': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_TREND', code: 'HFM-TREND-01' },
-      'nexus-grid': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_NEXUS', code: 'HFM-NEXUS-01' },
-      'news-flash-sniper': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_SNIPER', code: 'HFM-SNIPER-01' },
-      'volatility-breakout': { url: 'https://www.hfm.com/?refid=DUMMY_HFM_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
+      'gold-buzz-pro': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_GLISTEN', code: 'HFM-GLISTEN-01' },
+      'trend-master': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_TREND', code: 'HFM-TREND-01' },
+      'nexus-grid': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_NEXUS', code: 'HFM-NEXUS-01' },
+      'news-flash-sniper': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_SNIPER', code: 'HFM-SNIPER-01' },
+      'volatility-breakout': { url: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472_COPY_BREAKOUT', code: 'HFM-BREAKOUT-01' }
     }
   },
   {
