@@ -58,13 +58,13 @@
     <section id="home-section" class="content-section section-home active">
       <div class="home-fullpage-stack">
 
-        <!-- 1. Concise Intro & 5-Second Alternating Non-Clickable EA Showcase -->
+        <!-- 1. Concise Intro + Floating Lifelike EA Preview Below -->
         <div class="home-stage-band band-shade-overview" data-stage>
-          <div class="home-stage-inner home-hero-split">
+          <div class="home-stage-inner home-hero-column">
             <div class="home-hero-copy">
               <h1>Automated trading systems, built with discipline.</h1>
               <p class="subtitle">
-                Tradoquent crafts MetaTrader 5 Expert Advisors, risk-aware execution tools, referral-backed EA access, and streamlined strategy workflows designed for traders who value clarity over hype.
+                Tradoquent builds MetaTrader 5 Expert Advisors, risk-aware execution tools, referral-backed EA access, and streamlined strategy workflows for traders who value structure over hype.
               </p>
               <div class="home-block-actions">
                 <button type="button" class="btn buy home-toggle-btn" onclick="showSection('products-section')">
@@ -73,8 +73,8 @@
               </div>
             </div>
 
-            <div class="home-hero-spotlight" aria-label="Featured Expert Advisor preview">
-              <div id="home-ea-spotlight" class="spotlight-ea-card" aria-live="polite">
+            <div class="home-hero-spotlight-below" aria-label="Featured Expert Advisor preview">
+              <div id="home-ea-spotlight" class="floating-ea-showcase" aria-live="polite">
                 <!-- Populated dynamically via JS and alternates every 5 seconds -->
               </div>
             </div>
@@ -87,14 +87,11 @@
             <div class="ea-floating-dark-card">
               <h2>Automated MetaTrader 5 Systems</h2>
               <p class="ea-floating-sub">
-                Purpose-built Expert Advisors for MetaTrader 5 across XAUUSD, major FX pairs, and multi-pair setups—combining structured execution rules, demo testing, and clear licensing.
+                Discover Expert Advisors engineered with different qualities, strategy styles, execution speeds, and price tiers—from accessible monthly plans to lifetime licenses across XAUUSD, major currency pairs, and multi-pair setups. Each system is built with defined rules and risk controls so you can choose what fits your account size and trading pace.
               </p>
               <div class="ea-floating-actions">
                 <button type="button" class="btn buy ea-floating-primary-btn" onclick="showSection('products-section')">
                   <i class="fa-solid fa-robot"></i> Explore Expert Advisors
-                </button>
-                <button type="button" class="btn ea-floating-secondary-btn" onclick="showSection('referrals-section')">
-                  Referral Access <i class="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -134,7 +131,7 @@
           <div class="home-stage-inner">
             <h2>Mirror Strategies Automatically</h2>
             <p class="home-block-copy">
-              Follow our strategies on supported brokers without managing your own VPS or chart settings, with dedicated links and codes organized per broker and per Expert Advisor.
+              Follow our strategies on supported brokers without managing your own VPS or manual chart settings as copy trading options roll out per broker.
             </p>
             <div class="home-block-actions">
               <button type="button" class="btn buy home-toggle-btn" onclick="showSection('copy-trading-section')">
@@ -273,7 +270,7 @@
         <span class="editorial-kicker">Mirror Execution</span>
         <h1>Copy Trading</h1>
         <p class="subtitle">
-          Mirror trades automatically from our master accounts onto your own trading account without managing VPS installations or manual chart settings. Select one of our supported copy-trading brokers below and choose the Expert Advisor strategy link you want to follow.
+          Mirror trades automatically from our master accounts onto your own trading account without managing VPS installations or manual chart settings. Copy trading support per broker is launching soon.
         </p>
       </div>
 
