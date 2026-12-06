@@ -1,5 +1,21 @@
 const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
 
+const SECTION_TO_PATH = {
+  'home-section': '/',
+  'products-section': '/products',
+  'referrals-section': '/referrals',
+  'copy-trading-section': '/copy-trading',
+  'knowledge-hub-section': '/knowledge-hub',
+  'contact-section': '/contact',
+  'terms-section': '/terms',
+  'privacy-section': '/privacy',
+  'refund-section': '/refund'
+};
+
+const PATH_TO_SECTION = Object.fromEntries(
+  Object.entries(SECTION_TO_PATH).map(([sectionId, routePath]) => [routePath, sectionId])
+);
+
 function apiUrl(routePath) {
   return `${API_BASE_URL}${routePath}`;
 }
@@ -27,7 +43,7 @@ const EAPRODUCTS = [
     priceOnce: '199.00',
     shortDesc: 'Momentum scalper for XAUUSD with smart trailing stops and news protection.',
     desc: 'High-frequency momentum scalper engineered specifically for XAUUSD (Gold). Low drawdown, smart trailing stop, and automated news filter to dodge high volatility spikes.',
-    img: 'images/glisten-bars.jpg',
+    img: '/images/glisten-bars.jpg',
     myfxbookUrl: 'https://www.myfxbook.com/members/tradoquent/glisten-bars-xauusd',
     gain: '+342.8%',
     pf: '2.45',
@@ -53,7 +69,7 @@ const EAPRODUCTS = [
     priceOnce: '149.00',
     shortDesc: 'Multi-timeframe trend follower for major currency pairs with profit locks.',
     desc: 'Multi-currency trend follower designed for EURUSD and GBPUSD H4 timeframes with advanced multi-timeframe trend confirmation and dynamic lot-scaling.',
-    img: 'images/trend-master.jpg',
+    img: '/images/trend-master.jpg',
     myfxbookUrl: 'https://www.myfxbook.com/',
     gain: '+215.4%',
     pf: '2.12',
@@ -79,7 +95,7 @@ const EAPRODUCTS = [
     priceOnce: '249.00',
     shortDesc: 'Structured averaging engine with basket take-profit and equity guards.',
     desc: 'Sophisticated grid averaging system with dynamic basket take-profit, intelligent drawdown mitigation controls, and institutional risk management algorithms.',
-    img: 'images/nexus-grid.jpg',
+    img: '/images/nexus-grid.jpg',
     myfxbookUrl: 'https://www.myfxbook.com/',
     gain: '+410.2%',
     pf: '2.68',
@@ -105,7 +121,7 @@ const EAPRODUCTS = [
     priceOnce: '299.00',
     shortDesc: 'Volatility hedge and breakout execution around scheduled macro releases.',
     desc: 'Automated pending order straddle strategy engineered to capture explosive volatility during NFP, CPI, and FOMC macroeconomic releases.',
-    img: 'images/news-flash-sniper.jpg',
+    img: '/images/news-flash-sniper.jpg',
     myfxbookUrl: 'https://www.myfxbook.com/',
     gain: '+520.5%',
     pf: '2.90',
@@ -131,7 +147,7 @@ const EAPRODUCTS = [
     priceOnce: '179.00',
     shortDesc: 'Session breakout logic with spread filtering and automated stop management.',
     desc: 'Captures breakout momentum at the London and New York session opens with automated trailing stops, spread filters, and robust risk protection.',
-    img: 'images/volatility-breakout.jpg',
+    img: '/images/volatility-breakout.jpg',
     myfxbookUrl: 'https://www.myfxbook.com/',
     gain: '+289.1%',
     pf: '2.30',
@@ -151,7 +167,7 @@ const BROKER_PARTNERS = [
     id: 'exness',
     name: 'Exness',
     verificationMode: 'automatic',
-    logo: 'images/broker-exness.jpg',
+    logo: '/images/broker-exness.jpg',
     referralUrl: 'https://one.toexness.com/boarding/sign-up/a/10kxpmq2kh',
     referralCode: '10kxpmq2kh',
     supportsCopyTrade: false,
@@ -161,7 +177,7 @@ const BROKER_PARTNERS = [
     id: 'hfm',
     name: 'HFM',
     verificationMode: 'manual',
-    logo: 'images/broker-hfm.jpg',
+    logo: '/images/broker-hfm.jpg',
     referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
     referralCode: '',
     supportsCopyTrade: true,
@@ -171,7 +187,7 @@ const BROKER_PARTNERS = [
     id: 'tickmill',
     name: 'Tickmill',
     verificationMode: 'manual',
-    logo: 'images/broker-tickmill.jpg',
+    logo: '/images/broker-tickmill.jpg',
     referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
     referralCode: 'IB41276012',
     supportsCopyTrade: true,
@@ -181,6 +197,42 @@ const BROKER_PARTNERS = [
 
 function getSortedBrokersAlphabetically() {
   return [...BROKER_PARTNERS].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function getEaUrl(eaId) {
+  return `/ea/${encodeURIComponent(eaId)}`;
+}
+
+function normalizePathname(rawPath) {
+  if (!rawPath || rawPath === '/') return '/';
+  const trimmed = rawPath.replace(/\/+$/, '');
+  return trimmed || '/';
+}
+
+function pushRouteState(stateObj, urlPath) {
+  const normalized = normalizePathname(urlPath);
+  if (normalizePathname(window.location.pathname) !== normalized) {
+    window.history.pushState(stateObj, '', normalized);
+  }
+}
+
+function updateDocumentTitle(sectionId, ea) {
+  if (sectionId === 'product-detail-section' && ea) {
+    document.title = `${ea.name} | Tradoquent`;
+    return;
+  }
+  const titles = {
+    'home-section': 'Tradoquent | Institutional Expert Advisors',
+    'products-section': 'Expert Advisors | Tradoquent',
+    'referrals-section': 'Referrals Plan | Tradoquent',
+    'copy-trading-section': 'Copy Trading | Tradoquent',
+    'knowledge-hub-section': 'Knowledge Hub | Tradoquent',
+    'contact-section': 'Support & Socials | Tradoquent',
+    'terms-section': 'Terms of Service | Tradoquent',
+    'privacy-section': 'Privacy Policy | Tradoquent',
+    'refund-section': 'Refund Policy | Tradoquent'
+  };
+  document.title = titles[sectionId] || 'Tradoquent | Institutional Expert Advisors';
 }
 
 let currentSelectedId = null;
@@ -242,15 +294,18 @@ if (backdrop) {
   });
 }
 
-function showSection(sectionId) {
+function activateSectionDom(sectionId, shouldScroll = true) {
   document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
   const target = document.getElementById(sectionId);
   if (target) {
     target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
+  const activeNavTarget = sectionId === 'product-detail-section' ? 'products-section' : sectionId;
   document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
-    if (link.getAttribute('data-target') === sectionId) {
+    if (link.getAttribute('data-target') === activeNavTarget) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
@@ -260,10 +315,23 @@ function showSection(sectionId) {
   if (backdrop) backdrop.classList.remove('active');
 }
 
+function showSection(sectionId, options = {}) {
+  const { updateUrl = true, scroll = true } = options;
+  const resolvedSectionId = SECTION_TO_PATH[sectionId] ? sectionId : 'home-section';
+  activateSectionDom(resolvedSectionId, scroll);
+  updateDocumentTitle(resolvedSectionId, null);
+  if (updateUrl) {
+    pushRouteState({ sectionId: resolvedSectionId }, SECTION_TO_PATH[resolvedSectionId]);
+  }
+}
+
 document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
+  const target = link.getAttribute('data-target');
+  if (target && SECTION_TO_PATH[target]) {
+    link.setAttribute('href', SECTION_TO_PATH[target]);
+  }
   link.addEventListener('click', (e) => {
     e.preventDefault();
-    const target = link.getAttribute('data-target');
     if (target) showSection(target);
   });
 });
@@ -751,7 +819,7 @@ function initFooterEAList() {
     if (ea.live) {
       return `
         <li>
-          <a href="#product-detail-section" class="footer-ea-link" onclick="event.preventDefault(); openProductDetail('${ea.id}');">
+          <a href="${getEaUrl(ea.id)}" class="footer-ea-link" onclick="event.preventDefault(); openProductDetail('${ea.id}');">
             <span>${ea.name}</span>
             <span class="footer-ea-tag live-tag">Live</span>
           </a>
@@ -760,7 +828,7 @@ function initFooterEAList() {
     }
     return `
       <li>
-        <a href="#products-section" class="footer-ea-link is-muted" onclick="event.preventDefault(); showSection('products-section');">
+        <a href="/products" class="footer-ea-link is-muted" onclick="event.preventDefault(); showSection('products-section');">
           <span>${ea.name}</span>
           <span class="footer-ea-tag soon-tag">Soon</span>
         </a>
@@ -833,7 +901,7 @@ function renderProducts(productsToRender) {
           <p class="ea-card-desc">${ea.desc}</p>
           <div class="ea-card-footer">
             <span class="ea-card-price">$${ea.priceOnce}</span>
-            <span class="dynamic-action-pill">View Strategy <i class="fa-solid fa-arrow-right"></i></span>
+            <a href="${getEaUrl(ea.id)}" class="dynamic-action-pill" onclick="event.preventDefault(); event.stopPropagation(); openProductDetail('${ea.id}');">View Strategy <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -875,9 +943,13 @@ function resetFilters() {
   renderProducts(EAPRODUCTS);
 }
 
-function openProductDetail(eaId) {
+function openProductDetail(eaId, options = {}) {
+  const { updateUrl = true, scroll = true } = options;
   const ea = EAPRODUCTS.find(item => item.id === eaId);
-  if (!ea || !ea.live) return;
+  if (!ea || !ea.live) {
+    showSection('products-section', { updateUrl, scroll });
+    return false;
+  }
   currentSelectedId = eaId;
 
   const badgeEl = document.getElementById('detail-badge');
@@ -940,8 +1012,40 @@ function openProductDetail(eaId) {
     </div>
   `;
 
-  showSection('product-detail-section');
+  activateSectionDom('product-detail-section', scroll);
+  updateDocumentTitle('product-detail-section', ea);
+  if (updateUrl) {
+    pushRouteState({ sectionId: 'product-detail-section', productId: ea.id }, getEaUrl(ea.id));
+  }
+  return true;
 }
+
+function syncRouteFromLocation(options = {}) {
+  const { updateUrl = false, scroll = false } = options;
+  const path = normalizePathname(window.location.pathname);
+
+  const eaMatch = path.match(/^\/ea\/([^/]+)$/);
+  if (eaMatch) {
+    const eaId = decodeURIComponent(eaMatch[1]);
+    const opened = openProductDetail(eaId, { updateUrl: false, scroll });
+    if (!opened && updateUrl) {
+      pushRouteState({ sectionId: 'products-section' }, '/products');
+    }
+    return;
+  }
+
+  const sectionId = PATH_TO_SECTION[path];
+  if (sectionId) {
+    showSection(sectionId, { updateUrl: false, scroll });
+    return;
+  }
+
+  showSection('home-section', { updateUrl, scroll });
+}
+
+window.addEventListener('popstate', () => {
+  syncRouteFromLocation({ updateUrl: false, scroll: true });
+});
 
 function setCheckoutGateUnlocked(unlocked) {
   const gate = document.getElementById('checkout-payment-gate');
@@ -1339,4 +1443,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   updateActiveFilterBadge();
+  syncRouteFromLocation({ updateUrl: false, scroll: false });
 });
