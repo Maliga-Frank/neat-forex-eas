@@ -1,4 +1,5 @@
 const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
+const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/tradoquent.com';
 
 const SECTION_TO_PATH = {
   'home-section': '/',
@@ -40,6 +41,9 @@ const EAPRODUCTS = [
     returnTimeframe: 'Daily',
     numericPrice: 199,
     priceMonthly: '29.00',
+    priceThreeMonths: '69.00',
+    priceSixMonths: '119.00',
+    priceYearly: '159.00',
     priceOnce: '199.00',
     shortDesc: 'Momentum scalper for XAUUSD with smart trailing stops and news protection.',
     desc: 'High-frequency momentum scalper engineered specifically for XAUUSD (Gold). Low drawdown, smart trailing stop, and automated news filter to dodge high volatility spikes.',
@@ -66,6 +70,9 @@ const EAPRODUCTS = [
     returnTimeframe: 'Weekly',
     numericPrice: 149,
     priceMonthly: '19.00',
+    priceThreeMonths: '49.00',
+    priceSixMonths: '89.00',
+    priceYearly: '119.00',
     priceOnce: '149.00',
     shortDesc: 'Multi-timeframe trend follower for major currency pairs with profit locks.',
     desc: 'Multi-currency trend follower designed for EURUSD and GBPUSD H4 timeframes with advanced multi-timeframe trend confirmation and dynamic lot-scaling.',
@@ -92,6 +99,9 @@ const EAPRODUCTS = [
     returnTimeframe: 'Monthly',
     numericPrice: 249,
     priceMonthly: '39.00',
+    priceThreeMonths: '99.00',
+    priceSixMonths: '169.00',
+    priceYearly: '209.00',
     priceOnce: '249.00',
     shortDesc: 'Structured averaging engine with basket take-profit and equity guards.',
     desc: 'Sophisticated grid averaging system with dynamic basket take-profit, intelligent drawdown mitigation controls, and institutional risk management algorithms.',
@@ -118,6 +128,9 @@ const EAPRODUCTS = [
     returnTimeframe: 'Daily',
     numericPrice: 299,
     priceMonthly: '49.00',
+    priceThreeMonths: '119.00',
+    priceSixMonths: '199.00',
+    priceYearly: '249.00',
     priceOnce: '299.00',
     shortDesc: 'Volatility hedge and breakout execution around scheduled macro releases.',
     desc: 'Automated pending order straddle strategy engineered to capture explosive volatility during NFP, CPI, and FOMC macroeconomic releases.',
@@ -144,6 +157,9 @@ const EAPRODUCTS = [
     returnTimeframe: 'Weekly',
     numericPrice: 179,
     priceMonthly: '24.00',
+    priceThreeMonths: '59.00',
+    priceSixMonths: '99.00',
+    priceYearly: '139.00',
     priceOnce: '179.00',
     shortDesc: 'Session breakout logic with spread filtering and automated stop management.',
     desc: 'Captures breakout momentum at the London and New York session opens with automated trailing stops, spread filters, and robust risk protection.',
@@ -381,10 +397,6 @@ function renderReferralBrokerCard(broker, eaOptionsHtml) {
   }
 
   const isManual = broker.verificationMode === 'manual';
-  const modePill = isManual
-    ? `<span class="referral-mode-badge is-manual"><i class="fa-solid fa-user-check"></i> Manual Verification · Up to 24h</span>`
-    : `<span class="referral-mode-badge is-auto"><i class="fa-solid fa-bolt"></i> Automatic Verification</span>`;
-
   const helperNote = isManual
     ? 'After clicking Verify & Send EA, status enters Pending Approval (up to 24h) and an email is sent. Your status for this account number and email together stays saved when you return.'
     : '1 Account Number = 1 Lifetime EA (Updates Included)';
@@ -412,12 +424,12 @@ function renderReferralBrokerCard(broker, eaOptionsHtml) {
             <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
           </div>
           <h3 class="broker-title">${broker.name}</h3>
-          ${modePill}
         </div>
         <div class="broker-links-col">
           <div class="broker-detail-row">
-            <span class="broker-field-label">Referral Link</span>
-            <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-clickable-link">${broker.referralUrl}</a>
+            <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-register-cta-btn">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Click Here to Register
+            </a>
           </div>
           ${codeBlockHtml}
         </div>
@@ -653,7 +665,10 @@ async function submitReferralAccountClaim(event, brokerId) {
         statusEl.className = 'broker-claim-status is-success';
         statusEl.innerHTML = `
           <span>${data.message || 'Referral verified! Your EA has been sent to your email.'}</span>
-          ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
+          <div class="broker-claim-actions-group">
+            ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
+            <a href="${TRUSTPILOT_REVIEW_URL}" target="_blank" rel="noopener noreferrer" class="btn trustpilot-review-btn broker-inline-dl"><i class="fa-solid fa-star"></i> Review on Trustpilot</a>
+          </div>
         `;
       }
     } else if (data.status === 'DENIED') {
@@ -901,7 +916,7 @@ function renderProducts(productsToRender) {
           <p class="ea-card-desc">${ea.desc}</p>
           <div class="ea-card-footer">
             <span class="ea-card-price">$${ea.priceOnce}</span>
-            <a href="${getEaUrl(ea.id)}" class="dynamic-action-pill" onclick="event.preventDefault(); event.stopPropagation(); openProductDetail('${ea.id}');">View Strategy <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="${getEaUrl(ea.id)}" class="dynamic-action-pill view-product-link" onclick="event.preventDefault(); event.stopPropagation(); openProductDetail('${ea.id}');">View Product <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -994,11 +1009,38 @@ function openProductDetail(eaId, options = {}) {
     </div>
     <div class="price-tier-row">
       <div class="tier-info-left">
-        <span class="tier-title-label">Monthly (5 Devices)</span>
+        <span class="tier-title-label">Monthly</span>
         <span class="tier-price-val">$${ea.priceMonthly} / mo</span>
       </div>
       <div class="tier-btn-right">
-        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceMonthly}', 'Monthly Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
+        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceMonthly}', 'Monthly')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
+      </div>
+    </div>
+    <div class="price-tier-row">
+      <div class="tier-info-left">
+        <span class="tier-title-label">3 Months</span>
+        <span class="tier-price-val">$${ea.priceThreeMonths}</span>
+      </div>
+      <div class="tier-btn-right">
+        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceThreeMonths}', '3 Months')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
+      </div>
+    </div>
+    <div class="price-tier-row">
+      <div class="tier-info-left">
+        <span class="tier-title-label">6 Months</span>
+        <span class="tier-price-val">$${ea.priceSixMonths}</span>
+      </div>
+      <div class="tier-btn-right">
+        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceSixMonths}', '6 Months')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
+      </div>
+    </div>
+    <div class="price-tier-row">
+      <div class="tier-info-left">
+        <span class="tier-title-label">1 Year</span>
+        <span class="tier-price-val">$${ea.priceYearly}</span>
+      </div>
+      <div class="tier-btn-right">
+        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceYearly}', '1 Year')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
       </div>
     </div>
     <div class="price-tier-row">
@@ -1007,7 +1049,7 @@ function openProductDetail(eaId, options = {}) {
         <span class="tier-price-val">$${ea.priceOnce}</span>
       </div>
       <div class="tier-btn-right">
-        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceOnce}', 'Lifetime License')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
+        <button class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceOnce}', 'Lifetime Access')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
       </div>
     </div>
   `;
