@@ -1537,9 +1537,6 @@ async function checkNowPaymentsStatus(options = {}) {
     if (currentCheckoutState.sessionId !== sessionId) return;
 
     if (res.ok && data.success) {
-      if (statusEl) {
-        statusEl.innerText = `Status: ${data.paymentStatus}`;
-      }
       if (data.paid && data.licenseKey && data.downloadToken) {
         stopCryptoPolling();
         showPurchasePulse(price);
@@ -1549,9 +1546,11 @@ async function checkNowPaymentsStatus(options = {}) {
         document.getElementById('display-license-key').innerText = data.licenseKey;
         document.getElementById('final-download-btn').href = apiUrl(`/api/download/${data.downloadToken}`);
         document.getElementById('download-box').classList.remove('hidden');
+      } else if (statusEl) {
+        statusEl.innerText = `Status: ${data.paymentStatus || 'confirming'} (waiting for network confirmation)`;
       }
     } else if (!silent && statusEl) {
-      statusEl.innerText = data.message || 'Status check failed.';
+      statusEl.innerText = data.message || 'Unable to fetch status right now.';
     }
   } catch (err) {
     if (!silent && statusEl) {
@@ -1571,6 +1570,15 @@ function closeCheckout() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initHomeSpotlightRotator();
+  initHomeLiveness();
+  initReferralHomeLiveness();
+  initFooterEAList();
+  renderProducts(EAPRODUCTS);
+  initReferralBrokers();
+  initCopyTradeBrokers();
+  syncRouteFromLocation({ updateUrl: true, scroll: false });
+
   const filterToggleBtn = document.getElementById('filter-toggle-btn');
   if (filterToggleBtn) {
     filterToggleBtn.addEventListener('click', () => toggleFilterDrawer());
@@ -1580,13 +1588,4 @@ document.addEventListener('DOMContentLoaded', () => {
   if (checkoutEmailInput) {
     checkoutEmailInput.addEventListener('input', onCheckoutEmailInput);
   }
-
-  renderProducts(EAPRODUCTS);
-  initHomeSpotlightRotator();
-  initHomeLiveness();
-  initReferralHomeLiveness();
-  initReferralBrokers();
-  initCopyTradeBrokers();
-  initFooterEAList();
-  syncRouteFromLocation({ updateUrl: true, scroll: false });
 });
