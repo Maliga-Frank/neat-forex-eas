@@ -45,7 +45,7 @@
   <header class="navbar">
     <div class="nav-left">
       <div class="logo brand-mark" role="button" tabindex="0" onclick="showSection('home-section')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showSection('home-section');}">
-        <span class="brand-emblem" aria-hidden="true">TQ</span>
+        <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
         <span class="brand-wordmark">Tradoquent</span>
       </div>
     </div>
@@ -182,6 +182,82 @@
           </div>
         </div>
 
+        <!-- 6. Trustpilot Section on Home Page -->
+        <div class="home-stage-band band-shade-trustpilot" data-stage>
+          <div class="home-stage-inner home-trustpilot-inner">
+            <div class="home-trustpilot-top">
+              <div>
+                <span class="home-tp-badge"><i class="fa-solid fa-star"></i> Trustpilot Community &amp; Feedback</span>
+                <h2>Trusted by Traders on Trustpilot</h2>
+                <p class="home-block-copy">
+                  See how traders evaluate our MetaTrader 5 Expert Advisors, referral onboarding, news &amp; spread protection, and execution discipline—or share your own experience from demo testing, referral claims, or live licenses.
+                </p>
+              </div>
+              <div class="home-tp-summary-card">
+                <div class="home-tp-stars-row" aria-label="5 out of 5 stars">
+                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
+                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
+                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
+                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
+                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
+                </div>
+                <div class="home-tp-score"><strong>Trustpilot</strong> &middot; Verified Profile</div>
+                <p class="home-tp-note">Read community notes or leave a review directly on our official profile.</p>
+                <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn home-tp-cta">
+                  <i class="fa-solid fa-star"></i> Review Us on Trustpilot
+                </a>
+              </div>
+            </div>
+
+            <div class="home-tp-cards-grid">
+              <article class="home-tp-review-card">
+                <div class="tp-card-header">
+                  <div class="tp-mini-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <span class="tp-card-tag">XAUUSD &middot; MT5</span>
+                </div>
+                <h4>Structured rules without overpromising</h4>
+                <p>Setup in MT5 was straightforward with WebRequest and Algo Trading enabled, and the news filter kept entries disciplined around major gold releases.</p>
+                <div class="tp-card-footer">
+                  <span>Demo &amp; Live Trader</span>
+                  <span>Verified Workflow</span>
+                </div>
+              </article>
+
+              <article class="home-tp-review-card">
+                <div class="tp-card-header">
+                  <div class="tp-mini-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <span class="tp-card-tag">Referrals Plan</span>
+                </div>
+                <h4>Clear account locking &amp; status updates</h4>
+                <p>Having a clear single-account referral structure and email verification made testing smooth without guessing where things stand.</p>
+                <div class="tp-card-footer">
+                  <span>Partner Account User</span>
+                  <span>MT5 Setup</span>
+                </div>
+              </article>
+
+              <article class="home-tp-review-card">
+                <div class="tp-card-header">
+                  <div class="tp-mini-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <span class="tp-card-tag">Knowledge Hub</span>
+                </div>
+                <h4>Practical guides before going live</h4>
+                <p>The step-by-step walkthroughs on data folder placement, strategy tester validation, and spread awareness save real trial-and-error time.</p>
+                <div class="tp-card-footer">
+                  <span>Algorithmic Trader</span>
+                  <span>Strategy Tester</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -304,7 +380,7 @@
       <div class="hero">
         <span class="editorial-kicker">Playbooks &amp; Guides</span>
         <h1>Knowledge Hub</h1>
-        <p class="subtitle">Follow our structured learning sequence below. Place your video files inside your hosting <code>/videos/</code> directory using the filenames shown under each video player.</p>
+        <p class="subtitle">Follow our structured learning sequence below. Place your video files inside your hosting <code>/videos/</code> directory.</p>
       </div>
 
       <div class="kh-lessons-stack">
@@ -319,7 +395,6 @@
             <video class="kh-video-player" controls preload="metadata" src="/videos/requirements-before-automating-trading.mp4">
               Your browser does not support HTML5 video.
             </video>
-            <span class="kh-video-filename">Video file path: <code>/videos/requirements-before-automating-trading.mp4</code></span>
           </div>
         </article>
 
@@ -334,7 +409,6 @@
             <video class="kh-video-player" controls preload="metadata" src="/videos/how-to-upload-ea-in-metatrader-5.mp4">
               Your browser does not support HTML5 video.
             </video>
-            <span class="kh-video-filename">Video file path: <code>/videos/how-to-upload-ea-in-metatrader-5.mp4</code></span>
           </div>
         </article>
 
@@ -349,7 +423,6 @@
             <video class="kh-video-player" controls preload="metadata" src="/videos/how-to-backtest-in-metatrader-5.mp4">
               Your browser does not support HTML5 video.
             </video>
-            <span class="kh-video-filename">Video file path: <code>/videos/how-to-backtest-in-metatrader-5.mp4</code></span>
           </div>
         </article>
       </div>
