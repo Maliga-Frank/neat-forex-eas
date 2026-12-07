@@ -1,1592 +1,2972 @@
-const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
-const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/tradoquent.com';
-const CRYPTO_POLL_INTERVAL_MS = 6000;
-const DEFAULT_VERIFY_COOLDOWN_SEC = 45;
+:root {
+  --brand-primary: #4D6B57;
+  --brand-primary-deep: #3c5344;
+  --brand-primary-tint: #edf0ee;
+  --brand-secondary: #0F2C4B;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-const SECTION_TO_PATH = {
-  'home-section': '/',
-  'products-section': '/products',
-  'referrals-section': '/referrals',
-  'copy-trading-section': '/copy-trading',
-  'knowledge-hub-section': '/knowledge-hub',
-  'contact-section': '/contact',
-  'terms-section': '/terms',
-  'privacy-section': '/privacy',
-  'refund-section': '/refund'
-};
+  --surface-paper: #FAF8F2;
+  --surface-alt: #F6F3EB;
+  --surface-card: #FFFFFF;
+  --surface-dark: #071426;
+  --surface-dark-elevated: #0d1d35;
 
-const PATH_TO_SECTION = Object.fromEntries(
-  Object.entries(SECTION_TO_PATH).map(([sectionId, routePath]) => [routePath, sectionId])
-);
+  --ink-primary: #141A17;
+  --ink-soft: #44443c;
+  --ink-muted: #7E7869;
+  --ink-on-dark: #f0efed;
+  --ink-on-dark-muted: #d6dde6;
 
-function apiUrl(routePath) {
-  return `${API_BASE_URL}${routePath}`;
+  --border-line: #DED8C8;
+  --border-dark: rgba(255, 255, 255, 0.14);
+
+  --radius-editorial: 14px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  --xau-tag-light-bg: #e0f2fe;
+  --xau-tag-light-text: #0369a1;
+  --xau-tag-light-border: #bae6fd;
+
+  --scrollbar-thumb: rgba(20, 26, 23, 0.22);
 }
 
-async function parseJsonSafe(res) {
-  const rawText = await res.text();
-  try {
-    return JSON.parse(rawText);
-  } catch {
-    return { success: false, message: rawText || `Server returned HTTP ${res.status}` };
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.license-box-code code,
+.crypto-address-box code,
+.broker-code-val,
+.broker-field-label {
+  font-family: var(--font-mono);
+}
+
+/* Navbar & Brand Identity */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-paper);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.logo.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.brand-logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--border-line);
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+}
+
+.menu-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  color: var(--ink-primary);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: var(--brand-primary-tint);
+  border-color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+/* Sidebar Drawer */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 320px;
+  height: 100%;
+  background: var(--surface-paper);
+  box-shadow: -12px 0 36px rgba(20, 26, 23, 0.14);
+  transition: right 0.25s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-left: 1px solid var(--border-line);
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-line);
+  padding-bottom: 0.9rem;
+}
+
+.sidebar-header h3 {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.close-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  color: var(--ink-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  font-size: 1.35rem;
+  cursor: pointer;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-links {
+  list-style: none;
+  margin-top: 1rem;
+  flex-grow: 1;
+}
+
+.sidebar-links li {
+  margin-bottom: 0.4rem;
+}
+
+.sidebar-link {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: var(--brand-primary-tint);
+  color: var(--brand-primary);
+}
+
+.sidebar-support-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-line);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.sidebar-support-note a {
+  color: var(--brand-secondary);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+/* Backdrop */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 26, 23, 0.45);
+  display: none;
+  z-index: 900;
+}
+
+.backdrop.active {
+  display: block;
+}
+
+/* Purchase Pulse Toast */
+.purchase-pulse-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--ink-on-dark);
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(20, 26, 23, 0.22);
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.purchase-pulse-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+/* Main Container & Section Cadence */
+.main-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.content-section {
+  display: none;
+  min-width: 0;
+  width: 100%;
+  padding: 3.5rem 1.5rem 4.5rem 1.5rem;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.content-section.active {
+  display: block;
+}
+
+.content-section > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-home {
+  padding: 0;
+  border-bottom: none;
+}
+
+.section-home > * {
+  max-width: none;
+}
+
+.section-referrals,
+.section-support {
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+}
+
+.section-knowledge {
+  background: linear-gradient(180deg, #f3efe4 0%, #e9efe9 55%, #f4efe6 100%);
+  color: var(--ink-primary);
+}
+
+.section-products,
+.section-copy-trading {
+  background: var(--surface-alt);
+  color: var(--ink-primary);
+}
+
+.section-detail {
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  border-bottom-color: var(--border-line);
+}
+
+.section-detail .back-btn {
+  background: #141615;
+  color: #74e3b6;
+  border: 1px solid #2b3330;
+}
+
+.section-detail .back-btn:hover {
+  background: #1e2321;
+  border-color: #74e3b6;
+  color: #9ef0ce;
+}
+
+/* Home Sections */
+.home-fullpage-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.home-stage-band {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 3.75rem 2rem;
+  position: relative;
+}
+
+.band-shade-overview {
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
+  background: #FAF8F2;
+}
+
+.band-shade-ea {
+  background: #EFECE2;
+}
+
+.band-shade-referrals {
+  background: #E8ECE6;
+}
+
+.band-shade-copy {
+  background: #E6ECF2;
+}
+
+.band-shade-knowledge {
+  background: #F3EFE6;
+}
+
+.band-shade-trustpilot {
+  background: #EAF1EC;
+  padding-top: 4.25rem;
+  padding-bottom: 4.5rem;
+  border-top: 1px solid var(--border-line);
+}
+
+.home-stage-inner {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Non-clickable Knowledge Hub Preview Bubbles on Home */
+.kh-preview-bubbles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-top: 1.5rem;
+  max-width: 840px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kh-preview-bubble {
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  box-shadow: 0 8px 18px -16px rgba(20, 26, 23, 0.25);
+}
+
+.kh-bubble-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-primary-deep);
+}
+
+.kh-bubble-line {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+/* Home Trustpilot Section */
+.home-trustpilot-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.home-trustpilot-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.home-trustpilot-top > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.home-tp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.7rem;
+}
+
+.home-tp-summary-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 20px;
+  padding: 1.45rem 1.6rem;
+  min-width: 270px;
+  max-width: 340px;
+  flex: 0 1 320px;
+  box-shadow: 0 12px 26px -20px rgba(20, 26, 23, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.home-tp-stars-row {
+  display: flex;
+  gap: 0.28rem;
+}
+
+.tp-star-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #00b67a;
+  color: #ffffff;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-tp-score {
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  margin-top: 0.15rem;
+}
+
+.home-tp-note {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.home-tp-cta {
+  margin-top: 0.35rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+}
+
+.home-tp-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.home-tp-review-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 18px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 10px 24px -20px rgba(20, 26, 23, 0.18);
+}
+
+.tp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tp-mini-stars {
+  color: #00b67a;
+  font-size: 0.78rem;
+  display: inline-flex;
+  gap: 0.16rem;
+}
+
+.tp-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.home-tp-review-card h4 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.home-tp-review-card p {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.tp-card-footer {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+/* Hero Text on Top + Floating EA Preview Below */
+.home-hero-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.home-hero-copy {
+  max-width: 720px;
+}
+
+.home-hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.8vw, 4.5rem);
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.95rem;
+  letter-spacing: -0.02em;
+  line-height: 1.03;
+}
+
+.home-hero-copy .subtitle {
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  max-width: 620px;
+  line-height: 1.72;
+}
+
+.home-hero-spotlight-below {
+  width: 100%;
+}
+
+.floating-ea-showcase {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  pointer-events: none;
+  user-select: none;
+  flex-wrap: wrap;
+}
+
+.floating-ea-photo-wrap {
+  width: 148px;
+  height: 112px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-line);
+  background: var(--surface-card);
+  box-shadow: 0 12px 24px -14px rgba(20, 26, 23, 0.24);
+  flex-shrink: 0;
+}
+
+.floating-ea-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.floating-ea-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 460px;
+}
+
+.floating-ea-type {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-primary);
+}
+
+.floating-ea-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.floating-ea-short-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Expert Advisors Dark Floating Card + Fleet Below */
+.ea-floating-dark-card {
+  background: #121413;
+  color: #e6ebe8;
+  border: 1px solid rgba(116, 227, 182, 0.25);
+  border-radius: 24px;
+  padding: clamp(2.1rem, 4.5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+  margin-bottom: 1.85rem;
+}
+
+.ea-floating-dark-card h2.mt5-dark-mint-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+  font-weight: 400;
+  color: #74e3b6;
+  margin-bottom: 0.85rem;
+  line-height: 1.08;
+}
+
+.ea-floating-sub {
+  color: #b5beb9;
+  font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+  max-width: 720px;
+  margin: 0 auto 1.75rem auto;
+  line-height: 1.72;
+}
+
+.ea-floating-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.ea-floating-primary-btn {
+  padding: 0.78rem 1.45rem;
+  font-size: 0.9rem;
+  border-radius: 14px;
+}
+
+/* Drifting EA Icon Strip */
+.ea-liveness-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 20px;
+  padding: 0.85rem 1rem;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.ea-liveness-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ea-icon-stream {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: max-content;
+  animation: driftIcons 32s linear infinite;
+}
+
+.ea-icon-stream:hover {
+  animation-play-state: paused;
+}
+
+@keyframes driftIcons {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
   }
 }
 
-const EAPRODUCTS = [
-  {
-    id: 'gold-buzz-pro',
-    live: true,
-    name: 'Glisten Bars',
-    badge: 'Live · Best Seller',
-    pair: 'XAUUSD',
-    strategyType: 'Scalper',
-    returnTimeframe: 'Daily',
-    numericPrice: 199,
-    priceMonthly: '29.00',
-    price3Months: '79.00',
-    price6Months: '139.00',
-    price1Year: '179.00',
-    priceOnce: '199.00',
-    shortDesc: 'Momentum scalper for XAUUSD with smart trailing stops and news protection.',
-    desc: 'High-frequency momentum scalper engineered specifically for XAUUSD (Gold). Low drawdown, smart trailing stop, and automated news filter to dodge high volatility spikes.',
-    img: '/images/glisten-bars.jpg',
-    myfxbookUrl: 'https://www.myfxbook.com/members/tradoquent/glisten-bars-xauusd',
-    gain: '+342.8%',
-    pf: '2.45',
-    dd: '8.2%',
-    characteristics: [
-      { text: 'Optimized strictly for XAUUSD (Gold) on M1 and M5 timeframes.', type: 'dos' },
-      { text: 'Built-in automated news filter pauses trading before high-impact FOMC releases.', type: 'dos' },
-      { text: 'Requires ECN broker with raw spreads under 20 points.', type: 'dos' },
-      { text: 'Do not run on high-spread retail market maker accounts during rollovers.', type: 'dont' },
-      { text: 'Do not manually override automated stop-loss thresholds during trades.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'trend-master',
-    live: false,
-    name: 'Tradoquent Trend Master EA',
-    badge: 'Coming Soon',
-    pair: 'EURUSD',
-    strategyType: 'Trend',
-    returnTimeframe: 'Weekly',
-    numericPrice: 149,
-    priceMonthly: '19.00',
-    price3Months: '49.00',
-    price6Months: '89.00',
-    price1Year: '129.00',
-    priceOnce: '149.00',
-    shortDesc: 'Multi-timeframe trend follower for major currency pairs with profit locks.',
-    desc: 'Multi-currency trend follower designed for EURUSD and GBPUSD H4 timeframes with advanced multi-timeframe trend confirmation and dynamic lot-scaling.',
-    img: '/images/trend-master.jpg',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+215.4%',
-    pf: '2.12',
-    dd: '9.5%',
-    characteristics: [
-      { text: 'Trades major pairs (EURUSD, GBPUSD) on H4 trend breakouts.', type: 'dos' },
-      { text: 'Utilizes trailing profit locks to protect open equity during retracements.', type: 'dos' },
-      { text: 'Recommended minimum account balance of $500 for standard micro lots.', type: 'dos' },
-      { text: 'Do not interrupt basket closures during major session openings.', type: 'dont' },
-      { text: 'Avoid running on exotic currency crosses with high swap fees.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'nexus-grid',
-    live: false,
-    name: 'Tradoquent Nexus Grid EA',
-    badge: 'Coming Soon',
-    pair: 'Multi',
-    strategyType: 'Averaging',
-    returnTimeframe: 'Monthly',
-    numericPrice: 249,
-    priceMonthly: '39.00',
-    price3Months: '99.00',
-    price6Months: '169.00',
-    price1Year: '219.00',
-    priceOnce: '249.00',
-    shortDesc: 'Structured averaging engine with basket take-profit and equity guards.',
-    desc: 'Sophisticated grid averaging system with dynamic basket take-profit, intelligent drawdown mitigation controls, and institutional risk management algorithms.',
-    img: '/images/nexus-grid.jpg',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+410.2%',
-    pf: '2.68',
-    dd: '11.0%',
-    characteristics: [
-      { text: 'Advanced grid recovery algorithm with hard equity stop protection.', type: 'dos' },
-      { text: 'Operates efficiently across correlated currency pairs simultaneously.', type: 'dos' },
-      { text: 'Requires VPS with ping under 15ms to broker trading server.', type: 'dos' },
-      { text: 'Do not exceed recommended risk multipliers in input settings.', type: 'dont' },
-      { text: 'Do not use accounts with leverage lower than 1:100.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'news-flash-sniper',
-    live: false,
-    name: 'Tradoquent News Flash Sniper',
-    badge: 'Coming Soon',
-    pair: 'XAUUSD',
-    strategyType: 'Hedging',
-    returnTimeframe: 'Daily',
-    numericPrice: 299,
-    priceMonthly: '49.00',
-    price3Months: '129.00',
-    price6Months: '199.00',
-    price1Year: '259.00',
-    priceOnce: '299.00',
-    shortDesc: 'Volatility hedge and breakout execution around scheduled macro releases.',
-    desc: 'Automated pending order straddle strategy engineered to capture explosive volatility during NFP, CPI, and FOMC macroeconomic releases.',
-    img: '/images/news-flash-sniper.jpg',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+520.5%',
-    pf: '2.90',
-    dd: '12.4%',
-    characteristics: [
-      { text: 'Places automated bracket orders moments before major macroeconomic data drops.', type: 'dos' },
-      { text: 'Includes instant breakeven trailing stops to lock in windfall gains.', type: 'dos' },
-      { text: 'Works best on institutional low-latency ECN execution feeds.', type: 'dos' },
-      { text: 'Do not disable automated slippage protection parameters.', type: 'dont' },
-      { text: 'Avoid testing on demo servers with artificial execution latency.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'volatility-breakout',
-    live: false,
-    name: 'Tradoquent Volatility Breakout',
-    badge: 'Coming Soon',
-    pair: 'EURUSD',
-    strategyType: 'Breakout',
-    returnTimeframe: 'Weekly',
-    numericPrice: 179,
-    priceMonthly: '24.00',
-    price3Months: '64.00',
-    price6Months: '114.00',
-    price1Year: '149.00',
-    priceOnce: '179.00',
-    shortDesc: 'Session breakout logic with spread filtering and automated stop management.',
-    desc: 'Captures breakout momentum at the London and New York session opens with automated trailing stops, spread filters, and robust risk protection.',
-    img: '/images/volatility-breakout.jpg',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+289.1%',
-    pf: '2.30',
-    dd: '7.9%',
-    characteristics: [
-      { text: 'Targets opening range breakouts during London and NY crossover hours.', type: 'dos' },
-      { text: 'Strict spread filter avoids executing trades during quiet Asian liquidity hours.', type: 'dos' },
-      { text: 'Compatible with standard and cent accounts on MetaTrader 5.', type: 'dos' },
-      { text: 'Do not run outside specified trading hours without adjusting session filters.', type: 'dont' },
-      { text: 'Do not trade during bank holidays when liquidity is thin.', type: 'dont' }
-    ]
+.ea-drift-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--surface-paper);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+  color: var(--ink-primary);
+  text-align: left;
+}
+
+.ea-drift-icon.is-clickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.ea-drift-icon.is-clickable:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-tint);
+  transform: translateY(-2px);
+}
+
+.ea-drift-icon img {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ea-drift-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.ea-drift-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ea-drift-pair {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.ea-drift-icon.is-coming-soon img {
+  filter: grayscale(100%) contrast(1.12);
+  opacity: 0.78;
+}
+
+/* Home Referrals Stationary Broker Cards */
+.home-stage-inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5vw, 3.65rem);
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+}
+
+.home-stage-inner .home-block-copy {
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  max-width: 760px;
+  line-height: 1.72;
+}
+
+.broker-stationary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.65rem;
+  max-width: 780px;
+}
+
+.broker-stationary-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.broker-stationary-square {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+}
+
+.broker-stationary-square img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.broker-square-fallback {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.broker-stationary-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.broker-stationary-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.broker-stationary-mode {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.home-block-actions {
+  margin-top: 1.5rem;
+}
+
+.home-toggle-btn {
+  padding: 0.78rem 1.4rem;
+  font-size: 0.88rem;
+  border-radius: 14px;
+}
+
+/* Hero Section */
+.hero {
+  text-align: left;
+  margin-bottom: 2.25rem;
+  max-width: 860px;
+  min-width: 0;
+}
+
+.editorial-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+  margin-bottom: 0.6rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  max-width: 780px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Knowledge Hub Structured Learning Cards */
+.kh-lessons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.kh-lesson-card {
+  background: var(--surface-card);
+  border: 1px solid #d4cfc0;
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3.5vw, 2.35rem);
+  box-shadow: 0 14px 30px -22px rgba(20, 26, 23, 0.25);
+}
+
+.kh-step-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.65rem;
+}
+
+.kh-lesson-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+  font-weight: 400;
+  color: var(--ink-primary);
+  line-height: 1.15;
+  margin-bottom: 0.85rem;
+}
+
+.kh-lesson-explanation {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 1.65rem;
+}
+
+.kh-video-center-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kh-video-player {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #141514;
+  border: 1px solid var(--border-line);
+  box-shadow: 0 10px 24px -14px rgba(20, 26, 23, 0.45);
+}
+
+/* Automatic vs Manual Referral Blocks */
+.referral-mode-block {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-line);
+}
+
+.referral-mode-header {
+  margin-bottom: 1.35rem;
+  max-width: 820px;
+}
+
+.referral-mode-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin: 0.35rem 0;
+  line-height: 1.15;
+}
+
+.referral-mode-header p {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.referral-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+.referral-mode-badge.is-auto {
+  background: var(--brand-primary-tint);
+  color: var(--brand-primary-deep);
+  border: 1px solid rgba(77, 107, 87, 0.32);
+}
+
+.referral-mode-badge.is-manual {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #a8dab5;
+}
+
+/* Back Buttons */
+.back-btn {
+  background: #141615;
+  color: #74e3b6;
+  border: 1px solid #2a312e;
+  padding: 0.6rem 1.05rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #1e2321;
+  border-color: #74e3b6;
+}
+
+.back-btn.light-back-btn {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+}
+
+.back-btn.light-back-btn:hover {
+  background: var(--brand-primary-tint);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary-deep);
+}
+
+.detail-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Broker Rows for Referrals Plan & Copy Trading */
+.broker-rows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.broker-row-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 20px;
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.broker-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.broker-logo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 170px;
+  flex: 0 0 210px;
+}
+
+.broker-logo-frame {
+  width: 76px;
+  height: 76px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.broker-logo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.broker-logo-fallback {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.broker-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  line-height: 1.15;
+}
+
+.broker-links-col {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.broker-register-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.broker-register-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.85rem 1.55rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 20px -14px rgba(20, 26, 23, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.broker-register-cta-btn:hover {
+  background: var(--brand-primary-deep);
+  border-color: var(--brand-primary-deep);
+  transform: translateY(-1px);
+}
+
+.broker-copy-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.broker-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.broker-field-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.broker-code-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.broker-code-val {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  padding: 0.35rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.broker-copy-btn {
+  padding: 0.38rem 0.78rem;
+  font-size: 0.78rem;
+}
+
+.copy-soon-feedback {
+  width: 100%;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--xau-tag-light-text);
+  background: var(--xau-tag-light-bg);
+  border: 1px solid var(--xau-tag-light-border);
+  border-radius: 12px;
+  padding: 0.6rem 0.85rem;
+}
+
+.broker-claim-form {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.broker-claim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.broker-claim-header h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.broker-claim-header span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--brand-primary-deep);
+  max-width: 640px;
+}
+
+.broker-claim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.broker-claim-grid input,
+.broker-claim-grid select {
+  width: 100%;
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  color: var(--ink-primary);
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.broker-claim-grid input:focus,
+.broker-claim-grid select:focus {
+  border-color: var(--brand-primary);
+}
+
+.broker-claim-submit-wrap {
+  display: flex;
+}
+
+.broker-submit-btn {
+  width: 100%;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.broker-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Email Verification Controls */
+.email-verify-row {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.email-verify-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.verify-action-btn {
+  flex-shrink: 0;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.code-verify-panel {
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+}
+
+.code-verify-panel label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.email-verify-status {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.email-verify-status.is-info {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  color: var(--ink-soft);
+}
+
+.email-verify-status.is-verified {
+  background: var(--brand-primary-tint);
+  border: 1px solid rgba(77, 107, 87, 0.35);
+  color: var(--brand-primary-deep);
+  font-weight: 600;
+}
+
+.email-verify-status.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.payment-gate-locked {
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.payment-gate-locked.is-unlocked {
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
+}
+
+.broker-claim-status {
+  font-size: 0.84rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.broker-claim-actions-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.broker-claim-status.is-pending {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+}
+
+.broker-claim-status.is-success {
+  background: var(--brand-primary-tint);
+  border: 1px solid rgba(77, 107, 87, 0.35);
+  color: var(--brand-primary-deep);
+}
+
+.broker-claim-status.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.broker-inline-dl {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+/* Collapsible Filter Toolbar & Drawer */
+.filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-toggle-btn {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+  padding: 0.62rem 1.05rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.filter-toggle-btn:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-tint);
+}
+
+.filter-count-pill {
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.filter-chevron {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  transition: transform 0.2s ease;
+}
+
+.filter-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.inline-reset-btn {
+  width: auto;
+  padding: 0.6rem 1rem;
+}
+
+.filter-drawer {
+  display: none;
+  margin-bottom: 1.5rem;
+}
+
+.filter-drawer.open {
+  display: block;
+}
+
+.filter-bar {
+  background: var(--surface-card);
+  padding: 1.25rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1.15rem;
+  align-items: end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.filter-group label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.filter-group select,
+.filter-group input {
+  background: var(--surface-paper);
+  border: 1px solid var(--border-line);
+  color: var(--ink-primary);
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  border-color: var(--brand-primary);
+}
+
+.reset-filter-btn {
+  background: var(--surface-card);
+  color: var(--ink-soft);
+  border: 1px solid var(--border-line);
+  padding: 0.6rem 0.95rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.reset-filter-btn:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 36px;
+  align-items: stretch;
+}
+
+.ea-card {
+  background: var(--surface-card);
+  border-radius: 20px;
+  border: 1px solid var(--border-line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  cursor: pointer;
+  position: relative;
+  min-width: 0;
+}
+
+.ea-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 18px 34px -20px rgba(20, 26, 23, 0.2);
+}
+
+.ea-card.coming-soon-card {
+  cursor: pointer;
+  filter: grayscale(100%) contrast(1.12);
+  opacity: 0.85;
+}
+
+.ea-card.coming-soon-card:hover {
+  transform: none;
+  border-color: var(--border-line);
+  box-shadow: none;
+}
+
+.ea-card.coming-soon-card:hover .ea-card-img-wrap img {
+  transform: none;
+}
+
+.bw-tv-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    rgba(20, 26, 23, 0.14) 2px,
+    rgba(20, 26, 23, 0.14) 4px
+  );
+  pointer-events: none;
+}
+
+.ea-card-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.ea-card-top-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.6rem;
+}
+
+.ea-badge-pill {
+  background: var(--brand-primary-tint);
+  color: var(--brand-primary-deep);
+  border: 1px solid rgba(77, 107, 87, 0.28);
+  padding: 0.24rem 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.coming-soon-badge {
+  background: var(--xau-tag-light-bg);
+  color: var(--xau-tag-light-text);
+  border-color: var(--xau-tag-light-border);
+}
+
+.ea-card-img-wrap {
+  width: 100%;
+  max-height: 155px;
+  margin-bottom: 0.95rem;
+  background: var(--surface-alt);
+  border-radius: 14px;
+  border: 1px solid var(--border-line);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ea-card-img-wrap img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.ea-card:hover .ea-card-img-wrap img {
+  transform: scale(1.02);
+}
+
+.ea-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.45rem;
+  line-height: 1.15;
+}
+
+.ea-meta-tags {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.meta-tag {
+  background: var(--brand-primary-tint);
+  color: var(--brand-primary-deep);
+  border: 1px solid rgba(77, 107, 87, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.meta-tag.strategy-type {
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  border-color: var(--border-line);
+}
+
+.ea-card-desc {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 1.15rem;
+  flex-grow: 1;
+}
+
+.ea-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-line);
+  padding-top: 0.95rem;
+  margin-top: auto;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ea-card-price {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.coming-soon-price {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dynamic-action-pill {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
+  text-decoration: none;
+  padding: 0.48rem 0.92rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.coming-soon-pill {
+  background: var(--xau-tag-light-bg);
+  color: var(--xau-tag-light-text);
+  border: 1px solid var(--xau-tag-light-border);
+  font-weight: 600;
+}
+
+.ea-card:not(.coming-soon-card):hover .dynamic-action-pill {
+  background: var(--brand-primary-deep);
+  color: #ffffff;
+}
+
+/* Individual EA Showcase Page */
+.strategy-rules-container-full {
+  background: #141514;
+  color: #e6ebe8;
+  padding: 1.85rem;
+  border-radius: 22px;
+  border: 1px solid #28302d;
+  box-shadow: 0 18px 34px -22px rgba(10, 12, 11, 0.55);
+  margin-bottom: 1.75rem;
+  min-width: 0;
+}
+
+.detail-top-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.section-detail .detail-xau-tag {
+  background: rgba(116, 227, 182, 0.14);
+  color: #74e3b6;
+  border: 1px solid rgba(116, 227, 182, 0.38);
+}
+
+.detail-inline-pic-wrap {
+  width: 100%;
+  max-width: 240px;
+  max-height: 165px;
+  margin: 0 auto 1.15rem auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1b1d1c;
+  border: 1px solid #2f3834;
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.5);
+  min-width: 0;
+}
+
+.detail-inline-pic-wrap img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.strategy-rules-container-full h2 {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 400;
+  color: #f4f7f5;
+  margin-bottom: 0.4rem;
+  line-height: 1.15;
+}
+
+.detail-lead-desc {
+  color: #b7c0bb;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.detail-sub-heading {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #74e3b6;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.floating-rules-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.floating-rule-card {
+  background: #1b1d1c;
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  color: #e6ebe8;
+  box-shadow: 0 10px 20px -16px rgba(0, 0, 0, 0.65);
+  width: 100%;
+}
+
+.floating-rule-card.dos {
+  border-left: 3px solid #22c55e;
+  border-top: 1px solid #272d2a;
+  border-right: 1px solid #272d2a;
+  border-bottom: 1px solid #272d2a;
+}
+
+.floating-rule-card.dos i {
+  color: #4ade80;
+  margin-top: 0.2rem;
+}
+
+.floating-rule-card.dont {
+  border-left: 3px solid #f97316;
+  border-top: 1px solid #272d2a;
+  border-right: 1px solid #272d2a;
+  border-bottom: 1px solid #272d2a;
+}
+
+.floating-rule-card.dont i {
+  color: #fb923c;
+  margin-top: 0.2rem;
+}
+
+.showcase-bottom-row-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 44px;
+  align-items: stretch;
+  margin-bottom: 1.75rem;
+  width: 100%;
+}
+
+.showcase-sub-box {
+  background: #141514;
+  color: #e6ebe8;
+  padding: 1.45rem;
+  border-radius: 22px;
+  border: 1px solid #28302d;
+  box-shadow: 0 16px 30px -22px rgba(10, 12, 11, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.sub-box-header h3 {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #74e3b6;
+}
+
+.sub-box-header p,
+.sub-box-caption {
+  font-size: 0.8rem;
+  color: #b7c0bb;
+  margin-top: 0.2rem;
+}
+
+.pricing-options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.price-tier-row {
+  background: #1b1d1c;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #282e2b;
+  gap: 0.5rem;
+}
+
+.tier-info-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.tier-title-label {
+  font-size: 0.76rem;
+  color: #cbd5d0;
+  font-weight: 500;
+}
+
+.tier-price-val {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.tier-price-val.free {
+  color: #74e3b6;
+}
+
+.tier-btn-right {
+  flex-shrink: 0;
+}
+
+.btn {
+  background: #1b1d1c;
+  color: #e6ebe8;
+  border: 1px solid #2e3633;
+  padding: 0.52rem 0.9rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.96;
+}
+
+.btn.demo {
+  background: var(--xau-tag-light-bg);
+  color: var(--xau-tag-light-text);
+  border: 1px solid var(--xau-tag-light-border);
+}
+
+.btn.demo:hover {
+  background: #bae6fd;
+}
+
+.btn.buy {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
+}
+
+.btn.buy:hover {
+  background: var(--brand-primary-deep);
+}
+
+.section-detail .btn.buy {
+  background: #22c55e;
+  color: #0b1912;
+  border: 1px solid #16a34a;
+  font-weight: 700;
+}
+
+.section-detail .btn.buy:hover {
+  background: #4ade80;
+  color: #0b1912;
+  border-color: #22c55e;
+}
+
+.btn.trustpilot-btn {
+  background: #00b67a;
+  color: #071426;
+  border-color: #00b67a;
+  font-weight: 700;
+}
+
+.btn.trustpilot-btn:hover {
+  background: #009e69;
+  border-color: #009e69;
+}
+
+.trustpilot-showcase-box {
+  background: #141514;
+  border: 1px solid #28302d;
+  box-shadow: 0 16px 30px -22px rgba(10, 12, 11, 0.55);
+  border-radius: 22px;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.trustpilot-showcase-text {
+  max-width: 680px;
+}
+
+.trustpilot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(116, 227, 182, 0.14);
+  color: #74e3b6;
+  border: 1px solid rgba(116, 227, 182, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.5rem;
+}
+
+.trustpilot-showcase-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: #f4f7f5;
+  margin-bottom: 0.35rem;
+}
+
+.trustpilot-showcase-text p {
+  font-size: 0.88rem;
+  color: #b7c0bb;
+}
+
+.metrics-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.metric-mini-item {
+  background: #1b1d1c;
+  padding: 0.6rem 0.4rem;
+  border-radius: 12px;
+  border: 1px solid #282e2b;
+  text-align: center;
+}
+
+.metric-mini-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #9ba5a0;
+  margin-bottom: 0.15rem;
+  text-transform: uppercase;
+}
+
+.metric-mini-val {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #74e3b6;
+}
+
+.myfxbook-verify-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #1b1d1c;
+  border: 1px solid #2c3531;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  color: #e6ebe8;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.myfxbook-verify-box:hover {
+  background: #222523;
+  border-color: #74e3b6;
+}
+
+.myfxbook-verify-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.myfxbook-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(116, 227, 182, 0.14);
+  color: #74e3b6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.myfxbook-verify-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f4f7f5;
+}
+
+.myfxbook-verify-sub {
+  font-size: 0.73rem;
+  color: #9ba5a0;
+}
+
+.myfxbook-ext-icon {
+  color: #74e3b6;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.youtube-sliding-section {
+  background: #141514;
+  color: #e6ebe8;
+  padding: 1.55rem;
+  border-radius: 22px;
+  border: 1px solid #28302d;
+  box-shadow: 0 16px 30px -22px rgba(10, 12, 11, 0.55);
+}
+
+.youtube-sliding-section h3 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #74e3b6;
+}
+
+.videos-horizontal-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.video-thumb-card {
+  min-width: 260px;
+  flex: 0 0 260px;
+  background: #1b1d1c;
+  padding: 0.9rem;
+  border-radius: 16px;
+  border: 1px solid #282e2b;
+}
+
+.video-thumb-card h4 {
+  font-size: 0.85rem;
+  color: #e6ebe8;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.video-wrapper-small {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.video-wrapper-small iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Support & Socials Cards */
+.support-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 1.25rem;
+  max-width: 760px;
+}
+
+.support-card {
+  background: var(--surface-card);
+  padding: 1.85rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.support-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.support-card-header i {
+  font-size: 1.5rem;
+  color: var(--brand-primary);
+}
+
+.support-card-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+.support-card-header p {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.support-email-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--brand-secondary);
+  text-decoration: none;
+  background: var(--surface-alt);
+  padding: 0.8rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-line);
+  overflow-wrap: anywhere;
+  width: fit-content;
+}
+
+.support-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.support-socials-block {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.support-socials-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.support-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.support-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1rem;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.support-social-link.social-telegram {
+  background: rgba(34, 158, 217, 0.12);
+  border-color: rgba(34, 158, 217, 0.45);
+  color: #0b6fa4;
+}
+
+.support-social-link.social-telegram:hover {
+  background: #229ED9;
+  border-color: #229ED9;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.support-social-link.social-discord {
+  background: rgba(88, 101, 242, 0.12);
+  border-color: rgba(88, 101, 242, 0.45);
+  color: #4350d4;
+}
+
+.support-social-link.social-discord:hover {
+  background: #5865F2;
+  border-color: #5865F2;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.support-social-link.social-whatsapp {
+  background: rgba(37, 211, 102, 0.14);
+  border-color: rgba(37, 211, 102, 0.5);
+  color: #15803d;
+}
+
+.support-social-link.social-whatsapp:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.support-social-link.social-myfxbook {
+  background: rgba(15, 44, 75, 0.1);
+  border-color: rgba(15, 44, 75, 0.35);
+  color: #0F2C4B;
+}
+
+.support-social-link.social-myfxbook:hover {
+  background: #0F2C4B;
+  border-color: #0F2C4B;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.fxbook-modern-svg {
+  flex-shrink: 0;
+}
+
+/* Policy Card */
+.policy-card-white {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  padding: 2rem 1.85rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-line);
+}
+
+.policy-card-white h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 0.35rem;
+}
+
+.policy-card-white .policy-date {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  margin-bottom: 1.5rem;
+}
+
+.policy-card-white p {
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+  font-size: 0.94rem;
+}
+
+.policy-card-white h3 {
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Official Footer */
+.footer {
+  background: var(--surface-dark);
+  border-top: 1px solid var(--border-dark);
+  color: var(--ink-on-dark-muted);
+  padding: 3.25rem 1.5rem 1.75rem 1.5rem;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, minmax(170px, 1fr));
+  gap: 2.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--ink-on-dark);
+  margin-bottom: 0.65rem;
+  display: inline-block;
+}
+
+.footer-brand-col p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-width: 340px;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.footer-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface-dark-elevated);
+  border: 1px solid var(--border-dark);
+  color: var(--ink-on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-social-btn.social-telegram {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.footer-social-btn.social-telegram:hover {
+  background: #229ED9;
+  color: #ffffff;
+}
+
+.footer-social-btn.social-discord {
+  color: #818cf8;
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.footer-social-btn.social-discord:hover {
+  background: #5865F2;
+  color: #ffffff;
+}
+
+.footer-social-btn.social-whatsapp {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.footer-social-btn.social-whatsapp:hover {
+  background: #25D366;
+  color: #ffffff;
+}
+
+.footer-social-btn.social-myfxbook {
+  color: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.35);
+}
+
+.footer-social-btn.social-myfxbook:hover {
+  background: #0F2C4B;
+  color: #ffffff;
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  color: var(--ink-on-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.9rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  color: var(--ink-on-dark-muted);
+  text-decoration: none;
+  font-size: 0.87rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #74e3b6;
+}
+
+.footer-ea-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.footer-ea-link.is-muted {
+  color: #8f9692;
+}
+
+.footer-ea-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+}
+
+.footer-ea-tag.live-tag {
+  background: var(--brand-primary-tint);
+  color: var(--brand-primary-deep);
+}
+
+.footer-ea-tag.soon-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-dark);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* Modal & Payment Selector */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 26, 23, 0.65);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  padding: 2rem;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid var(--border-line);
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 48px rgba(20, 26, 23, 0.25);
+  margin: auto;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-box h3 {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.payment-method-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: var(--surface-alt);
+  padding: 0.35rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-line);
+  margin-bottom: 1.1rem;
+}
+
+.payment-tab {
+  background: transparent;
+  color: var(--ink-muted);
+  border: none;
+  padding: 0.6rem 0.5rem;
+  border-radius: 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.payment-tab.active {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+}
+
+.payment-sub-hint {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.85rem;
+}
+
+.crypto-currency-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.crypto-currency-row label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.crypto-currency-row select {
+  width: 100%;
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.crypto-pay-btn {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  font-size: 0.88rem;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
+}
+
+.crypto-pay-btn:hover {
+  background: var(--brand-primary-deep);
+}
+
+.crypto-invoice-box {
+  margin-top: 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  padding: 0.9rem;
+  text-align: left;
+}
+
+.invoice-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.crypto-amount-text {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 0.2rem 0 0.6rem 0;
+}
+
+.crypto-address-box {
+  background: var(--surface-card);
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-line);
+  word-break: break-all;
+  margin-bottom: 0.6rem;
+}
+
+.crypto-address-box code {
+  font-size: 0.78rem;
+  color: var(--ink-primary);
+}
+
+.invoice-status-text {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.75rem;
+}
+
+.crypto-actions-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.crypto-actions-row .btn {
+  flex: 1;
+}
+
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  z-index: 10;
+  line-height: 1;
+}
+
+.modal-price-display {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  color: #15803d;
+  font-weight: 700;
+  margin: 0.45rem 0 1rem 0;
+}
+
+.loading-status-copy {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.success-heading {
+  color: #15803d;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.license-helper-text {
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.full-width-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.license-box-code {
+  background: var(--surface-alt);
+  border: 1px dashed var(--brand-primary);
+  padding: 0.85rem;
+  border-radius: 14px;
+  margin: 1rem 0;
+}
+
+.license-box-code code {
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-line);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 0.85rem auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
   }
-];
-
-const BROKER_PARTNERS = [
-  {
-    id: 'exness',
-    name: 'Exness',
-    verificationMode: 'automatic',
-    logo: '/images/broker-exness.jpg',
-    referralUrl: 'https://one.toexness.com/boarding/sign-up/a/10kxpmq2kh',
-    referralCode: '10kxpmq2kh',
-    supportsCopyTrade: false,
-    copyNote: ''
-  },
-  {
-    id: 'hfm',
-    name: 'HFM',
-    verificationMode: 'manual',
-    logo: '/images/broker-hfm.jpg',
-    referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
-    referralCode: '',
-    supportsCopyTrade: true,
-    copyNote: 'Flexible account types with built-in copy trading support.'
-  },
-  {
-    id: 'tickmill',
-    name: 'Tickmill',
-    verificationMode: 'manual',
-    logo: '/images/broker-tickmill.jpg',
-    referralUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB41276012&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fen%2fsign-up',
-    referralCode: 'IB41276012',
-    supportsCopyTrade: true,
-    copyNote: 'Competitive commission structure and tight spreads on major pairs.'
-  }
-];
-
-function getSortedBrokersAlphabetically() {
-  return [...BROKER_PARTNERS].sort((a, b) => a.name.localeCompare(b.name));
-}
-
-function getEaUrl(eaId) {
-  return `/ea/${encodeURIComponent(eaId)}`;
-}
-
-function normalizePathname(rawPath) {
-  if (!rawPath || rawPath === '/') return '/';
-  const trimmed = rawPath.replace(/\/+$/, '');
-  return trimmed || '/';
-}
-
-function pushRouteState(stateObj, urlPath) {
-  const normalized = normalizePathname(urlPath);
-  if (normalizePathname(window.location.pathname) !== normalized) {
-    window.history.pushState(stateObj, '', normalized);
+  100% {
+    transform: rotate(360deg);
   }
 }
 
-function updateDocumentTitle(sectionId, ea) {
-  if (sectionId === 'product-detail-section' && ea) {
-    document.title = `${ea.name} | Tradoquent`;
-    return;
+.checkout-email-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.checkout-email-group label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.checkout-email-group input {
+  width: 100%;
+  background: var(--surface-card);
+  border: 1px solid var(--border-line);
+  color: var(--ink-primary);
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.checkout-email-group input:focus {
+  border-color: var(--brand-primary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 920px) {
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
   }
-  const titles = {
-    'home-section': 'Tradoquent | Institutional Expert Advisors',
-    'products-section': 'Expert Advisors | Tradoquent',
-    'referrals-section': 'Referrals Plan | Tradoquent',
-    'copy-trading-section': 'Copy Trading | Tradoquent',
-    'knowledge-hub-section': 'Knowledge Hub | Tradoquent',
-    'contact-section': 'Support & Socials | Tradoquent',
-    'terms-section': 'Terms of Service | Tradoquent',
-    'privacy-section': 'Privacy Policy | Tradoquent',
-    'refund-section': 'Refund Policy | Tradoquent'
-  };
-  document.title = titles[sectionId] || 'Tradoquent | Institutional Expert Advisors';
-}
 
-let currentSelectedId = null;
-let cryptoPollTimer = null;
-let isPollingCryptoStatus = false;
-let isCreatingCryptoInvoice = false;
-let isVerifyingPayPalOrder = false;
-let checkoutSessionCounter = 0;
-
-const cooldownTimers = {};
-
-let currentCheckoutState = {
-  sessionId: 0,
-  productId: null,
-  price: null,
-  tierName: null,
-  paymentId: null,
-  buyerEmail: '',
-  challengeToken: '',
-  verifiedEmail: '',
-  verifiedEmailToken: ''
-};
-
-const referralVerifyState = {};
-
-function startButtonCooldown(timerKey, btnEl, seconds) {
-  if (!btnEl) return;
-  if (cooldownTimers[timerKey]) {
-    clearInterval(cooldownTimers[timerKey]);
-  }
-  let remaining = Math.max(1, Number(seconds) || DEFAULT_VERIFY_COOLDOWN_SEC);
-  btnEl.disabled = true;
-  btnEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${remaining}s`;
-
-  cooldownTimers[timerKey] = setInterval(() => {
-    remaining -= 1;
-    if (remaining <= 0) {
-      clearInterval(cooldownTimers[timerKey]);
-      delete cooldownTimers[timerKey];
-      btnEl.disabled = false;
-      btnEl.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
-    } else {
-      btnEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${remaining}s`;
-    }
-  }, 1000);
-}
-
-function stopCryptoPolling() {
-  if (cryptoPollTimer !== null) {
-    clearInterval(cryptoPollTimer);
-    cryptoPollTimer = null;
-  }
-  isPollingCryptoStatus = false;
-}
-
-function startCryptoPolling() {
-  stopCryptoPolling();
-  if (!currentCheckoutState.paymentId) return;
-  cryptoPollTimer = setInterval(() => {
-    if (!document.getElementById('checkout-modal')?.classList.contains('open')) {
-      stopCryptoPolling();
-      return;
-    }
-    if (document.getElementById('crypto-panel')?.classList.contains('hidden')) {
-      return;
-    }
-    checkNowPaymentsStatus({ silent: true });
-  }, CRYPTO_POLL_INTERVAL_MS);
-}
-
-function isValidEmailFormat(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
-}
-
-async function postJsonApi(routePath, payload) {
-  const res = await fetch(apiUrl(routePath), {
-    method: 'POST',
-    mode: 'cors',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(payload)
-  });
-  const data = await parseJsonSafe(res);
-  return { res, data };
-}
-
-const menuBtn = document.getElementById('menu-btn');
-const closeBtn = document.getElementById('close-btn');
-const sidebar = document.getElementById('sidebar');
-const backdrop = document.getElementById('backdrop');
-
-if (menuBtn) {
-  menuBtn.addEventListener('click', () => {
-    sidebar.classList.add('open');
-    backdrop.classList.add('active');
-  });
-}
-
-if (closeBtn) {
-  closeBtn.addEventListener('click', () => {
-    sidebar.classList.remove('open');
-    backdrop.classList.remove('active');
-  });
-}
-
-if (backdrop) {
-  backdrop.addEventListener('click', () => {
-    sidebar.classList.remove('open');
-    backdrop.classList.remove('active');
-    closeCheckout();
-  });
-}
-
-function activateSectionDom(sectionId, shouldScroll = true) {
-  document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-  const target = document.getElementById(sectionId);
-  if (target) {
-    target.classList.add('active');
-    if (shouldScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-  const activeNavTarget = sectionId === 'product-detail-section' ? 'products-section' : sectionId;
-  document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
-    if (link.getAttribute('data-target') === activeNavTarget) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
-  if (sidebar) sidebar.classList.remove('open');
-  if (backdrop) backdrop.classList.remove('active');
-}
-
-function showSection(sectionId, options = {}) {
-  const { updateUrl = true, scroll = true } = options;
-  const resolvedSectionId = SECTION_TO_PATH[sectionId] ? sectionId : 'home-section';
-  activateSectionDom(resolvedSectionId, scroll);
-  updateDocumentTitle(resolvedSectionId, null);
-  if (updateUrl) {
-    pushRouteState({ sectionId: resolvedSectionId }, SECTION_TO_PATH[resolvedSectionId]);
+  .home-tp-cards-grid,
+  .kh-preview-bubbles-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-document.querySelectorAll('.sidebar-link, .footer-nav-link').forEach(link => {
-  const target = link.getAttribute('data-target');
-  if (target && SECTION_TO_PATH[target]) {
-    link.setAttribute('href', SECTION_TO_PATH[target]);
+@media (max-width: 720px) {
+  .navbar {
+    padding: 0.95rem 1.1rem;
   }
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (target) showSection(target);
-  });
-});
 
-function copyTextToClipboard(text, btnEl) {
-  if (!text) return;
-  const onCopied = () => {
-    if (!btnEl) return;
-    const orig = btnEl.innerHTML;
-    btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
-    setTimeout(() => {
-      btnEl.innerHTML = orig;
-    }, 1800);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(onCopied).catch(() => {
-      fallbackCopy(text);
-      onCopied();
-    });
-  } else {
-    fallbackCopy(text);
-    onCopied();
+  .content-section {
+    padding: 2.75rem 1.1rem 3.5rem 1.1rem;
+  }
+
+  .section-home {
+    padding: 0;
+  }
+
+  .home-stage-band {
+    padding: 3rem 1.25rem;
+  }
+
+  .broker-stationary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid,
+  .showcase-bottom-row-two,
+  .support-layout-grid {
+    gap: 28px;
+    grid-template-columns: 1fr;
   }
 }
 
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand('copy');
-  document.body.removeChild(ta);
-}
-
-function showCopyComingSoonNotice(brokerId, brokerName) {
-  const noticeEl = document.getElementById(`copy-soon-notice-${brokerId}`);
-  if (!noticeEl) return;
-  noticeEl.textContent = `${brokerName} copy trading is coming soon.`;
-  noticeEl.classList.remove('hidden');
-}
-
-function renderReferralBrokerCard(broker, eaOptionsHtml) {
-  if (!referralVerifyState[broker.id]) {
-    referralVerifyState[broker.id] = { challengeToken: '', verifiedEmail: '', verifiedEmailToken: '' };
-  }
-
-  const isManual = broker.verificationMode === 'manual';
-
-  const helperNote = isManual
-    ? 'After clicking Verify & Send EA, status enters Pending Approval (up to 24h) and an email is sent. Your status for this account number and email together stays saved when you return.'
-    : '1 Account Number = 1 Lifetime EA (Updates Included)';
-
-  const codeBlockHtml = broker.referralCode
-    ? `
-      <div class="broker-detail-row">
-        <span class="broker-field-label">Referral Code</span>
-        <div class="broker-code-inline">
-          <code class="broker-code-val">${broker.referralCode}</code>
-          <button type="button" class="btn demo broker-copy-btn" onclick="copyTextToClipboard('${broker.referralCode}', this)">
-            <i class="fa-regular fa-copy"></i> Copy
-          </button>
-        </div>
-      </div>
-    `
-    : '';
-
-  return `
-    <div class="broker-row-card" id="ref-broker-${broker.id}">
-      <div class="broker-row-top">
-        <div class="broker-logo-col">
-          <div class="broker-logo-frame">
-            <img src="${broker.logo}" alt="${broker.name} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-            <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
-          </div>
-          <h3 class="broker-title">${broker.name}</h3>
-        </div>
-        <div class="broker-links-col">
-          <div class="broker-register-cta-wrap">
-            <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-register-cta-btn">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Click here to register
-            </a>
-          </div>
-          ${codeBlockHtml}
-        </div>
-      </div>
-      <form class="broker-claim-form" onsubmit="submitReferralAccountClaim(event, '${broker.id}')">
-        <div class="broker-claim-header">
-          <h4>Claim Lifetime Referral EA for ${broker.name}</h4>
-          <span>${helperNote}</span>
-        </div>
-        <div class="broker-claim-grid">
-          <div class="filter-group">
-            <label for="ref-email-${broker.id}">Your Email Address</label>
-            <div class="email-verify-row">
-              <input type="email" id="ref-email-${broker.id}" placeholder="you@example.com" oninput="onReferralEmailChanged('${broker.id}')" required>
-              <button type="button" id="ref-send-code-${broker.id}" class="btn demo verify-action-btn" onclick="sendReferralVerificationCode('${broker.id}')">
-                <i class="fa-solid fa-envelope-circle-check"></i> Verify
-              </button>
-            </div>
-          </div>
-          <div class="filter-group">
-            <label for="ref-account-${broker.id}">${broker.name} Account Number</label>
-            <input type="text" id="ref-account-${broker.id}" placeholder="e.g. 8849201" oninput="onReferralInputChanged('${broker.id}')" required>
-          </div>
-          <div class="filter-group">
-            <label for="ref-ea-${broker.id}">Select EA for This Account</label>
-            <select id="ref-ea-${broker.id}" onchange="onReferralInputChanged('${broker.id}')" required>
-              ${eaOptionsHtml}
-            </select>
-          </div>
-          <div class="broker-claim-submit-wrap">
-            <button type="submit" id="ref-submit-${broker.id}" class="btn buy broker-submit-btn" disabled>
-              <i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA
-            </button>
-          </div>
-        </div>
-
-        <div id="ref-code-panel-${broker.id}" class="code-verify-panel hidden">
-          <label for="ref-code-input-${broker.id}">Enter 6-Digit Code Sent to Your Email</label>
-          <div class="email-verify-row">
-            <input type="text" id="ref-code-input-${broker.id}" inputmode="numeric" maxlength="6" placeholder="123456">
-            <button type="button" id="ref-confirm-code-${broker.id}" class="btn buy verify-action-btn" onclick="confirmReferralVerificationCode('${broker.id}')">
-              Confirm
-            </button>
-          </div>
-        </div>
-
-        <div id="ref-verify-status-${broker.id}" class="email-verify-status hidden" aria-live="polite"></div>
-        <div id="ref-status-${broker.id}" class="broker-claim-status hidden" aria-live="polite"></div>
-      </form>
-    </div>
-  `;
-}
-
-function initReferralBrokers() {
-  const autoContainer = document.getElementById('referral-auto-brokers-list');
-  const manualContainer = document.getElementById('referral-manual-brokers-list');
-  if (!autoContainer || !manualContainer) return;
-
-  const eaOptionsHtml = EAPRODUCTS.map(ea =>
-    `<option value="${ea.id}" ${ea.live ? '' : 'disabled'}>${ea.name}${ea.live ? ` (${ea.pair})` : ' (Coming Soon)'}</option>`
-  ).join('');
-
-  const brokersSorted = getSortedBrokersAlphabetically();
-  const autoBrokers = brokersSorted.filter(b => b.verificationMode === 'automatic');
-  const manualBrokers = brokersSorted.filter(b => b.verificationMode === 'manual');
-
-  autoContainer.innerHTML = autoBrokers.map(b => renderReferralBrokerCard(b, eaOptionsHtml)).join('');
-  manualContainer.innerHTML = manualBrokers.map(b => renderReferralBrokerCard(b, eaOptionsHtml)).join('');
-}
-
-function setVerifyStatusEl(el, text, mode) {
-  if (!el) return;
-  el.className = `email-verify-status ${mode || ''}`;
-  el.textContent = text;
-  el.classList.remove('hidden');
-}
-
-function onReferralInputChanged(brokerId) {
-  const statusEl = document.getElementById(`ref-status-${brokerId}`);
-  if (statusEl) {
-    statusEl.classList.add('hidden');
-    statusEl.textContent = '';
+@media (max-width: 560px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
-
-function onReferralEmailChanged(brokerId) {
-  onReferralInputChanged(brokerId);
-  const emailVal = (document.getElementById(`ref-email-${brokerId}`)?.value || '').trim().toLowerCase();
-  const st = referralVerifyState[brokerId] || {};
-  if (st.verifiedEmail && st.verifiedEmail !== emailVal) {
-    referralVerifyState[brokerId] = { challengeToken: '', verifiedEmail: '', verifiedEmailToken: '' };
-    const submitBtn = document.getElementById(`ref-submit-${brokerId}`);
-    if (submitBtn) submitBtn.disabled = true;
-    setVerifyStatusEl(
-      document.getElementById(`ref-verify-status-${brokerId}`),
-      'Email changed — click Verify to confirm this email address.',
-      'is-info'
-    );
-  }
-}
-
-async function sendReferralVerificationCode(brokerId) {
-  const emailInput = document.getElementById(`ref-email-${brokerId}`);
-  const sendBtn = document.getElementById(`ref-send-code-${brokerId}`);
-  const codePanel = document.getElementById(`ref-code-panel-${brokerId}`);
-  const statusEl = document.getElementById(`ref-verify-status-${brokerId}`);
-
-  const email = (emailInput?.value || '').trim().toLowerCase();
-  if (!isValidEmailFormat(email)) {
-    setVerifyStatusEl(statusEl, 'Please enter a valid email address first.', 'is-error');
-    emailInput?.focus();
-    return;
-  }
-
-  sendBtn.disabled = true;
-  sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-  setVerifyStatusEl(statusEl, 'Sending 6-digit verification code...', 'is-info');
-
-  let startedCooldown = false;
-
-  try {
-    const { res, data } = await postJsonApi('/api/email/send-code', {
-      email,
-      purpose: 'referral',
-      contextId: brokerId
-    });
-    if (res.ok && data.success) {
-      referralVerifyState[brokerId] = {
-        challengeToken: data.challengeToken,
-        verifiedEmail: '',
-        verifiedEmailToken: ''
-      };
-      const submitBtn = document.getElementById(`ref-submit-${brokerId}`);
-      if (submitBtn) submitBtn.disabled = true;
-      codePanel?.classList.remove('hidden');
-      document.getElementById(`ref-code-input-${brokerId}`)?.focus();
-      setVerifyStatusEl(statusEl, data.message || `Code sent to ${email}. Enter it above.`, 'is-info');
-      startButtonCooldown(`ref-${brokerId}`, sendBtn, data.cooldownSec || DEFAULT_VERIFY_COOLDOWN_SEC);
-      startedCooldown = true;
-    } else if (res.status === 429 && data.retryAfterSec) {
-      setVerifyStatusEl(statusEl, data.message, 'is-error');
-      startButtonCooldown(`ref-${brokerId}`, sendBtn, data.retryAfterSec);
-      startedCooldown = true;
-    } else {
-      setVerifyStatusEl(statusEl, data.message || `Verification request failed (${res.status}).`, 'is-error');
-    }
-  } catch (err) {
-    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
-  } finally {
-    if (!startedCooldown && !cooldownTimers[`ref-${brokerId}`]) {
-      sendBtn.disabled = false;
-      sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
-    }
-  }
-}
-
-async function confirmReferralVerificationCode(brokerId) {
-  const email = (document.getElementById(`ref-email-${brokerId}`)?.value || '').trim().toLowerCase();
-  const code = (document.getElementById(`ref-code-input-${brokerId}`)?.value || '').trim();
-  const confirmBtn = document.getElementById(`ref-confirm-code-${brokerId}`);
-  const statusEl = document.getElementById(`ref-verify-status-${brokerId}`);
-  const st = referralVerifyState[brokerId] || {};
-
-  if (!st.challengeToken) {
-    setVerifyStatusEl(statusEl, 'Click Verify first to request a code.', 'is-error');
-    return;
-  }
-  if (!/^\d{6}$/.test(code)) {
-    setVerifyStatusEl(statusEl, 'Enter the 6-digit code from your email.', 'is-error');
-    return;
-  }
-
-  confirmBtn.disabled = true;
-  confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-
-  try {
-    const { res, data } = await postJsonApi('/api/email/verify-code', {
-      email,
-      code,
-      challengeToken: st.challengeToken
-    });
-    if (res.ok && data.success) {
-      referralVerifyState[brokerId].verifiedEmail = email;
-      referralVerifyState[brokerId].verifiedEmailToken = data.verifiedEmailToken;
-      document.getElementById(`ref-code-panel-${brokerId}`)?.classList.add('hidden');
-      const submitBtn = document.getElementById(`ref-submit-${brokerId}`);
-      if (submitBtn) submitBtn.disabled = false;
-      setVerifyStatusEl(statusEl, `Verified: ${email}`, 'is-verified');
-    } else {
-      setVerifyStatusEl(statusEl, data.message || `Invalid code (${res.status}).`, 'is-error');
-    }
-  } catch (err) {
-    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
-  } finally {
-    confirmBtn.disabled = false;
-    confirmBtn.innerHTML = 'Confirm';
-  }
-}
-
-async function submitReferralAccountClaim(event, brokerId) {
-  event.preventDefault();
-  const emailInput = document.getElementById(`ref-email-${brokerId}`);
-  const accountInput = document.getElementById(`ref-account-${brokerId}`);
-  const eaSelect = document.getElementById(`ref-ea-${brokerId}`);
-  const submitBtn = document.getElementById(`ref-submit-${brokerId}`);
-  const statusEl = document.getElementById(`ref-status-${brokerId}`);
-  const verifyStatusEl = document.getElementById(`ref-verify-status-${brokerId}`);
-
-  const email = (emailInput?.value || '').trim().toLowerCase();
-  const accountNumber = (accountInput?.value || '').trim();
-  const productId = eaSelect?.value || '';
-  const st = referralVerifyState[brokerId] || {};
-
-  if (!email || !accountNumber || !productId) return;
-
-  if (!st.verifiedEmailToken || st.verifiedEmail !== email) {
-    setVerifyStatusEl(verifyStatusEl, 'Please verify your email with the 6-digit code before claiming.', 'is-error');
-    return;
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking Referral...';
-  statusEl.className = 'broker-claim-status is-pending';
-  statusEl.textContent = 'Checking referral status & account registration...';
-  statusEl.classList.remove('hidden');
-
-  try {
-    const { res, data } = await postJsonApi('/api/referral/claim-ea', {
-      brokerId,
-      email,
-      accountNumber,
-      productId,
-      verifiedEmailToken: st.verifiedEmailToken
-    });
-
-    if (res.ok && data.success) {
-      if (data.status === 'PENDING_APPROVAL') {
-        statusEl.className = 'broker-claim-status is-pending';
-        statusEl.innerHTML = `
-          <span><strong>Status: Pending Approval</strong> — ${data.message || 'Please wait up to 24 hours. If approved, your EA will be sent to your email automatically, and your status for this account number and email together will not be lost if you leave and come back later.'}</span>
-        `;
-      } else {
-        statusEl.className = 'broker-claim-status is-success';
-        statusEl.innerHTML = `
-          <span>${data.message || 'Referral verified! Your EA has been sent to your email.'}</span>
-          <div class="broker-claim-actions-group">
-            ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener noreferrer" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
-            <a href="${TRUSTPILOT_REVIEW_URL}" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn broker-inline-dl"><i class="fa-solid fa-star"></i> Review on Trustpilot</a>
-          </div>
-        `;
-      }
-    } else if (data.status === 'DENIED') {
-      statusEl.className = 'broker-claim-status is-error';
-      statusEl.innerHTML = `<span><strong>Status: Denied</strong> — ${data.message || 'This referral account was not approved.'}</span>`;
-    } else {
-      statusEl.className = 'broker-claim-status is-error';
-      statusEl.textContent = data.message || 'Unable to verify referral account.';
-    }
-  } catch (err) {
-    statusEl.className = 'broker-claim-status is-error';
-    statusEl.textContent = `Connection error (${err.message || 'could not verify your referral account'}).`;
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Verify &amp; Send EA';
-  }
-}
-
-function initCopyTradeBrokers() {
-  const container = document.getElementById('copy-trade-brokers-list');
-  if (!container) return;
-
-  const copyBrokers = getSortedBrokersAlphabetically().filter(b => b.supportsCopyTrade);
-
-  container.innerHTML = copyBrokers.map(broker => {
-    const safeName = broker.name.replace(/'/g, "\\'");
-    return `
-      <div class="broker-row-card" id="copy-broker-${broker.id}">
-        <div class="broker-row-top">
-          <div class="broker-logo-col">
-            <div class="broker-logo-frame">
-              <img src="${broker.logo}" alt="${broker.name} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-              <span class="broker-logo-fallback" style="display:none;">${broker.name}</span>
-            </div>
-            <h3 class="broker-title">${broker.name}</h3>
-          </div>
-          <div class="broker-links-col">
-            <p class="broker-copy-note">${broker.copyNote}</p>
-            <div>
-              <button type="button" class="btn demo broker-copy-btn" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')">
-                <i class="fa-regular fa-clock"></i> Coming Soon
-              </button>
-            </div>
-          </div>
-        </div>
-        <div id="copy-soon-notice-${broker.id}" class="copy-soon-feedback hidden" role="status" aria-live="polite"></div>
-      </div>
-    `;
-  }).join('');
-}
-
-function toggleFilterDrawer(forceOpen) {
-  const drawer = document.getElementById('filter-drawer');
-  const btn = document.getElementById('filter-toggle-btn');
-  const chevron = document.getElementById('filter-chevron');
-  if (!drawer || !btn) return;
-  const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
-  drawer.classList.toggle('open', isOpen);
-  btn.setAttribute('aria-expanded', String(isOpen));
-  if (chevron) {
-    chevron.classList.toggle('rotated', isOpen);
-  }
-}
-
-function updateActiveFilterBadge() {
-  const badge = document.getElementById('active-filter-count');
-  if (!badge) return;
-  const nameQuery = (document.getElementById('filter-name')?.value || '').trim();
-  const strategyVal = document.getElementById('filter-strategy')?.value || 'all';
-  const pairVal = document.getElementById('filter-pair')?.value || 'all';
-  const budgetVal = document.getElementById('filter-budget')?.value || 'all';
-
-  let count = 0;
-  if (nameQuery) count += 1;
-  if (strategyVal !== 'all') count += 1;
-  if (pairVal !== 'all') count += 1;
-  if (budgetVal !== 'all') count += 1;
-
-  badge.textContent = String(count);
-  badge.classList.toggle('hidden', count === 0);
-}
-
-function renderSpotlightEA(index) {
-  const container = document.getElementById('home-ea-spotlight');
-  if (!container || !EAPRODUCTS.length) return;
-  const ea = EAPRODUCTS[index % EAPRODUCTS.length];
-  container.innerHTML = `
-    <div class="floating-ea-photo-wrap">
-      <img src="${ea.img}" alt="${ea.name}">
-    </div>
-    <div class="floating-ea-words">
-      <span class="floating-ea-type">${ea.strategyType}</span>
-      <span class="floating-ea-name">${ea.name}</span>
-      <span class="floating-ea-short-desc">${ea.shortDesc}</span>
-    </div>
-  `;
-}
-
-function initHomeSpotlightRotator() {
-  const container = document.getElementById('home-ea-spotlight');
-  if (!container || !EAPRODUCTS.length) return;
-  let idx = 0;
-  renderSpotlightEA(idx);
-  setInterval(() => {
-    idx = (idx + 1) % EAPRODUCTS.length;
-    renderSpotlightEA(idx);
-  }, 5000);
-}
-
-function initHomeLiveness() {
-  const stream = document.getElementById('ea-icon-stream');
-  if (!stream) return;
-  const repeatedIcons = [...EAPRODUCTS, ...EAPRODUCTS, ...EAPRODUCTS];
-  stream.innerHTML = repeatedIcons.map(ea => {
-    if (ea.live) {
-      return `
-        <button type="button" class="ea-drift-icon is-live is-clickable" onclick="openProductDetail('${ea.id}')" title="Open ${ea.name}">
-          <img src="${ea.img}" alt="${ea.name}">
-          <span class="ea-drift-text">
-            <span class="ea-drift-name">${ea.name}</span>
-            <span class="ea-drift-pair">${ea.pair} &middot; Live</span>
-          </span>
-        </button>
-      `;
-    }
-    return `
-      <button type="button" class="ea-drift-icon is-coming-soon is-clickable" onclick="showSection('products-section')" title="${ea.name} (Coming Soon)">
-        <img src="${ea.img}" alt="${ea.name}">
-        <span class="ea-drift-text">
-          <span class="ea-drift-name">${ea.name}</span>
-          <span class="ea-drift-pair">${ea.pair} &middot; Soon</span>
-        </span>
-      </button>
-    `;
-  }).join('');
-}
-
-function initReferralHomeLiveness() {
-  const grid = document.getElementById('broker-stationary-grid');
-  if (!grid) return;
-  const brokersSorted = getSortedBrokersAlphabetically();
-  grid.innerHTML = brokersSorted.map(broker => {
-    const modeText = broker.verificationMode === 'automatic' ? 'Auto Verified' : 'Manual &middot; 24h';
-    return `
-      <div class="broker-stationary-card">
-        <span class="broker-stationary-square">
-          <img src="${broker.logo}" alt="${broker.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-          <span class="broker-square-fallback" style="display:none;">${broker.name.slice(0, 2).toUpperCase()}</span>
-        </span>
-        <span class="broker-stationary-meta">
-          <span class="broker-stationary-name">${broker.name}</span>
-          <span class="broker-stationary-mode">${modeText}</span>
-        </span>
-      </div>
-    `;
-  }).join('');
-}
-
-function initFooterEAList() {
-  const listEl = document.getElementById('footer-ea-list');
-  if (!listEl) return;
-  listEl.innerHTML = EAPRODUCTS.map(ea => {
-    if (ea.live) {
-      return `
-        <li>
-          <a href="${getEaUrl(ea.id)}" class="footer-ea-link" onclick="event.preventDefault(); openProductDetail('${ea.id}');">
-            <span>${ea.name}</span>
-            <span class="footer-ea-tag live-tag">Live</span>
-          </a>
-        </li>
-      `;
-    }
-    return `
-      <li>
-        <a href="/products" class="footer-ea-link is-muted" onclick="event.preventDefault(); showSection('products-section');">
-          <span>${ea.name}</span>
-          <span class="footer-ea-tag soon-tag">Soon</span>
-        </a>
-      </li>
-    `;
-  }).join('');
-}
-
-function showPurchasePulse(amount) {
-  const toastEl = document.getElementById('purchase-pulse-toast');
-  const toastTextEl = document.getElementById('purchase-pulse-text');
-  if (!toastEl || !toastTextEl) return;
-  const formatted = Number(amount).toFixed(2);
-  toastTextEl.textContent = `A purchase of $${formatted} has been made`;
-  toastEl.classList.remove('visible');
-  void toastEl.offsetWidth;
-  toastEl.classList.add('visible');
-  clearTimeout(showPurchasePulse._timer);
-  showPurchasePulse._timer = setTimeout(() => {
-    toastEl.classList.remove('visible');
-  }, 4500);
-}
-
-function renderProducts(productsToRender) {
-  const container = document.getElementById('products-grid-container');
-  if (!container) return;
-  if (productsToRender.length === 0) {
-    container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #7E7869; padding: 3rem;">No Expert Advisors match your selected filter criteria.</p>`;
-    return;
-  }
-  container.innerHTML = productsToRender.map(ea => {
-    if (!ea.live) {
-      return `
-        <div class="ea-card coming-soon-card" onclick="showSection('products-section')">
-          <div class="ea-card-body">
-            <div class="ea-card-top-row">
-              <span class="ea-badge-pill coming-soon-badge">Coming Soon</span>
-            </div>
-            <div class="ea-card-img-wrap bw-tv-img">
-              <img src="${ea.img}" alt="${ea.name}">
-            </div>
-            <h3>${ea.name}</h3>
-            <div class="ea-meta-tags">
-              <span class="meta-tag"><i class="fa-solid fa-coins"></i> ${ea.pair}</span>
-              <span class="meta-tag strategy-type"><i class="fa-solid fa-robot"></i> ${ea.strategyType}</span>
-            </div>
-            <p class="ea-card-desc">${ea.desc}</p>
-            <div class="ea-card-footer">
-              <span class="ea-card-price coming-soon-price">Coming Soon</span>
-              <span class="dynamic-action-pill coming-soon-pill">Coming Soon</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-    return `
-      <div class="ea-card" onclick="openProductDetail('${ea.id}')">
-        <div class="ea-card-body">
-          <div class="ea-card-top-row">
-            <span class="ea-badge-pill">${ea.badge}</span>
-          </div>
-          <div class="ea-card-img-wrap">
-            <img src="${ea.img}" alt="${ea.name}">
-          </div>
-          <h3>${ea.name}</h3>
-          <div class="ea-meta-tags">
-            <span class="meta-tag"><i class="fa-solid fa-coins"></i> ${ea.pair}</span>
-            <span class="meta-tag strategy-type"><i class="fa-solid fa-robot"></i> ${ea.strategyType}</span>
-          </div>
-          <p class="ea-card-desc">${ea.desc}</p>
-          <div class="ea-card-footer">
-            <span class="ea-card-price">$${ea.priceOnce}</span>
-            <a href="${getEaUrl(ea.id)}" class="dynamic-action-pill" onclick="event.preventDefault(); event.stopPropagation(); openProductDetail('${ea.id}');">View Product <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function filterProducts() {
-  const nameQuery = document.getElementById('filter-name').value.toLowerCase();
-  const strategyVal = document.getElementById('filter-strategy').value;
-  const pairVal = document.getElementById('filter-pair').value;
-  const budgetVal = document.getElementById('filter-budget').value;
-
-  const filtered = EAPRODUCTS.filter(ea => {
-    const matchesName = ea.name.toLowerCase().includes(nameQuery) || ea.desc.toLowerCase().includes(nameQuery);
-    const matchesStrategy = strategyVal === 'all' || ea.strategyType === strategyVal;
-    const matchesPair = pairVal === 'all' || ea.pair === pairVal;
-    let matchesBudget = true;
-    if (budgetVal === '0-150') {
-      matchesBudget = ea.numericPrice <= 150;
-    } else if (budgetVal === '151-200') {
-      matchesBudget = ea.numericPrice > 150 && ea.numericPrice <= 200;
-    } else if (budgetVal === '201-500') {
-      matchesBudget = ea.numericPrice > 200 && ea.numericPrice <= 500;
-    }
-    return matchesName && matchesStrategy && matchesPair && matchesBudget;
-  });
-
-  updateActiveFilterBadge();
-  renderProducts(filtered);
-}
-
-function resetFilters() {
-  document.getElementById('filter-name').value = '';
-  document.getElementById('filter-strategy').value = 'all';
-  document.getElementById('filter-pair').value = 'all';
-  document.getElementById('filter-budget').value = 'all';
-  updateActiveFilterBadge();
-  renderProducts(EAPRODUCTS);
-}
-
-function openProductDetail(eaId, options = {}) {
-  const { updateUrl = true, scroll = true } = options;
-  const ea = EAPRODUCTS.find(item => item.id === eaId);
-  if (!ea || !ea.live) {
-    showSection('products-section', { updateUrl, scroll });
-    return false;
-  }
-  currentSelectedId = eaId;
-
-  const badgeEl = document.getElementById('detail-badge');
-  if (badgeEl) {
-    badgeEl.className = 'ea-badge-pill detail-xau-tag';
-    badgeEl.innerHTML = `<i class="fa-solid fa-coins"></i> ${ea.pair} &middot; ${ea.badge}`;
-  }
-  document.getElementById('detail-img').src = ea.img;
-  document.getElementById('detail-title').innerText = ea.name;
-  document.getElementById('detail-desc').innerText = ea.desc;
-  document.getElementById('metric-gain').innerText = ea.gain;
-  document.getElementById('metric-pf').innerText = ea.pf;
-  document.getElementById('metric-dd').innerText = ea.dd;
-
-  const mfxLink = document.getElementById('myfxbook-link-card');
-  const mfxSub = document.getElementById('myfxbook-verify-sub');
-  if (mfxLink) {
-    mfxLink.href = ea.myfxbookUrl || 'https://www.myfxbook.com/';
-  }
-  if (mfxSub) {
-    mfxSub.textContent = `Audited ${ea.pair} statement for ${ea.name}`;
-  }
-
-  const tpLink = document.getElementById('trustpilot-review-link');
-  const modalTpLink = document.getElementById('modal-trustpilot-btn');
-  if (tpLink) tpLink.href = TRUSTPILOT_REVIEW_URL;
-  if (modalTpLink) modalTpLink.href = TRUSTPILOT_REVIEW_URL;
-
-  const charContainer = document.getElementById('characteristics-container');
-  charContainer.innerHTML = ea.characteristics.map(c => `
-    <div class="floating-rule-card ${c.type}">
-      <i class="fa-solid ${c.type === 'dos' ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i>
-      <span>${c.text}</span>
-    </div>
-  `).join('');
-
-  const pricingStack = document.getElementById('pricing-options-stack');
-  pricingStack.innerHTML = `
-    <div class="price-tier-row">
-      <div class="tier-info-left">
-        <span class="tier-title-label">Free Demo Version</span>
-        <span class="tier-price-val free">$0.00</span>
-      </div>
-      <div class="tier-btn-right">
-        <a href="${apiUrl(`/api/download-demo/${ea.id}`)}" class="btn demo"><i class="fa-solid fa-download"></i> Demo</a>
-      </div>
-    </div>
-    <div class="price-tier-row">
-      <div class="tier-info-left">
-        <span class="tier-title-label">Monthly</span>
-        <span class="tier-price-val">$${ea.priceMonthly} / mo</span>
-      </div>
-      <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceMonthly}', 'Monthly Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
-      </div>
-    </div>
-    <div class="price-tier-row">
-      <div class="tier-info-left">
-        <span class="tier-title-label">3 Months</span>
-        <span class="tier-price-val">$${ea.price3Months}</span>
-      </div>
-      <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price3Months}', '3 Months Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
-      </div>
-    </div>
-    <div class="price-tier-row">
-      <div class="tier-info-left">
-        <span class="tier-title-label">6 Months</span>
-        <span class="tier-price-val">$${ea.price6Months}</span>
-      </div>
-      <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price6Months}', '6 Months Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
-      </div>
-    </div>
-    <div class="price-tier-row">
-      <div class="tier-info-left">
-        <span class="tier-title-label">1 Year</span>
-        <span class="tier-price-val">$${ea.price1Year}</span>
-      </div>
-      <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price1Year}', '1 Year Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
-      </div>
-    </div>
-    <div class="price-tier-row">
-      <div class="tier-info-left">
-        <span class="tier-title-label">Lifetime Access</span>
-        <span class="tier-price-val">$${ea.priceOnce}</span>
-      </div>
-      <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceOnce}', 'Lifetime License')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
-      </div>
-    </div>
-  `;
-
-  activateSectionDom('product-detail-section', scroll);
-  updateDocumentTitle('product-detail-section', ea);
-  if (updateUrl) {
-    pushRouteState({ sectionId: 'product-detail-section', productId: ea.id }, getEaUrl(ea.id));
-  }
-  return true;
-}
-
-function syncRouteFromLocation(options = {}) {
-  const { updateUrl = false, scroll = false } = options;
-  const path = normalizePathname(window.location.pathname);
-
-  const eaMatch = path.match(/^\/ea\/([^/]+)$/);
-  if (eaMatch) {
-    const eaId = decodeURIComponent(eaMatch[1]);
-    const opened = openProductDetail(eaId, { updateUrl: false, scroll });
-    if (!opened && updateUrl) {
-      pushRouteState({ sectionId: 'products-section' }, '/products');
-    }
-    return;
-  }
-
-  const sectionId = PATH_TO_SECTION[path];
-  if (sectionId) {
-    showSection(sectionId, { updateUrl: false, scroll });
-    return;
-  }
-
-  showSection('home-section', { updateUrl, scroll });
-}
-
-window.addEventListener('popstate', () => {
-  syncRouteFromLocation({ updateUrl: false, scroll: true });
-});
-
-function setCheckoutGateUnlocked(unlocked) {
-  const gate = document.getElementById('checkout-payment-gate');
-  if (!gate) return;
-  gate.classList.toggle('is-unlocked', Boolean(unlocked));
-}
-
-function setCryptoError(message) {
-  const errEl = document.getElementById('crypto-error-banner');
-  if (!errEl) return;
-  if (!message) {
-    errEl.textContent = '';
-    errEl.classList.add('hidden');
-    return;
-  }
-  errEl.textContent = message;
-  errEl.classList.remove('hidden');
-}
-
-function onCheckoutEmailInput() {
-  const emailVal = (document.getElementById('checkout-email')?.value || '').trim().toLowerCase();
-  if (currentCheckoutState.verifiedEmail && currentCheckoutState.verifiedEmail !== emailVal) {
-    stopCryptoPolling();
-    currentCheckoutState.challengeToken = '';
-    currentCheckoutState.verifiedEmail = '';
-    currentCheckoutState.verifiedEmailToken = '';
-    currentCheckoutState.buyerEmail = '';
-    currentCheckoutState.paymentId = null;
-    setCheckoutGateUnlocked(false);
-    setVerifyStatusEl(
-      document.getElementById('checkout-verify-status'),
-      'Email changed — click Verify to confirm this email before paying.',
-      'is-info'
-    );
-  }
-}
-
-async function sendCheckoutVerificationCode() {
-  const emailInput = document.getElementById('checkout-email');
-  const sendBtn = document.getElementById('checkout-send-code-btn');
-  const codePanel = document.getElementById('checkout-code-panel');
-  const statusEl = document.getElementById('checkout-verify-status');
-
-  const email = (emailInput?.value || '').trim().toLowerCase();
-  if (!isValidEmailFormat(email)) {
-    setVerifyStatusEl(statusEl, 'Please enter a valid email address first.', 'is-error');
-    emailInput?.focus();
-    return;
-  }
-
-  sendBtn.disabled = true;
-  sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-  setVerifyStatusEl(statusEl, 'Sending 6-digit verification code...', 'is-info');
-
-  let startedCooldown = false;
-
-  try {
-    const { res, data } = await postJsonApi('/api/email/send-code', {
-      email,
-      purpose: 'checkout',
-      contextId: currentCheckoutState.productId || ''
-    });
-    if (res.ok && data.success) {
-      currentCheckoutState.challengeToken = data.challengeToken;
-      currentCheckoutState.verifiedEmail = '';
-      currentCheckoutState.verifiedEmailToken = '';
-      setCheckoutGateUnlocked(false);
-      codePanel?.classList.remove('hidden');
-      document.getElementById('checkout-code-input')?.focus();
-      setVerifyStatusEl(statusEl, data.message || `Code sent to ${email}. Enter it above.`, 'is-info');
-      startButtonCooldown('checkout-send', sendBtn, data.cooldownSec || DEFAULT_VERIFY_COOLDOWN_SEC);
-      startedCooldown = true;
-    } else if (res.status === 429 && data.retryAfterSec) {
-      setVerifyStatusEl(statusEl, data.message, 'is-error');
-      startButtonCooldown('checkout-send', sendBtn, data.retryAfterSec);
-      startedCooldown = true;
-    } else {
-      setVerifyStatusEl(statusEl, data.message || `Verification request failed (${res.status}).`, 'is-error');
-    }
-  } catch (err) {
-    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
-  } finally {
-    if (!startedCooldown && !cooldownTimers['checkout-send']) {
-      sendBtn.disabled = false;
-      sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
-    }
-  }
-}
-
-async function confirmCheckoutVerificationCode() {
-  const email = (document.getElementById('checkout-email')?.value || '').trim().toLowerCase();
-  const code = (document.getElementById('checkout-code-input')?.value || '').trim();
-  const confirmBtn = document.getElementById('checkout-confirm-code-btn');
-  const statusEl = document.getElementById('checkout-verify-status');
-
-  if (!currentCheckoutState.challengeToken) {
-    setVerifyStatusEl(statusEl, 'Click Verify first to request a code.', 'is-error');
-    return;
-  }
-  if (!/^\d{6}$/.test(code)) {
-    setVerifyStatusEl(statusEl, 'Enter the 6-digit code from your email.', 'is-error');
-    return;
-  }
-
-  confirmBtn.disabled = true;
-  confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-
-  try {
-    const { res, data } = await postJsonApi('/api/email/verify-code', {
-      email,
-      code,
-      challengeToken: currentCheckoutState.challengeToken
-    });
-    if (res.ok && data.success) {
-      currentCheckoutState.buyerEmail = email;
-      currentCheckoutState.verifiedEmail = email;
-      currentCheckoutState.verifiedEmailToken = data.verifiedEmailToken;
-      document.getElementById('checkout-code-panel')?.classList.add('hidden');
-      setCheckoutGateUnlocked(true);
-      setVerifyStatusEl(statusEl, `Verified: ${email} — payment options unlocked.`, 'is-verified');
-    } else {
-      setVerifyStatusEl(statusEl, data.message || `Invalid code (${res.status}).`, 'is-error');
-    }
-  } catch (err) {
-    setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
-  } finally {
-    confirmBtn.disabled = false;
-    confirmBtn.innerHTML = 'Confirm';
-  }
-}
-
-function getValidatedBuyerEmail() {
-  const input = document.getElementById('checkout-email');
-  const email = (input?.value || '').trim().toLowerCase();
-  const isValid = isValidEmailFormat(email);
-  if (!isValid || !currentCheckoutState.verifiedEmailToken || currentCheckoutState.verifiedEmail !== email) {
-    setVerifyStatusEl(
-      document.getElementById('checkout-verify-status'),
-      'Please verify your email with the 6-digit code first.',
-      'is-error'
-    );
-    input?.focus();
-    return null;
-  }
-  currentCheckoutState.buyerEmail = email;
-  return email;
-}
-
-function switchPaymentMethod(method) {
-  const tabPaypal = document.getElementById('tab-paypal');
-  const tabCrypto = document.getElementById('tab-crypto');
-  const paypalPanel = document.getElementById('paypal-panel');
-  const cryptoPanel = document.getElementById('crypto-panel');
-
-  setCryptoError('');
-
-  if (method === 'crypto') {
-    tabPaypal.classList.remove('active');
-    tabCrypto.classList.add('active');
-    paypalPanel.classList.add('hidden');
-    cryptoPanel.classList.remove('hidden');
-    if (currentCheckoutState.paymentId && !document.getElementById('crypto-invoice-box')?.classList.contains('hidden')) {
-      startCryptoPolling();
-    }
-  } else {
-    stopCryptoPolling();
-    tabCrypto.classList.remove('active');
-    tabPaypal.classList.add('active');
-    cryptoPanel.classList.add('hidden');
-    paypalPanel.classList.remove('hidden');
-  }
-}
-
-function restorePayPalFormAfterError(message) {
-  document.getElementById('loading-spinner').classList.add('hidden');
-  document.getElementById('checkout-email-group').classList.remove('hidden');
-  document.getElementById('payment-method-selector').classList.remove('hidden');
-  document.getElementById('paypal-panel').classList.remove('hidden');
-  if (message) {
-    setVerifyStatusEl(document.getElementById('checkout-verify-status'), message, 'is-error');
-  }
-}
-
-function openCheckout(productId, price, tierName) {
-  const ea = EAPRODUCTS.find(item => item.id === productId);
-  if (!ea || !ea.live) return;
-
-  stopCryptoPolling();
-  isCreatingCryptoInvoice = false;
-  isVerifyingPayPalOrder = false;
-  const sessionId = ++checkoutSessionCounter;
-
-  currentCheckoutState = {
-    sessionId,
-    productId,
-    price,
-    tierName,
-    paymentId: null,
-    buyerEmail: '',
-    challengeToken: '',
-    verifiedEmail: '',
-    verifiedEmailToken: ''
-  };
-
-  document.getElementById('modal-product-title').innerText = `${ea.name} - ${tierName}`;
-  document.getElementById('modal-product-price').innerText = `$${price} USD`;
-
-  const emailInput = document.getElementById('checkout-email');
-  const codeInput = document.getElementById('checkout-code-input');
-  if (emailInput) emailInput.value = '';
-  if (codeInput) codeInput.value = '';
-
-  document.getElementById('checkout-code-panel')?.classList.add('hidden');
-  document.getElementById('checkout-verify-status')?.classList.add('hidden');
-  setCheckoutGateUnlocked(false);
-  setCryptoError('');
-
-  document.getElementById('checkout-email-group').classList.remove('hidden');
-  document.getElementById('payment-method-selector').classList.remove('hidden');
-  document.getElementById('loading-spinner').classList.add('hidden');
-  document.getElementById('download-box').classList.add('hidden');
-  document.getElementById('crypto-invoice-box').classList.add('hidden');
-  const paypalContainer = document.getElementById('paypal-button-container');
-  paypalContainer.innerHTML = '';
-
-  switchPaymentMethod('paypal');
-  document.getElementById('checkout-modal').classList.add('open');
-
-  if (window.paypal && typeof paypal.Buttons === 'function') {
-    paypal.Buttons({
-      onClick: function(data, actions) {
-        if (currentCheckoutState.sessionId !== sessionId || isVerifyingPayPalOrder) {
-          return actions.reject();
-        }
-        const email = getValidatedBuyerEmail();
-        if (!email) return actions.reject();
-        return actions.resolve();
-      },
-      createOrder: function(data, actions) {
-        return actions.order.create({
-          purchase_units: [
-            {
-              amount: { value: String(price) },
-              description: `${ea.name} (${tierName})`
-            }
-          ]
-        });
-      },
-      onApprove: async function(data) {
-        if (currentCheckoutState.sessionId !== sessionId || isVerifyingPayPalOrder) return;
-        isVerifyingPayPalOrder = true;
-
-        const buyerEmail = currentCheckoutState.buyerEmail || '';
-        const verifiedEmailToken = currentCheckoutState.verifiedEmailToken || '';
-        document.getElementById('checkout-email-group').classList.add('hidden');
-        document.getElementById('payment-method-selector').classList.add('hidden');
-        document.getElementById('paypal-panel').classList.add('hidden');
-        document.getElementById('loading-status-text').innerText = 'Verifying PayPal payment, generating license & sending email...';
-        document.getElementById('loading-spinner').classList.remove('hidden');
-
-        try {
-          const { res, data: result } = await postJsonApi('/api/verify-order', {
-            orderID: data.orderID,
-            productId,
-            tierName,
-            buyerEmail,
-            verifiedEmailToken
-          });
-
-          if (currentCheckoutState.sessionId !== sessionId) return;
-          document.getElementById('loading-spinner').classList.add('hidden');
-
-          if (res.ok && result.success) {
-            showPurchasePulse(price);
-            document.getElementById('display-license-key').innerText = result.licenseKey;
-            document.getElementById('final-download-btn').href = apiUrl(`/api/download/${result.downloadToken}`);
-            document.getElementById('download-box').classList.remove('hidden');
-          } else {
-            restorePayPalFormAfterError('Payment verification failed: ' + (result.message || 'Unable to verify order.'));
-          }
-        } catch (err) {
-          if (currentCheckoutState.sessionId !== sessionId) return;
-          restorePayPalFormAfterError(`Connection error (${err.message || 'an error occurred while verifying the order'}).`);
-        } finally {
-          isVerifyingPayPalOrder = false;
-        }
-      },
-      onError: function() {
-        if (currentCheckoutState.sessionId !== sessionId) return;
-        isVerifyingPayPalOrder = false;
-        restorePayPalFormAfterError('PayPal encountered an error. Please try again or switch to Crypto.');
-      }
-    }).render('#paypal-button-container');
-  } else {
-    paypalContainer.innerHTML = '<p style="font-size:0.82rem;color:#7E7869;">PayPal SDK unavailable. Use Crypto (NOWPayments) tab above.</p>';
-  }
-}
-
-async function startNowPaymentsCheckout() {
-  if (isCreatingCryptoInvoice) return;
-  setCryptoError('');
-
-  const buyerEmail = getValidatedBuyerEmail();
-  if (!buyerEmail) return;
-
-  const { productId, tierName, verifiedEmailToken, sessionId } = currentCheckoutState;
-  const payCurrency = document.getElementById('crypto-currency-select').value;
-  const btn = document.getElementById('create-crypto-invoice-btn');
-
-  isCreatingCryptoInvoice = true;
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Invoice...';
-
-  try {
-    const { res, data } = await postJsonApi('/api/crypto/create-payment', {
-      productId,
-      tierName,
-      payCurrency,
-      buyerEmail,
-      verifiedEmailToken
-    });
-
-    if (currentCheckoutState.sessionId !== sessionId) return;
-
-    if (res.ok && data.success) {
-      currentCheckoutState.paymentId = data.paymentId;
-      document.getElementById('crypto-pay-amount').innerText = `${data.payAmount} ${String(data.payCurrency || payCurrency).toUpperCase()}`;
-      document.getElementById('crypto-pay-address').innerText = data.payAddress || 'See NOWPayments invoice link';
-      document.getElementById('crypto-invoice-status').innerText = `Status: ${data.paymentStatus || 'waiting'}`;
-      const invoiceLink = document.getElementById('crypto-invoice-link');
-      if (data.invoiceUrl) {
-        invoiceLink.href = data.invoiceUrl;
-        invoiceLink.classList.remove('hidden');
-      } else {
-        invoiceLink.classList.add('hidden');
-      }
-      document.getElementById('crypto-invoice-box').classList.remove('hidden');
-      startCryptoPolling();
-    } else {
-      setCryptoError('Failed to create crypto payment: ' + (data.message || 'Unknown error'));
-    }
-  } catch (err) {
-    if (currentCheckoutState.sessionId !== sessionId) return;
-    setCryptoError(`Connection error (${err.message || 'failed to create NOWPayments invoice'}).`);
-  } finally {
-    isCreatingCryptoInvoice = false;
-    if (btn) {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-coins"></i> Pay with Crypto';
-    }
-  }
-}
-
-async function checkNowPaymentsStatus(options = {}) {
-  const { silent = false } = options;
-  const { paymentId, buyerEmail, price, sessionId } = currentCheckoutState;
-  if (!paymentId) return;
-  if (isPollingCryptoStatus) return;
-
-  isPollingCryptoStatus = true;
-  const statusEl = document.getElementById('crypto-invoice-status');
-  if (!silent && statusEl) {
-    statusEl.innerText = 'Checking blockchain confirmation status...';
-  }
-
-  try {
-    const query = `paymentId=${encodeURIComponent(paymentId)}&buyerEmail=${encodeURIComponent(buyerEmail || '')}`;
-    const res = await fetch(apiUrl(`/api/crypto/status/${encodeURIComponent(paymentId)}?${query}`), {
-      method: 'GET',
-      mode: 'cors',
-      headers: { 'Accept': 'application/json' }
-    });
-    const data = await parseJsonSafe(res);
-
-    if (currentCheckoutState.sessionId !== sessionId) return;
-
-    if (res.ok && data.success) {
-      if (statusEl) {
-        statusEl.innerText = `Status: ${data.paymentStatus}`;
-      }
-      if (data.paid && data.licenseKey && data.downloadToken) {
-        stopCryptoPolling();
-        showPurchasePulse(price);
-        document.getElementById('checkout-email-group').classList.add('hidden');
-        document.getElementById('payment-method-selector').classList.add('hidden');
-        document.getElementById('crypto-panel').classList.add('hidden');
-        document.getElementById('display-license-key').innerText = data.licenseKey;
-        document.getElementById('final-download-btn').href = apiUrl(`/api/download/${data.downloadToken}`);
-        document.getElementById('download-box').classList.remove('hidden');
-      }
-    } else if (!silent && statusEl) {
-      statusEl.innerText = data.message || 'Status check failed.';
-    }
-  } catch (err) {
-    if (!silent && statusEl) {
-      statusEl.innerText = `Connection error (${err.message || 'unable to check payment status'}).`;
-    }
-  } finally {
-    isPollingCryptoStatus = false;
-  }
-}
-
-function closeCheckout() {
-  stopCryptoPolling();
-  isCreatingCryptoInvoice = false;
-  isVerifyingPayPalOrder = false;
-  checkoutSessionCounter += 1;
-  document.getElementById('checkout-modal').classList.remove('open');
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const filterToggleBtn = document.getElementById('filter-toggle-btn');
-  if (filterToggleBtn) {
-    filterToggleBtn.addEventListener('click', () => toggleFilterDrawer());
-  }
-
-  const checkoutEmailInput = document.getElementById('checkout-email');
-  if (checkoutEmailInput) {
-    checkoutEmailInput.addEventListener('input', onCheckoutEmailInput);
-  }
-
-  renderProducts(EAPRODUCTS);
-  initHomeSpotlightRotator();
-  initHomeLiveness();
-  initReferralHomeLiveness();
-  initReferralBrokers();
-  initCopyTradeBrokers();
-  initFooterEAList();
-  syncRouteFromLocation({ updateUrl: true, scroll: false });
-});
