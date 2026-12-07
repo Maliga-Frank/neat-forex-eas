@@ -174,6 +174,30 @@
             <p class="home-block-copy">
               Access playbooks, installation walkthroughs, risk parameters, and trading notes in our Knowledge Hub as new guides roll out.
             </p>
+
+            <div class="home-kh-floating-row" aria-label="Knowledge Hub previews">
+              <button type="button" class="home-kh-float-card" onclick="showSection('knowledge-hub-section')">
+                <span class="home-kh-float-tag">Foundation</span>
+                <h4>Requirements before automating trading</h4>
+                <p>Broker execution, margin sizing, VPS uptime, Algo Trading, and WebRequest setup.</p>
+                <span class="home-kh-float-cta">Open Guide <i class="fa-solid fa-arrow-right"></i></span>
+              </button>
+
+              <button type="button" class="home-kh-float-card" onclick="showSection('knowledge-hub-section')">
+                <span class="home-kh-float-tag">Setup</span>
+                <h4>How to upload an EA in MetaTrader 5</h4>
+                <p>Drop compiled <code>.ex5</code> files into <code>MQL5/Experts</code>, refresh Navigator, and attach to chart.</p>
+                <span class="home-kh-float-cta">Open Guide <i class="fa-solid fa-arrow-right"></i></span>
+              </button>
+
+              <button type="button" class="home-kh-float-card" onclick="showSection('knowledge-hub-section')">
+                <span class="home-kh-float-tag">Validation</span>
+                <h4>How to backtest in MetaTrader 5</h4>
+                <p>Run Strategy Tester simulations and inspect drawdown, profit factor, and equity curves.</p>
+                <span class="home-kh-float-cta">Open Guide <i class="fa-solid fa-arrow-right"></i></span>
+              </button>
+            </div>
+
             <div class="home-block-actions">
               <button type="button" class="btn buy home-toggle-btn" onclick="showSection('knowledge-hub-section')">
                 Explore Knowledge Hub <i class="fa-solid fa-arrow-right"></i>
@@ -182,15 +206,15 @@
           </div>
         </div>
 
-        <!-- 6. Trustpilot Section on Home Page -->
+        <!-- 6. Trustpilot Section on Home Page (Framed as Suggestions) -->
         <div class="home-stage-band band-shade-trustpilot" data-stage>
           <div class="home-stage-inner home-trustpilot-inner">
             <div class="home-trustpilot-top">
               <div>
-                <span class="home-tp-badge"><i class="fa-solid fa-star"></i> Trustpilot Community &amp; Feedback</span>
+                <span class="home-tp-badge"><i class="fa-solid fa-star"></i> Trustpilot Community &amp; Suggestions</span>
                 <h2>Trusted by Traders on Trustpilot</h2>
                 <p class="home-block-copy">
-                  See how traders evaluate our MetaTrader 5 Expert Advisors, referral onboarding, news &amp; spread protection, and execution discipline—or share your own experience from demo testing, referral claims, or live licenses.
+                  Suggested ways to evaluate our MetaTrader 5 Expert Advisors, referral onboarding, news &amp; spread protection, and execution discipline—plus space to share your own feedback after demo testing, referral claims, or live use.
                 </p>
               </div>
               <div class="home-tp-summary-card">
@@ -201,8 +225,8 @@
                   <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
                   <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
                 </div>
-                <div class="home-tp-score"><strong>Trustpilot</strong> &middot; Verified Profile</div>
-                <p class="home-tp-note">Read community notes or leave a review directly on our official profile.</p>
+                <div class="home-tp-score"><strong>Trustpilot</strong> &middot; Official Profile</div>
+                <p class="home-tp-note">Share suggestions or leave a review directly on our claimed Trustpilot profile.</p>
                 <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn home-tp-cta">
                   <i class="fa-solid fa-star"></i> Review Us on Trustpilot
                 </a>
@@ -215,13 +239,13 @@
                   <div class="tp-mini-stars">
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   </div>
-                  <span class="tp-card-tag">XAUUSD &middot; MT5</span>
+                  <span class="tp-card-tag">Suggestion &middot; XAUUSD</span>
                 </div>
-                <h4>Structured rules without overpromising</h4>
-                <p>Setup in MT5 was straightforward with WebRequest and Algo Trading enabled, and the news filter kept entries disciplined around major gold releases.</p>
+                <h4>Test demo settings around major gold news</h4>
+                <p>We suggest running your demo chart with Algo Trading and WebRequest enabled first so you can observe how spread and news filters behave before live deployment.</p>
                 <div class="tp-card-footer">
-                  <span>Demo &amp; Live Trader</span>
-                  <span>Verified Workflow</span>
+                  <span>Recommended Practice</span>
+                  <span>MT5 Demo First</span>
                 </div>
               </article>
 
@@ -230,13 +254,13 @@
                   <div class="tp-mini-stars">
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   </div>
-                  <span class="tp-card-tag">Referrals Plan</span>
+                  <span class="tp-card-tag">Suggestion &middot; Referrals</span>
                 </div>
-                <h4>Clear account locking &amp; status updates</h4>
-                <p>Having a clear single-account referral structure and email verification made testing smooth without guessing where things stand.</p>
+                <h4>Match your account number &amp; verified email</h4>
+                <p>We suggest keeping the same email and trading account number handy when checking referral status so your single-account claim stays easy to track.</p>
                 <div class="tp-card-footer">
-                  <span>Partner Account User</span>
-                  <span>MT5 Setup</span>
+                  <span>Recommended Practice</span>
+                  <span>1 Account Lock</span>
                 </div>
               </article>
 
@@ -245,13 +269,13 @@
                   <div class="tp-mini-stars">
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   </div>
-                  <span class="tp-card-tag">Knowledge Hub</span>
+                  <span class="tp-card-tag">Suggestion &middot; Playbooks</span>
                 </div>
-                <h4>Practical guides before going live</h4>
-                <p>The step-by-step walkthroughs on data folder placement, strategy tester validation, and spread awareness save real trial-and-error time.</p>
+                <h4>Walk through the setup guides before going live</h4>
+                <p>We suggest reviewing the Data Folder placement, Strategy Tester validation, and spread notes in the Knowledge Hub to avoid routine setup mistakes.</p>
                 <div class="tp-card-footer">
-                  <span>Algorithmic Trader</span>
-                  <span>Strategy Tester</span>
+                  <span>Recommended Practice</span>
+                  <span>Knowledge Hub</span>
                 </div>
               </article>
             </div>
@@ -384,9 +408,7 @@
       </div>
 
       <div class="kh-lessons-stack">
-        <!-- Step 1 -->
         <article class="kh-lesson-card">
-          <div class="kh-step-pill">Step 01 &middot; Foundation</div>
           <h2>Requirements before automating trading</h2>
           <p class="kh-lesson-explanation">
             Before attaching any Expert Advisor to a live or demo account, prepare your foundation properly: select a low-spread, reliable broker with clean execution, fund an account size that matches the EA's margin and lot requirements, ensure your MetaTrader 5 terminal stays connected (ideally via a low-latency VPS), and enable <strong>Algo Trading</strong> plus <strong>WebRequest</strong> for our license server URL in MT5. Starting with clear risk limits and realistic expectations prevents avoidable execution errors from day one.
@@ -398,9 +420,7 @@
           </div>
         </article>
 
-        <!-- Step 2 -->
         <article class="kh-lesson-card">
-          <div class="kh-step-pill">Step 02 &middot; Setup</div>
           <h2>How to upload an EA in MetaTrader 5</h2>
           <p class="kh-lesson-explanation">
             Once you download your <code>.ex5</code> file, open MetaTrader 5, go to <strong>File &rarr; Open Data Folder</strong>, navigate to <code>MQL5/Experts</code>, and paste the <code>.ex5</code> file there. Return to MT5, right-click <strong>Expert Advisors</strong> in the <strong>Navigator</strong> panel and select <strong>Refresh</strong>, ensure <strong>Tools &rarr; Options &rarr; Expert Advisors &rarr; Allow algorithmic trading</strong> and <strong>Allow WebRequest for listed URL</strong> (with our license verification endpoint URL added) are enabled, and drag the EA onto your target chart with your license key configured.
@@ -412,9 +432,7 @@
           </div>
         </article>
 
-        <!-- Step 3 -->
         <article class="kh-lesson-card">
-          <div class="kh-step-pill">Step 03 &middot; Validation</div>
           <h2>How to backtest in MetaTrader 5</h2>
           <p class="kh-lesson-explanation">
             Open the <strong>Strategy Tester</strong> in MetaTrader 5 (<code>Ctrl+R</code>), choose your Expert Advisor, select the trading symbol and timeframe, set a realistic date range and deposit currency, and pick an appropriate modeling mode (such as <strong>Every tick based on real ticks</strong> when tick data is available). Review not just net profit, but maximum drawdown, profit factor, trade count, and equity curve smoothness before moving forward.
