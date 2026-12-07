@@ -492,7 +492,7 @@ pre,
   margin-top: 0.25rem;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--brand-primary-deep);
+  color: var(--brand-primary);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -727,7 +727,7 @@ pre,
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--brand-primary-deep);
+  color: var(--brand-primary);
 }
 
 .floating-ea-name {
@@ -992,7 +992,7 @@ pre,
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-primary-deep);
+  color: var(--brand-primary);
   margin-bottom: 0.6rem;
 }
 
@@ -1109,9 +1109,9 @@ pre,
 }
 
 .referral-mode-badge.is-auto {
-  background: #dcfce7;
-  color: #14532d;
-  border: 1px solid #86efac;
+  background: #edf0ee;
+  color: #3c5344;
+  border: 1px solid #4D6B57;
 }
 
 .referral-mode-badge.is-manual {
@@ -1244,7 +1244,7 @@ pre,
   flex-wrap: wrap;
 }
 
-/* Matches website primary green design */
+/* Primary sage-forest green (#4D6B57) */
 .broker-register-cta-btn {
   display: inline-flex;
   align-items: center;
@@ -1348,7 +1348,7 @@ pre,
 .broker-claim-header span {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--brand-primary-deep);
+  color: var(--brand-primary);
   max-width: 640px;
 }
 
@@ -1404,19 +1404,20 @@ pre,
   min-width: 0;
 }
 
+/* Verify button matched to #4D6B57 */
 .verify-action-btn {
   flex-shrink: 0;
   padding: 0.55rem 0.85rem;
   font-size: 0.8rem;
-  background: #dbeafe;
-  color: #071426;
-  border: 1px solid #60a5fa;
-  font-weight: 700;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
+  font-weight: 600;
 }
 
 .verify-action-btn:hover:not(:disabled) {
-  background: #bfdbfe;
-  border-color: #2563eb;
+  background: var(--brand-primary-deep);
+  border-color: var(--brand-primary-deep);
 }
 
 .code-verify-panel {
@@ -1458,9 +1459,9 @@ pre,
 }
 
 .email-verify-status.is-verified {
-  background: #dcfce7;
-  border: 1px solid #4ade80;
-  color: #14532d;
+  background: #edf0ee;
+  border: 1px solid #4D6B57;
+  color: #3c5344;
   font-weight: 600;
 }
 
@@ -1509,9 +1510,9 @@ pre,
 }
 
 .broker-claim-status.is-success {
-  background: #dcfce7;
-  border: 1px solid #4ade80;
-  color: #14532d;
+  background: #edf0ee;
+  border: 1px solid #4D6B57;
+  color: #3c5344;
   font-weight: 500;
 }
 
@@ -1726,9 +1727,9 @@ pre,
 }
 
 .ea-badge-pill {
-  background: #dcfce7;
-  color: #14532d;
-  border: 1px solid #86efac;
+  background: #edf0ee;
+  color: #3c5344;
+  border: 1px solid #4D6B57;
   padding: 0.24rem 0.68rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1799,9 +1800,9 @@ pre,
 }
 
 .meta-tag.strategy-type {
-  background: #dcfce7;
-  color: #14532d;
-  border-color: #86efac;
+  background: #edf0ee;
+  color: #3c5344;
+  border-color: #4D6B57;
 }
 
 .ea-card-desc {
@@ -1823,11 +1824,12 @@ pre,
   flex-wrap: wrap;
 }
 
+/* Price matched to #4D6B57 */
 .ea-card-price {
   font-family: var(--font-mono);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #15803d;
+  color: var(--brand-primary);
 }
 
 .coming-soon-price {
@@ -1836,10 +1838,11 @@ pre,
   font-weight: 600;
 }
 
+/* Action pill matched to #4D6B57 */
 .dynamic-action-pill {
-  background: #16a34a;
+  background: var(--brand-primary);
   color: #ffffff;
-  border: 1px solid #15803d;
+  border: 1px solid var(--brand-primary-deep);
   text-decoration: none;
   padding: 0.48rem 0.92rem;
   border-radius: 12px;
@@ -1848,7 +1851,7 @@ pre,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .coming-soon-pill {
@@ -1858,7 +1861,8 @@ pre,
 }
 
 .ea-card:not(.coming-soon-card):hover .dynamic-action-pill {
-  background: #15803d;
+  background: var(--brand-primary-deep);
+  border-color: var(--brand-primary-deep);
 }
 
 /* INDIVIDUAL EA SHOWCASE PAGE */
@@ -1956,16 +1960,16 @@ pre,
   width: 100%;
 }
 
-/* Dos: Green left border + green tick */
+/* Dos: Sage green left border + tick */
 .floating-rule-card.dos {
-  border-left: 4px solid #22c55e;
-  border-top: 1px solid rgba(74, 222, 128, 0.3);
-  border-right: 1px solid rgba(74, 222, 128, 0.3);
-  border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+  border-left: 4px solid #6b9178;
+  border-top: 1px solid rgba(107, 145, 120, 0.35);
+  border-right: 1px solid rgba(107, 145, 120, 0.35);
+  border-bottom: 1px solid rgba(107, 145, 120, 0.35);
 }
 
 .floating-rule-card.dos i {
-  color: #4ade80;
+  color: #8cb399;
   margin-top: 0.2rem;
 }
 
@@ -2049,16 +2053,16 @@ pre,
   font-weight: 500;
 }
 
-/* Tier prices in green */
+/* Tier prices matched to sage-green tint for readability on dark card */
 .tier-price-val {
   font-family: var(--font-mono);
   font-size: 0.98rem;
   font-weight: 700;
-  color: #4ade80;
+  color: #a3c4ae;
 }
 
 .tier-price-val.free {
-  color: #86efac;
+  color: #c2dccb;
 }
 
 .tier-btn-right {
@@ -2097,18 +2101,18 @@ pre,
   background: #93c5fd;
 }
 
-/* Green Subscribe, Buy Now, and primary action buttons */
+/* Explore, Subscribe, Buy Now, and primary buttons matched to #4D6B57 */
 .btn.buy,
 .section-detail .btn.buy {
-  background: #16a34a;
+  background: var(--brand-primary);
   color: #ffffff;
-  border: 1px solid #15803d;
+  border: 1px solid var(--brand-primary-deep);
 }
 
 .btn.buy:hover:not(:disabled),
 .section-detail .btn.buy:hover:not(:disabled) {
-  background: #15803d;
-  border-color: #166534;
+  background: var(--brand-primary-deep);
+  border-color: var(--brand-primary-deep);
 }
 
 .btn.trustpilot-btn {
@@ -2653,8 +2657,9 @@ pre,
 }
 
 .footer-ea-tag.live-tag {
-  background: #dcfce7;
-  color: #14532d;
+  background: #edf0ee;
+  color: #3c5344;
+  border: 1px solid #4D6B57;
 }
 
 .footer-ea-tag.soon-tag {
@@ -2785,13 +2790,13 @@ pre,
   width: 100%;
   padding: 0.72rem 1rem;
   font-size: 0.88rem;
-  background: #16a34a;
+  background: var(--brand-primary);
   color: #ffffff;
-  border: 1px solid #15803d;
+  border: 1px solid var(--brand-primary-deep);
 }
 
 .crypto-pay-btn:hover:not(:disabled) {
-  background: #15803d;
+  background: var(--brand-primary-deep);
 }
 
 .crypto-invoice-box {
@@ -2816,7 +2821,7 @@ pre,
   font-family: var(--font-mono);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #15803d;
+  color: var(--brand-primary);
   margin: 0.2rem 0 0.6rem 0;
 }
 
@@ -2864,10 +2869,11 @@ pre,
   line-height: 1;
 }
 
+/* Modal price matched to #4D6B57 */
 .modal-price-display {
   font-family: var(--font-mono);
   font-size: 1.45rem;
-  color: #15803d;
+  color: var(--brand-primary);
   font-weight: 700;
   margin: 0.45rem 0 1rem 0;
 }
@@ -2878,7 +2884,7 @@ pre,
 }
 
 .success-heading {
-  color: #15803d;
+  color: var(--brand-primary);
   font-size: 1.1rem;
   margin-bottom: 0.4rem;
 }
