@@ -4,16 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tradoquent | Institutional Expert Advisors</title>
+  <meta name="description" content="Tradoquent builds disciplined MetaTrader 5 Expert Advisors, risk-aware execution tools, referral-backed EA access, and structured strategy guides.">
   <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
   <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Tradoquent",
-    "alternateName": ["Tradoquent EAs", "tradoquent.com"],
-    "url": "https://tradoquent.com/"
-  }
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Tradoquent",
+      "alternateName": ["Tradoquent EAs", "tradoquent.com"],
+      "url": "https://tradoquent.com/",
+      "logo": "https://tradoquent.com/images/brand.jpg",
+      "image": "https://tradoquent.com/images/brand.jpg",
+      "email": "support@tradoquent.com",
+      "sameAs": [
+        "https://t.me/tradoquent",
+        "https://discord.gg/tradoquent",
+        "https://whatsapp.com/channel/tradoquent",
+        "https://www.trustpilot.com/review/tradoquent.com",
+        "https://www.myfxbook.com/"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Tradoquent",
+      "alternateName": ["Tradoquent EAs", "tradoquent.com"],
+      "url": "https://tradoquent.com/"
+    }
+  ]
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +45,15 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="nav-left">
-      <div class="logo" onclick="showSection('home-section')">Tradoquent</div>
+      <div class="logo brand-mark" onclick="showSection('home-section')">
+        <span class="brand-emblem" aria-hidden="true">
+          <img src="/images/brand.jpg" alt="Tradoquent">
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name-text">Tradoquent</span>
+          <span class="brand-tagline-text">MQL5 Systems</span>
+        </span>
+      </div>
     </div>
     <div class="nav-right">
       <button id="menu-btn" class="menu-btn" aria-label="Open Navigation">
@@ -95,7 +123,7 @@
         <div class="home-stage-band band-shade-ea" data-stage>
           <div class="home-stage-inner">
             <div class="ea-floating-dark-card">
-              <h2>Automated MetaTrader 5 Systems</h2>
+              <h2 class="mt5-dark-orange-title">MetaTrader 5 systems</h2>
               <p class="ea-floating-sub">
                 Discover Expert Advisors engineered with different qualities, strategy styles, execution speeds, and price tiers—from accessible monthly plans to lifetime licenses across XAUUSD, major currency pairs, and multi-pair setups. Each system is built with defined rules and risk controls so you can choose what fits your account size and trading pace.
               </p>
@@ -296,7 +324,79 @@
       <div class="hero">
         <span class="editorial-kicker">Playbooks &amp; Guides</span>
         <h1>Knowledge Hub</h1>
-        <p class="subtitle">Coming soon</p>
+        <p class="subtitle">Follow this structured learning sequence in order—starting with foundational account and VPS readiness, then installing your Expert Advisor in MetaTrader 5, and finally validating historical behavior through backtesting.</p>
+      </div>
+
+      <div class="knowledge-modules-stack">
+        <!-- Step 1 -->
+        <article class="knowledge-module-card module-step-one">
+          <div class="knowledge-module-step">Step 01 · Foundation</div>
+          <h2>Requirements Before Automating Trading</h2>
+          <div class="knowledge-explanation-copy">
+            <p>
+              Before attaching any Expert Advisor to a live or demo chart, make sure your trading foundation is rock-solid. Automated execution multiplies both discipline and mistakes if the underlying environment is unstable or undercapitalized.
+            </p>
+            <ul class="knowledge-checklist">
+              <li><strong>Broker &amp; Account Type:</strong> Choose a reliable MetaTrader 5 broker with raw/ECN spreads, low slippage, and leverage aligned with the strategy’s risk profile.</li>
+              <li><strong>Minimum Capital &amp; Position Sizing:</strong> Ensure your account balance comfortably supports minimum lot sizes, margin requirements, and expected floating drawdown without over-leveraging.</li>
+              <li><strong>24/7 Connectivity &amp; VPS:</strong> If a strategy monitors live ticks or manages open baskets continuously, use a low-latency VPS near your broker’s server so power or home-internet drops do not leave trades unmanaged.</li>
+              <li><strong>Algo Trading Permissions:</strong> Enable <em>Algo Trading</em> on the MetaTrader 5 toolbar and verify that your license key and account permissions are active before letting the EA place orders.</li>
+            </ul>
+          </div>
+          <div class="knowledge-video-center">
+            <video class="knowledge-video-player" controls preload="metadata" poster="/images/brand.jpg">
+              <source src="/videos/requirements-before-automating-trading.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <span class="knowledge-video-caption">Video Placeholder: /videos/requirements-before-automating-trading.mp4</span>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="knowledge-module-card module-step-two">
+          <div class="knowledge-module-step">Step 02 · Installation</div>
+          <h2>How to Upload an EA in MetaTrader 5</h2>
+          <div class="knowledge-explanation-copy">
+            <p>
+              Once your account and environment are ready, place your compiled <code>.ex5</code> file into the proper MetaTrader 5 Experts directory and configure the chart properly so the EA initializes cleanly.
+            </p>
+            <ul class="knowledge-checklist">
+              <li><strong>Open the Data Folder:</strong> In MetaTrader 5, open <em>File → Open Data Folder</em>, navigate to <code>MQL5 → Experts</code>, and paste your downloaded <code>.ex5</code> Expert Advisor file.</li>
+              <li><strong>Refresh the Navigator:</strong> Return to MetaTrader 5, right-click <em>Expert Advisors</em> in the <em>Navigator</em> panel (or press <code>Ctrl+R</code>) so the new EA appears in the list.</li>
+              <li><strong>Attach to the Right Chart &amp; Timeframe:</strong> Open the exact symbol and timeframe specified for the EA, drag the EA onto the chart, enter your license key and risk inputs in the <em>Inputs</em> tab, and allow DLL/Algo Trading as instructed.</li>
+            </ul>
+          </div>
+          <div class="knowledge-video-center">
+            <video class="knowledge-video-player" controls preload="metadata" poster="/images/brand.jpg">
+              <source src="/videos/how-to-upload-an-ea-in-metatrader-5.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <span class="knowledge-video-caption">Video Placeholder: /videos/how-to-upload-an-ea-in-metatrader-5.mp4</span>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="knowledge-module-card module-step-three">
+          <div class="knowledge-module-step">Step 03 · Validation</div>
+          <h2>How to Backtest in MetaTrader 5</h2>
+          <div class="knowledge-explanation-copy">
+            <p>
+              After uploading the EA, use the MetaTrader 5 Strategy Tester to inspect how the logic behaves across historical market conditions, spreads, and drawdowns before committing real capital.
+            </p>
+            <ul class="knowledge-checklist">
+              <li><strong>Launch Strategy Tester:</strong> Press <code>Ctrl+R</code> (or open <em>View → Strategy Tester</em>), select your Expert Advisor, and pick the target symbol and timeframe.</li>
+              <li><strong>Select Modeling &amp; Spread Quality:</strong> Choose realistic tick modeling (such as <em>Every tick based on real ticks</em> when historical tick data is available) and set realistic spread/delay conditions rather than zero-spread idealizations.</li>
+              <li><strong>Review Report Metrics:</strong> Evaluate net profit, maximum equity/balance drawdown, profit factor, trade frequency, and visual chart executions under <em>Backtest</em> and <em>Graph</em> tabs to confirm risk rules align with your expectations.</li>
+            </ul>
+          </div>
+          <div class="knowledge-video-center">
+            <video class="knowledge-video-player" controls preload="metadata" poster="/images/brand.jpg">
+              <source src="/videos/how-to-backtest-in-metatrader-5.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <span class="knowledge-video-caption">Video Placeholder: /videos/how-to-backtest-in-metatrader-5.mp4</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -324,20 +424,24 @@
 
           <div class="support-socials-block">
             <span class="support-socials-label">Official Channels &amp; Statements</span>
-            <div class="support-social-icons" aria-label="Join Tradoquent social channels and Myfxbook">
-              <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link" title="Telegram Channel" aria-label="Telegram Channel">
+            <div class="support-social-icons" aria-label="Join Tradoquent social channels, Trustpilot, and Myfxbook">
+              <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link social-brand-telegram" title="Telegram Channel" aria-label="Telegram Channel">
                 <i class="fa-brands fa-telegram"></i>
                 <span>Telegram Channel</span>
               </a>
-              <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link" title="Discord" aria-label="Discord">
+              <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link social-brand-discord" title="Discord" aria-label="Discord">
                 <i class="fa-brands fa-discord"></i>
                 <span>Discord</span>
               </a>
-              <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link" title="WhatsApp Channel" aria-label="WhatsApp Channel">
+              <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="support-social-link social-brand-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel">
                 <i class="fa-brands fa-whatsapp"></i>
                 <span>WhatsApp Channel</span>
               </a>
-              <a href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="support-social-link" title="Myfxbook" aria-label="Myfxbook">
+              <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="support-social-link social-brand-trustpilot" title="Trustpilot" aria-label="Trustpilot">
+                <i class="fa-solid fa-star"></i>
+                <span>Trustpilot</span>
+              </a>
+              <a href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="support-social-link social-brand-myfxbook" title="Myfxbook" aria-label="Myfxbook">
                 <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="4"></rect>
                   <path d="M8 16v-4"></path>
@@ -460,7 +564,7 @@
         <div class="policy-date">Last updated: December 2026</div>
         <p>By downloading, purchasing, or activating any Tradoquent Expert Advisor, you agree to comply with our institutional licensing and risk disclosure terms.</p>
         <h3>1. License &amp; Device Limit</h3>
-        <p>Each license grants activation rights for up to 5 distinct MetaTrader 5 accounts or hardware devices as verified by our automated licensing server upon startup.</p>
+        <p>Each paid license grants activation rights for up to 5 distinct MetaTrader 5 accounts or hardware devices as verified by our automated licensing server upon startup. Referral licenses are locked to 1 trading account number for a lifetime with updates included.</p>
         <h3>2. Financial Risk Warning</h3>
         <p>Trading leveraged financial instruments involves substantial risk of loss. Past algorithmic performance does not guarantee future results.</p>
       </div>
@@ -488,7 +592,7 @@
         <div class="policy-date">Last updated: December 2026</div>
         <p>Due to the instantaneous digital delivery of compiled MQL5 binaries (.ex5) and license keys, all sales are final.</p>
         <h3>1. Free Trial Evaluation</h3>
-        <p>We provide fully functional demo versions for live Expert Advisors. Clients are strongly encouraged to test on demo accounts prior to purchasing lifetime or monthly subscriptions.</p>
+        <p>We provide fully functional demo versions for live Expert Advisors. Clients are strongly encouraged to test on demo accounts prior to purchasing subscription or lifetime licenses.</p>
       </div>
     </section>
 
@@ -501,16 +605,19 @@
         <div class="footer-logo">Tradoquent</div>
         <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
         <div class="footer-social-row" aria-label="Official community and results links">
-          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Telegram Channel" aria-label="Telegram Channel">
+          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-brand-telegram" title="Telegram Channel" aria-label="Telegram Channel">
             <i class="fa-brands fa-telegram"></i>
           </a>
-          <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Discord" aria-label="Discord">
+          <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-brand-discord" title="Discord" aria-label="Discord">
             <i class="fa-brands fa-discord"></i>
           </a>
-          <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="WhatsApp Channel" aria-label="WhatsApp Channel">
+          <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-brand-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel">
             <i class="fa-brands fa-whatsapp"></i>
           </a>
-          <a href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Myfxbook" aria-label="Myfxbook">
+          <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-brand-trustpilot" title="Trustpilot" aria-label="Trustpilot">
+            <i class="fa-solid fa-star"></i>
+          </a>
+          <a href="https://www.myfxbook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-brand-myfxbook" title="Myfxbook" aria-label="Myfxbook">
             <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="4"></rect>
               <path d="M8 16v-4"></path>
@@ -653,6 +760,12 @@
           <code id="display-license-key">TQ-XXXX-XXXX</code>
         </div>
         <a id="final-download-btn" href="#" class="btn buy full-width-btn"><i class="fa-solid fa-download"></i> Download .ex5 File Now</a>
+        <div class="trustpilot-review-box">
+          <p class="trustpilot-review-copy">Enjoying Tradoquent? Leave a review on our claimed Trustpilot profile.</p>
+          <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="btn trustpilot-review-btn">
+            <i class="fa-solid fa-star"></i> Review on Trustpilot
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -662,4 +775,3 @@
   <script src="/script.js"></script>
 </body>
 </html>
-
