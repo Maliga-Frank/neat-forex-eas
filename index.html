@@ -41,7 +41,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <!-- Navbar -->
   <header class="navbar">
     <div class="nav-left">
       <div class="logo brand-mark" role="button" tabindex="0" onclick="showSection('home-section')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showSection('home-section');}">
@@ -56,7 +55,6 @@
     </div>
   </header>
 
-  <!-- Sidebar Drawer -->
   <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
     <div class="sidebar-header">
       <h3>Tradoquent</h3>
@@ -77,20 +75,15 @@
   </aside>
   <div id="backdrop" class="backdrop"></div>
 
-  <!-- Live Purchase Pulse Toast -->
   <div id="purchase-pulse-toast" class="purchase-pulse-toast" aria-live="polite">
     <span class="pulse-dot"></span>
     <span id="purchase-pulse-text">A purchase of $199.00 has been made</span>
   </div>
 
-  <!-- Main Container -->
   <main class="main-container">
-
     <!-- HOME SECTION -->
     <section id="home-section" class="content-section section-home active">
       <div class="home-fullpage-stack">
-
-        <!-- 1. Intro + Floating EA Preview -->
         <div class="home-stage-band band-shade-overview" data-stage>
           <div class="home-stage-inner home-hero-column">
             <div class="home-hero-copy">
@@ -111,11 +104,10 @@
           </div>
         </div>
 
-        <!-- 2. Expert Advisors Dark Card + Live Fleet Strip -->
         <div class="home-stage-band band-shade-ea" data-stage>
           <div class="home-stage-inner">
             <div class="ea-floating-dark-card">
-              <h2 class="mt5-dark-orange-title">MetaTrader 5 systems</h2>
+              <h2 class="mt5-dark-mint-title">MetaTrader 5 systems</h2>
               <p class="ea-floating-sub">
                 Discover Expert Advisors engineered with different qualities, strategy styles, execution speeds, and price tiers—from accessible monthly plans to lifetime licenses across XAUUSD, major currency pairs, and multi-pair setups. Each system is built with defined rules and risk controls so you can choose what fits your account size and trading pace.
               </p>
@@ -134,7 +126,6 @@
           </div>
         </div>
 
-        <!-- 3. Referrals Plan Section -->
         <div class="home-stage-band band-shade-referrals" data-stage>
           <div class="home-stage-inner">
             <h2>Free Referral EA Access</h2>
@@ -152,7 +143,6 @@
           </div>
         </div>
 
-        <!-- 4. Copy Trading Section -->
         <div class="home-stage-band band-shade-copy" data-stage>
           <div class="home-stage-inner">
             <h2>Mirror Strategies Automatically</h2>
@@ -167,7 +157,6 @@
           </div>
         </div>
 
-        <!-- 5. Knowledge Hub Section -->
         <div class="home-stage-band band-shade-knowledge" data-stage>
           <div class="home-stage-inner">
             <h2>Guides, Setup &amp; Playbooks</h2>
@@ -177,15 +166,15 @@
 
             <div class="kh-preview-bubbles-grid" aria-label="Knowledge Hub topic previews" aria-hidden="true">
               <div class="kh-preview-bubble">
-                <span class="kh-bubble-step">01 · Foundation</span>
+                <span class="kh-bubble-step">01 &middot; Foundation</span>
                 <span class="kh-bubble-line">Broker spreads, VPS uptime, Algo Trading &amp; WebRequest setup</span>
               </div>
               <div class="kh-preview-bubble">
-                <span class="kh-bubble-step">02 · Installation</span>
+                <span class="kh-bubble-step">02 &middot; Installation</span>
                 <span class="kh-bubble-line">Placing .ex5 files in MQL5/Experts and attaching license keys</span>
               </div>
               <div class="kh-preview-bubble">
-                <span class="kh-bubble-step">03 · Backtesting</span>
+                <span class="kh-bubble-step">03 &middot; Backtesting</span>
                 <span class="kh-bubble-line">Real-tick Strategy Tester runs, drawdown &amp; profit factor checks</span>
               </div>
             </div>
@@ -198,7 +187,6 @@
           </div>
         </div>
 
-        <!-- 6. Trustpilot Section on Home Page -->
         <div class="home-stage-band band-shade-trustpilot" data-stage>
           <div class="home-stage-inner home-trustpilot-inner">
             <div class="home-trustpilot-top">
@@ -273,7 +261,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -287,7 +274,6 @@
         <p class="subtitle">Filter our institutional algorithms by name, asset pair, MQL5 strategy type (Hedging, Martingale, Averaging), or budget range.</p>
       </div>
 
-      <!-- Collapsible Filter Drawer -->
       <div class="filter-toolbar">
         <button type="button" id="filter-toggle-btn" class="filter-toggle-btn" aria-expanded="false" aria-controls="filter-drawer">
           <i class="fa-solid fa-sliders"></i>
@@ -337,7 +323,6 @@
         </div>
       </div>
 
-      <!-- Products Grid -->
       <div id="products-grid-container" class="products-grid"></div>
     </section>
 
@@ -353,7 +338,6 @@
         </p>
       </div>
 
-      <!-- 1. Automatic Verification Brokers -->
       <div class="referral-mode-block">
         <div class="referral-mode-header">
           <span class="referral-mode-badge is-auto"><i class="fa-solid fa-bolt"></i> Automatic Verification</span>
@@ -363,7 +347,6 @@
         <div id="referral-auto-brokers-list" class="broker-rows-stack"></div>
       </div>
 
-      <!-- 2. Manual Verification Brokers -->
       <div class="referral-mode-block">
         <div class="referral-mode-header">
           <span class="referral-mode-badge is-manual"><i class="fa-solid fa-user-check"></i> Manual Verification</span>
@@ -400,7 +383,6 @@
       </div>
 
       <div class="kh-lessons-stack">
-        <!-- Step 1 -->
         <article class="kh-lesson-card">
           <div class="kh-step-pill">Step 01 &middot; Foundation</div>
           <h2>Requirements before automating trading</h2>
@@ -414,7 +396,6 @@
           </div>
         </article>
 
-        <!-- Step 2 -->
         <article class="kh-lesson-card">
           <div class="kh-step-pill">Step 02 &middot; Setup</div>
           <h2>How to upload an EA in MetaTrader 5</h2>
@@ -428,7 +409,6 @@
           </div>
         </article>
 
-        <!-- Step 3 -->
         <article class="kh-lesson-card">
           <div class="kh-step-pill">Step 03 &middot; Validation</div>
           <h2>How to backtest in MetaTrader 5</h2>
@@ -558,7 +538,6 @@
         </div>
       </div>
 
-      <!-- Trustpilot Review Prompt Box -->
       <div class="trustpilot-showcase-box">
         <div class="trustpilot-showcase-text">
           <span class="trustpilot-pill"><i class="fa-solid fa-star"></i> Trustpilot Verified Reviews</span>
@@ -603,10 +582,9 @@
       </div>
     </section>
 
-    <!-- TERMS OF SERVICE SECTION -->
+    <!-- POLICY SECTIONS -->
     <section id="terms-section" class="content-section">
       <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
-
       <div class="policy-card-white">
         <h2>Terms of Service</h2>
         <div class="policy-date">Last updated: December 2026</div>
@@ -618,10 +596,8 @@
       </div>
     </section>
 
-    <!-- PRIVACY POLICY SECTION -->
     <section id="privacy-section" class="content-section">
       <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
-
       <div class="policy-card-white">
         <h2>Privacy Policy</h2>
         <div class="policy-date">Last updated: December 2026</div>
@@ -631,10 +607,8 @@
       </div>
     </section>
 
-    <!-- REFUND POLICY SECTION -->
     <section id="refund-section" class="content-section">
       <button type="button" class="back-btn light-back-btn" onclick="showSection('home-section')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
-
       <div class="policy-card-white">
         <h2>Refund &amp; License Policy</h2>
         <div class="policy-date">Last updated: December 2026</div>
@@ -643,10 +617,8 @@
         <p>We provide fully functional demo versions for live Expert Advisors. Clients are strongly encouraged to test on demo accounts prior to purchasing subscription or lifetime licenses.</p>
       </div>
     </section>
-
   </main>
 
-  <!-- Official Footer -->
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-col footer-brand-col">
@@ -711,7 +683,6 @@
       <h3 id="modal-product-title">Secure Checkout</h3>
       <div id="modal-product-price" class="modal-price-display"></div>
 
-      <!-- Buyer Email Input + Pre-Payment Verification -->
       <div id="checkout-email-group" class="checkout-email-group">
         <label for="checkout-email">Email for License Key &amp; .ex5 Download Link</label>
         <div class="email-verify-row">
@@ -734,7 +705,6 @@
         <div id="checkout-verify-status" class="email-verify-status hidden" aria-live="polite"></div>
       </div>
 
-      <!-- Locked until email is verified -->
       <div id="checkout-payment-gate" class="payment-gate-locked">
         <div id="payment-method-selector" class="payment-method-tabs">
           <button type="button" id="tab-paypal" class="payment-tab active" onclick="switchPaymentMethod('paypal')">
@@ -807,7 +777,6 @@
     </div>
   </div>
 
-  <!-- PayPal SDK -->
   <script src="https://www.paypal.com/sdk/js?client-id=BAAiEuxvKOvh9QKzRNPnzUyl9v5jFnRsRkqiqwQMa_hKnqO4CV1FNBXCnnRE2ABQvsusreVXO6Otca9eLQ&currency=USD"></script>
   <script src="/script.js"></script>
 </body>
