@@ -1,5 +1,7 @@
 const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
 const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/tradoquent.com';
+const CRYPTO_POLL_INTERVAL_MS = 6000;
+const DEFAULT_VERIFY_COOLDOWN_SEC = 45;
 
 const SECTION_TO_PATH = {
   'home-section': '/',
@@ -252,7 +254,16 @@ function updateDocumentTitle(sectionId, ea) {
 }
 
 let currentSelectedId = null;
+let cryptoPollTimer = null;
+let isPollingCryptoStatus = false;
+let isCreatingCryptoInvoice = false;
+let isVerifyingPayPalOrder = false;
+let checkoutSessionCounter = 0;
+
+const cooldownTimers = {};
+
 let currentCheckoutState = {
+  sessionId: 0,
   productId: null,
   price: null,
   tierName: null,
@@ -264,6 +275,51 @@ let currentCheckoutState = {
 };
 
 const referralVerifyState = {};
+
+function startButtonCooldown(timerKey, btnEl, seconds) {
+  if (!btnEl) return;
+  if (cooldownTimers[timerKey]) {
+    clearInterval(cooldownTimers[timerKey]);
+  }
+  let remaining = Math.max(1, Number(seconds) || DEFAULT_VERIFY_COOLDOWN_SEC);
+  btnEl.disabled = true;
+  btnEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${remaining}s`;
+
+  cooldownTimers[timerKey] = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      clearInterval(cooldownTimers[timerKey]);
+      delete cooldownTimers[timerKey];
+      btnEl.disabled = false;
+      btnEl.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
+    } else {
+      btnEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${remaining}s`;
+    }
+  }, 1000);
+}
+
+function stopCryptoPolling() {
+  if (cryptoPollTimer !== null) {
+    clearInterval(cryptoPollTimer);
+    cryptoPollTimer = null;
+  }
+  isPollingCryptoStatus = false;
+}
+
+function startCryptoPolling() {
+  stopCryptoPolling();
+  if (!currentCheckoutState.paymentId) return;
+  cryptoPollTimer = setInterval(() => {
+    if (!document.getElementById('checkout-modal')?.classList.contains('open')) {
+      stopCryptoPolling();
+      return;
+    }
+    if (document.getElementById('crypto-panel')?.classList.contains('hidden')) {
+      return;
+    }
+    checkNowPaymentsStatus({ silent: true });
+  }, CRYPTO_POLL_INTERVAL_MS);
+}
 
 function isValidEmailFormat(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
@@ -549,6 +605,8 @@ async function sendReferralVerificationCode(brokerId) {
   sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
   setVerifyStatusEl(statusEl, 'Sending 6-digit verification code...', 'is-info');
 
+  let startedCooldown = false;
+
   try {
     const { res, data } = await postJsonApi('/api/email/send-code', {
       email,
@@ -566,14 +624,22 @@ async function sendReferralVerificationCode(brokerId) {
       codePanel?.classList.remove('hidden');
       document.getElementById(`ref-code-input-${brokerId}`)?.focus();
       setVerifyStatusEl(statusEl, data.message || `Code sent to ${email}. Enter it above.`, 'is-info');
+      startButtonCooldown(`ref-${brokerId}`, sendBtn, data.cooldownSec || DEFAULT_VERIFY_COOLDOWN_SEC);
+      startedCooldown = true;
+    } else if (res.status === 429 && data.retryAfterSec) {
+      setVerifyStatusEl(statusEl, data.message, 'is-error');
+      startButtonCooldown(`ref-${brokerId}`, sendBtn, data.retryAfterSec);
+      startedCooldown = true;
     } else {
       setVerifyStatusEl(statusEl, data.message || `Verification request failed (${res.status}).`, 'is-error');
     }
   } catch (err) {
     setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
   } finally {
-    sendBtn.disabled = false;
-    sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
+    if (!startedCooldown && !cooldownTimers[`ref-${brokerId}`]) {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
+    }
   }
 }
 
@@ -1028,7 +1094,7 @@ function openProductDetail(eaId, options = {}) {
         <span class="tier-price-val">$${ea.price3Months}</span>
       </div>
       <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price3Months}', '3 Months Plan')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
+        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price3Months}', '3 Months Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
       </div>
     </div>
     <div class="price-tier-row">
@@ -1037,7 +1103,7 @@ function openProductDetail(eaId, options = {}) {
         <span class="tier-price-val">$${ea.price6Months}</span>
       </div>
       <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price6Months}', '6 Months Plan')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
+        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price6Months}', '6 Months Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
       </div>
     </div>
     <div class="price-tier-row">
@@ -1046,7 +1112,7 @@ function openProductDetail(eaId, options = {}) {
         <span class="tier-price-val">$${ea.price1Year}</span>
       </div>
       <div class="tier-btn-right">
-        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price1Year}', '1 Year Plan')"><i class="fa-solid fa-shield-halved"></i> Buy Now</button>
+        <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.price1Year}', '1 Year Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
       </div>
     </div>
     <div class="price-tier-row">
@@ -1116,10 +1182,12 @@ function setCryptoError(message) {
 function onCheckoutEmailInput() {
   const emailVal = (document.getElementById('checkout-email')?.value || '').trim().toLowerCase();
   if (currentCheckoutState.verifiedEmail && currentCheckoutState.verifiedEmail !== emailVal) {
+    stopCryptoPolling();
     currentCheckoutState.challengeToken = '';
     currentCheckoutState.verifiedEmail = '';
     currentCheckoutState.verifiedEmailToken = '';
     currentCheckoutState.buyerEmail = '';
+    currentCheckoutState.paymentId = null;
     setCheckoutGateUnlocked(false);
     setVerifyStatusEl(
       document.getElementById('checkout-verify-status'),
@@ -1146,6 +1214,8 @@ async function sendCheckoutVerificationCode() {
   sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
   setVerifyStatusEl(statusEl, 'Sending 6-digit verification code...', 'is-info');
 
+  let startedCooldown = false;
+
   try {
     const { res, data } = await postJsonApi('/api/email/send-code', {
       email,
@@ -1160,14 +1230,22 @@ async function sendCheckoutVerificationCode() {
       codePanel?.classList.remove('hidden');
       document.getElementById('checkout-code-input')?.focus();
       setVerifyStatusEl(statusEl, data.message || `Code sent to ${email}. Enter it above.`, 'is-info');
+      startButtonCooldown('checkout-send', sendBtn, data.cooldownSec || DEFAULT_VERIFY_COOLDOWN_SEC);
+      startedCooldown = true;
+    } else if (res.status === 429 && data.retryAfterSec) {
+      setVerifyStatusEl(statusEl, data.message, 'is-error');
+      startButtonCooldown('checkout-send', sendBtn, data.retryAfterSec);
+      startedCooldown = true;
     } else {
       setVerifyStatusEl(statusEl, data.message || `Verification request failed (${res.status}).`, 'is-error');
     }
   } catch (err) {
     setVerifyStatusEl(statusEl, `Connection error (${err.message || 'request blocked or unreachable'}).`, 'is-error');
   } finally {
-    sendBtn.disabled = false;
-    sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
+    if (!startedCooldown && !cooldownTimers['checkout-send']) {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Verify';
+    }
   }
 }
 
@@ -1243,7 +1321,11 @@ function switchPaymentMethod(method) {
     tabCrypto.classList.add('active');
     paypalPanel.classList.add('hidden');
     cryptoPanel.classList.remove('hidden');
+    if (currentCheckoutState.paymentId && !document.getElementById('crypto-invoice-box')?.classList.contains('hidden')) {
+      startCryptoPolling();
+    }
   } else {
+    stopCryptoPolling();
     tabCrypto.classList.remove('active');
     tabPaypal.classList.add('active');
     cryptoPanel.classList.add('hidden');
@@ -1251,11 +1333,27 @@ function switchPaymentMethod(method) {
   }
 }
 
+function restorePayPalFormAfterError(message) {
+  document.getElementById('loading-spinner').classList.add('hidden');
+  document.getElementById('checkout-email-group').classList.remove('hidden');
+  document.getElementById('payment-method-selector').classList.remove('hidden');
+  document.getElementById('paypal-panel').classList.remove('hidden');
+  if (message) {
+    setVerifyStatusEl(document.getElementById('checkout-verify-status'), message, 'is-error');
+  }
+}
+
 function openCheckout(productId, price, tierName) {
   const ea = EAPRODUCTS.find(item => item.id === productId);
   if (!ea || !ea.live) return;
 
+  stopCryptoPolling();
+  isCreatingCryptoInvoice = false;
+  isVerifyingPayPalOrder = false;
+  const sessionId = ++checkoutSessionCounter;
+
   currentCheckoutState = {
+    sessionId,
     productId,
     price,
     tierName,
@@ -1284,24 +1382,36 @@ function openCheckout(productId, price, tierName) {
   document.getElementById('loading-spinner').classList.add('hidden');
   document.getElementById('download-box').classList.add('hidden');
   document.getElementById('crypto-invoice-box').classList.add('hidden');
-  document.getElementById('paypal-button-container').innerHTML = '';
+  const paypalContainer = document.getElementById('paypal-button-container');
+  paypalContainer.innerHTML = '';
 
   switchPaymentMethod('paypal');
   document.getElementById('checkout-modal').classList.add('open');
 
-  if (window.paypal) {
+  if (window.paypal && typeof paypal.Buttons === 'function') {
     paypal.Buttons({
       onClick: function(data, actions) {
+        if (currentCheckoutState.sessionId !== sessionId || isVerifyingPayPalOrder) {
+          return actions.reject();
+        }
         const email = getValidatedBuyerEmail();
         if (!email) return actions.reject();
         return actions.resolve();
       },
       createOrder: function(data, actions) {
         return actions.order.create({
-          purchase_units: [{ amount: { value: price }, description: `${ea.name} (${tierName})` }]
+          purchase_units: [
+            {
+              amount: { value: String(price) },
+              description: `${ea.name} (${tierName})`
+            }
+          ]
         });
       },
-      onApprove: function(data) {
+      onApprove: async function(data) {
+        if (currentCheckoutState.sessionId !== sessionId || isVerifyingPayPalOrder) return;
+        isVerifyingPayPalOrder = true;
+
         const buyerEmail = currentCheckoutState.buyerEmail || '';
         const verifiedEmailToken = currentCheckoutState.verifiedEmailToken || '';
         document.getElementById('checkout-email-group').classList.add('hidden');
@@ -1310,54 +1420,62 @@ function openCheckout(productId, price, tierName) {
         document.getElementById('loading-status-text').innerText = 'Verifying PayPal payment, generating license & sending email...';
         document.getElementById('loading-spinner').classList.remove('hidden');
 
-        return postJsonApi('/api/verify-order', {
-          orderID: data.orderID,
-          productId,
-          tierName,
-          buyerEmail,
-          verifiedEmailToken
-        })
-        .then(({ data: result }) => {
+        try {
+          const { res, data: result } = await postJsonApi('/api/verify-order', {
+            orderID: data.orderID,
+            productId,
+            tierName,
+            buyerEmail,
+            verifiedEmailToken
+          });
+
+          if (currentCheckoutState.sessionId !== sessionId) return;
           document.getElementById('loading-spinner').classList.add('hidden');
-          if (result.success) {
+
+          if (res.ok && result.success) {
             showPurchasePulse(price);
             document.getElementById('display-license-key').innerText = result.licenseKey;
             document.getElementById('final-download-btn').href = apiUrl(`/api/download/${result.downloadToken}`);
             document.getElementById('download-box').classList.remove('hidden');
           } else {
-            document.getElementById('checkout-email-group').classList.remove('hidden');
-            document.getElementById('payment-method-selector').classList.remove('hidden');
-            document.getElementById('paypal-panel').classList.remove('hidden');
-            setVerifyStatusEl(
-              document.getElementById('checkout-verify-status'),
-              'Payment verification failed: ' + (result.message || 'Unable to verify order.'),
-              'is-error'
-            );
+            restorePayPalFormAfterError('Payment verification failed: ' + (result.message || 'Unable to verify order.'));
           }
-        })
-        .catch(err => {
-          document.getElementById('loading-spinner').classList.add('hidden');
-          document.getElementById('checkout-email-group').classList.remove('hidden');
-          document.getElementById('payment-method-selector').classList.remove('hidden');
-          document.getElementById('paypal-panel').classList.remove('hidden');
-          setVerifyStatusEl(
-            document.getElementById('checkout-verify-status'),
-            `Connection error (${err.message || 'an error occurred while verifying the order'}).`,
-            'is-error'
-          );
-        });
+        } catch (err) {
+          if (currentCheckoutState.sessionId !== sessionId) return;
+          restorePayPalFormAfterError(`Connection error (${err.message || 'an error occurred while verifying the order'}).`);
+        } finally {
+          isVerifyingPayPalOrder = false;
+        }
+      },
+      onCancel: function() {
+        if (currentCheckoutState.sessionId !== sessionId) return;
+        isVerifyingPayPalOrder = false;
+        restorePayPalFormAfterError('PayPal checkout was cancelled before completion.');
+      },
+      onError: function(err) {
+        if (currentCheckoutState.sessionId !== sessionId) return;
+        isVerifyingPayPalOrder = false;
+        restorePayPalFormAfterError(`PayPal error: ${err?.message || 'Unable to process PayPal checkout.'}`);
       }
-    }).render('#paypal-button-container');
+    }).render('#paypal-button-container').catch(() => {
+      if (currentCheckoutState.sessionId === sessionId) {
+        paypalContainer.innerHTML = '<p style="color: #b85224;">PayPal buttons could not be rendered.</p>';
+      }
+    });
   } else {
-    document.getElementById('paypal-button-container').innerHTML = '<p style="color: #b85224;">PayPal SDK failed to load.</p>';
+    paypalContainer.innerHTML = '<p style="color: #b85224;">PayPal SDK failed to load.</p>';
   }
 }
 
 async function startNowPaymentsCheckout() {
+  if (isCreatingCryptoInvoice) return;
   const buyerEmail = getValidatedBuyerEmail();
   if (!buyerEmail) return;
 
-  const { productId, price, tierName } = currentCheckoutState;
+  stopCryptoPolling();
+  isCreatingCryptoInvoice = true;
+
+  const { productId, price, tierName, verifiedEmailToken } = currentCheckoutState;
   const selectEl = document.getElementById('crypto-currency-select');
   const payCurrency = selectEl ? selectEl.value : 'usdtbsc';
   const btn = document.getElementById('create-crypto-invoice-btn');
@@ -1375,18 +1493,19 @@ async function startNowPaymentsCheckout() {
       price,
       tierName,
       payCurrency,
-      buyerEmail
+      buyerEmail,
+      verifiedEmailToken
     });
 
-    if (!res.ok || !data.success || !data.payAddress) {
+    if (!res.ok || !data.success || !data.payAddress || !data.paymentId) {
       setCryptoError(data.message || `Could not create NOWPayments invoice for ${payCurrency.toUpperCase()}.`);
       return;
     }
 
-    currentCheckoutState.paymentId = data.paymentId;
+    currentCheckoutState.paymentId = String(data.paymentId);
     document.getElementById('crypto-pay-amount').textContent = `${data.payAmount} ${String(data.payCurrency || payCurrency).toUpperCase()}`;
     document.getElementById('crypto-pay-address').textContent = data.payAddress;
-    document.getElementById('crypto-invoice-status').textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()}`;
+    document.getElementById('crypto-invoice-status').textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()} · Auto-checking every 6s...`;
 
     const linkEl = document.getElementById('crypto-invoice-link');
     if (data.invoiceUrl) {
@@ -1397,45 +1516,41 @@ async function startNowPaymentsCheckout() {
     }
 
     invoiceBox?.classList.remove('hidden');
+    startCryptoPolling();
   } catch (err) {
     setCryptoError(`Failed to connect to crypto payment service: ${err.message || 'Network error'}`);
   } finally {
+    isCreatingCryptoInvoice = false;
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-coins"></i> Pay with Crypto';
   }
 }
 
-async function checkNowPaymentsStatus() {
-  const { paymentId, productId, price, tierName, buyerEmail } = currentCheckoutState;
+async function checkNowPaymentsStatus(options = {}) {
+  const { silent = false } = options;
+  const { paymentId, productId, price, tierName } = currentCheckoutState;
   if (!paymentId) {
-    setCryptoError('Generate a crypto payment address first.');
+    if (!silent) {
+      setCryptoError('Generate a crypto payment address first.');
+    }
     return;
   }
 
-  const statusEl = document.getElementById('crypto-invoice-status');
-  setCryptoError('');
-  statusEl.textContent = 'Checking blockchain confirmation...';
+  if (isPollingCryptoStatus) return;
+  isPollingCryptoStatus = true;
+
+  const statusText = document.getElementById('crypto-invoice-status');
+  if (!silent && statusText) {
+    statusText.textContent = 'Checking payment status...';
+  }
 
   try {
-    const params = new URLSearchParams({
-      productId: productId || '',
-      price: price || '',
-      tierName: tierName || 'License',
-      buyerEmail: buyerEmail || ''
-    });
-    const res = await fetch(apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?${params.toString()}`), {
-      mode: 'cors',
-      headers: { 'Accept': 'application/json' }
-    });
+    const url = apiUrl(`/api/nowpayments/status/${encodeURIComponent(paymentId)}?productId=${encodeURIComponent(productId || '')}&price=${encodeURIComponent(price || '')}&tierName=${encodeURIComponent(tierName || '')}`);
+    const res = await fetch(url, { mode: 'cors' });
     const data = await parseJsonSafe(res);
 
-    if (!res.ok || !data.success) {
-      setCryptoError(data.message || `Status check failed (HTTP ${res.status}).`);
-      statusEl.textContent = 'Could not verify payment status.';
-      return;
-    }
-
-    if (data.paid) {
+    if (res.ok && data.success && data.paid) {
+      stopCryptoPolling();
       showPurchasePulse(price);
       document.getElementById('checkout-email-group').classList.add('hidden');
       document.getElementById('payment-method-selector').classList.add('hidden');
@@ -1443,53 +1558,38 @@ async function checkNowPaymentsStatus() {
       document.getElementById('display-license-key').innerText = data.licenseKey;
       document.getElementById('final-download-btn').href = apiUrl(`/api/download/${data.downloadToken}`);
       document.getElementById('download-box').classList.remove('hidden');
-    } else {
-      statusEl.textContent = `Status: ${String(data.paymentStatus || 'waiting').toUpperCase()} — Not confirmed yet.`;
+    } else if (statusText) {
+      const st = String(data.paymentStatus || 'waiting').toUpperCase();
+      statusText.textContent = data.message
+        ? data.message
+        : `Status: ${st}${silent ? ' · Auto-checking every 6s...' : ' — not yet confirmed.'}`;
     }
   } catch (err) {
-    setCryptoError(`Unable to check payment status right now: ${err.message || 'Network error'}`);
-    statusEl.textContent = 'Status check interrupted.';
+    if (statusText && !silent) {
+      statusText.textContent = `Could not verify payment status (${err.message || 'network error'}).`;
+    }
+  } finally {
+    isPollingCryptoStatus = false;
   }
-}
-
-function triggerLiveChat() {
-  showSection('contact-section');
 }
 
 function closeCheckout() {
-  document.getElementById('checkout-modal')?.classList.remove('open');
-  if (!sidebar?.classList.contains('open')) {
-    backdrop?.classList.remove('active');
-  }
+  stopCryptoPolling();
+  isCreatingCryptoInvoice = false;
+  isVerifyingPayPalOrder = false;
+  checkoutSessionCounter += 1;
+  document.getElementById('checkout-modal').classList.remove('open');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderProducts(EAPRODUCTS);
-  initHomeSpotlightRotator();
-  initHomeLiveness();
-  initReferralHomeLiveness();
-  initReferralBrokers();
-  initCopyTradeBrokers();
-  initFooterEAList();
+document.getElementById('checkout-email')?.addEventListener('input', onCheckoutEmailInput);
+document.getElementById('filter-toggle-btn')?.addEventListener('click', () => toggleFilterDrawer());
 
-  const filterToggleBtn = document.getElementById('filter-toggle-btn');
-  if (filterToggleBtn) {
-    filterToggleBtn.addEventListener('click', () => toggleFilterDrawer());
-  }
-
-  const checkoutEmailInput = document.getElementById('checkout-email');
-  if (checkoutEmailInput) {
-    checkoutEmailInput.addEventListener('input', onCheckoutEmailInput);
-  }
-
-  const cryptoCurrencySelect = document.getElementById('crypto-currency-select');
-  if (cryptoCurrencySelect) {
-    cryptoCurrencySelect.addEventListener('change', () => {
-      setCryptoError('');
-      document.getElementById('crypto-invoice-box')?.classList.add('hidden');
-    });
-  }
-
-  updateActiveFilterBadge();
-  syncRouteFromLocation({ updateUrl: false, scroll: false });
-});
+initHomeSpotlightRotator();
+initHomeLiveness();
+initReferralHomeLiveness();
+initFooterEAList();
+initReferralBrokers();
+initCopyTradeBrokers();
+renderProducts(EAPRODUCTS);
+updateActiveFilterBadge();
+syncRouteFromLocation({ updateUrl: true, scroll: false });
