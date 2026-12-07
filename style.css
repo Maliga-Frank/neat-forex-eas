@@ -1225,23 +1225,22 @@ pre,
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  background: #22c55e;
-  color: #0b1912;
-  border: 1px solid #16a34a;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
   text-decoration: none;
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   padding: 0.85rem 1.55rem;
   border-radius: 14px;
-  box-shadow: 0 10px 20px -14px rgba(22, 163, 74, 0.55);
+  box-shadow: 0 10px 20px -14px rgba(20, 26, 23, 0.35);
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .broker-register-cta-btn:hover {
-  background: #16a34a;
-  color: #ffffff;
-  border-color: #15803d;
+  background: var(--brand-primary-deep);
+  border-color: var(--brand-primary-deep);
   transform: translateY(-1px);
 }
 
@@ -1290,9 +1289,9 @@ pre,
   width: 100%;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #11221b;
-  background: #74e3b6;
-  border: 1px solid #4cc797;
+  color: var(--xau-tag-light-text);
+  background: var(--xau-tag-light-bg);
+  border: 1px solid var(--xau-tag-light-border);
   border-radius: 12px;
   padding: 0.6rem 0.85rem;
 }
@@ -1384,7 +1383,7 @@ pre,
   flex-shrink: 0;
   padding: 0.55rem 0.85rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .code-verify-panel {
@@ -1700,10 +1699,11 @@ pre,
   letter-spacing: 0.04em;
 }
 
+/* Light blue Coming Soon badge */
 .coming-soon-badge {
-  background: var(--surface-alt);
-  color: var(--ink-muted);
-  border-color: var(--border-line);
+  background: var(--xau-tag-light-bg);
+  color: var(--xau-tag-light-text);
+  border-color: var(--xau-tag-light-border);
 }
 
 .ea-card-img-wrap {
@@ -1799,29 +1799,30 @@ pre,
 }
 
 .dynamic-action-pill {
-  background: #22c55e;
-  color: #0b1912;
-  border: 1px solid #16a34a;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
   text-decoration: none;
   padding: 0.48rem 0.92rem;
   border-radius: 12px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+/* Light blue Coming Soon pill */
 .coming-soon-pill {
-  background: #141615;
-  color: #74e3b6;
-  border: 1px solid #2b3330;
+  background: var(--xau-tag-light-bg);
+  color: var(--xau-tag-light-text);
+  border: 1px solid var(--xau-tag-light-border);
   font-weight: 600;
 }
 
 .ea-card:not(.coming-soon-card):hover .dynamic-action-pill {
-  background: #16a34a;
+  background: var(--brand-primary-deep);
   color: #ffffff;
 }
 
@@ -2049,36 +2050,32 @@ pre,
   opacity: 0.96;
 }
 
-/* High-contrast Copy & Demo / Verify buttons across all pages */
+/* Light-blue Demo & Verify buttons */
 .btn.demo {
-  background: #222624;
-  color: #74e3b6;
-  border: 1px solid #39443f;
+  background: var(--xau-tag-light-bg);
+  color: var(--xau-tag-light-text);
+  border: 1px solid var(--xau-tag-light-border);
 }
 
 .btn.demo:hover {
-  background: #2b302e;
-  color: #9ef0ce;
+  background: #bae6fd;
 }
 
-/* Prices / Subscribe / Buy buttons in balanced green */
+/* Green Explore / Subscribe / Buy buttons */
 .btn.buy {
-  background: #22c55e;
-  color: #0b1912;
-  border: 1px solid #16a34a;
-  font-weight: 700;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
 }
 
 .btn.buy:hover {
-  background: #16a34a;
-  color: #ffffff;
-  border-color: #15803d;
+  background: var(--brand-primary-deep);
 }
 
 .section-detail .btn.buy {
-  background: #74e3b6;
-  color: #111815;
-  border: 1px solid #56cfa0;
+  background: #22c55e;
+  color: #0b1912;
+  border: 1px solid #16a34a;
   font-weight: 700;
 }
 
@@ -2762,15 +2759,13 @@ pre,
   width: 100%;
   padding: 0.72rem 1rem;
   font-size: 0.88rem;
-  background: #22c55e;
-  color: #0b1912;
-  border: 1px solid #16a34a;
-  font-weight: 700;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary-deep);
 }
 
 .crypto-pay-btn:hover {
-  background: #16a34a;
-  color: #ffffff;
+  background: var(--brand-primary-deep);
 }
 
 .crypto-invoice-box {
