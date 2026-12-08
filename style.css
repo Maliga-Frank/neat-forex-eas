@@ -2847,9 +2847,9 @@ pre,
 
 /* Official Footer */
 .footer {
-  background: var(--surface-paper);
-  border-top: 1px solid var(--border-line);
-  color: var(--ink-soft);
+  background: var(--surface-dark);
+  border-top: 1px solid var(--border-dark);
+  color: var(--ink-on-dark-muted);
   padding: 3.5rem 2rem 1.75rem 2rem;
   margin-top: auto;
 }
@@ -2864,7 +2864,7 @@ pre,
 }
 
 .footer-brand-col p {
-  color: var(--ink-soft);
+  color: var(--ink-on-dark-muted);
   font-size: 0.88rem;
   line-height: 1.6;
   margin-top: 0.65rem;
@@ -2874,7 +2874,7 @@ pre,
   font-family: var(--font-display);
   font-size: 1.85rem;
   font-weight: 400;
-  color: var(--ink-primary);
+  color: var(--ink-on-dark);
   line-height: 1.1;
 }
 
@@ -2903,7 +2903,7 @@ pre,
 }
 
 .footer-col h4 {
-  color: var(--ink-primary);
+  color: var(--ink-on-dark);
   font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 0.95rem;
@@ -2920,7 +2920,7 @@ pre,
 }
 
 .footer-links a {
-  color: var(--ink-soft);
+  color: var(--ink-on-dark-muted);
   text-decoration: none;
   font-size: 0.88rem;
   transition: color 0.2s ease;
@@ -2930,11 +2930,11 @@ pre,
 }
 
 .footer-links a:hover {
-  color: var(--brand-primary);
+  color: var(--ink-on-dark);
 }
 
 .footer-links a.is-muted {
-  color: var(--ink-muted);
+  color: rgba(214, 221, 230, 0.65);
 }
 
 .footer-ea-tag {
@@ -2947,15 +2947,15 @@ pre,
 }
 
 .footer-ea-tag.live-tag {
-  background: var(--brand-primary-tint);
-  color: var(--brand-primary);
-  border: 1px solid rgba(77, 107, 87, 0.35);
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.35);
 }
 
 .footer-ea-tag.soon-tag {
-  background: var(--surface-alt);
-  color: var(--ink-muted);
-  border: 1px solid var(--border-line);
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .footer-bottom {
@@ -2963,9 +2963,9 @@ pre,
   margin: 0 auto;
   text-align: center;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border-line);
+  border-top: 1px solid var(--border-dark);
   font-size: 0.82rem;
-  color: var(--ink-muted);
+  color: var(--ink-on-dark-muted);
 }
 
 /* Mobile Responsive */
