@@ -2424,13 +2424,17 @@ pre,
   color: #ffffff;
   margin-bottom: 0.25rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.55rem;
+  line-height: 1.2;
 }
 
 .youtube-sliding-section h3 i {
   color: #f87171;
+  margin-top: 0.22rem;
+  flex-shrink: 0;
 }
+
 
 .videos-horizontal-strip {
   display: flex;
