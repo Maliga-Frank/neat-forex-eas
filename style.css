@@ -2446,8 +2446,11 @@ pre,
   scrollbar-color: rgba(147, 197, 253, 0.4) transparent;
 }
 
-.video-thumb-card {
-  flex: 0 0 300px;
+  .video-thumb-card {
+    flex: 0 0 84vw;
+    max-width: 340px;
+  }
+
   background: #0d1d35;
   border: 1px solid rgba(147, 197, 253, 0.28);
   border-radius: 16px;
