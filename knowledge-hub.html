@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Hub | Tradoquent</title>
+  <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="knowledge-hub">
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/index.html" class="logo brand-mark" aria-label="Tradoquent Home">
+        <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
+        <span class="brand-wordmark">Tradoquent</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-header">
+      <h3>Tradoquent</h3>
+      <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
+    </div>
+    <ul class="sidebar-links">
+      <li><a href="/index.html" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/products.html" class="sidebar-link" data-page-link="products"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
+      <li><a href="/referrals.html" class="sidebar-link" data-page-link="referrals"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
+      <li><a href="/copy-trading.html" class="sidebar-link" data-page-link="copy-trading"><i class="fa-solid fa-copy"></i> Copy Trading</a></li>
+      <li><a href="/knowledge-hub.html" class="sidebar-link active" data-page-link="knowledge-hub"><i class="fa-solid fa-book-open"></i> Knowledge Hub</a></li>
+      <li><a href="/contact.html" class="sidebar-link" data-page-link="contact"><i class="fa-solid fa-headset"></i> Support &amp; Socials</a></li>
+      <li><a href="/about.html" class="sidebar-link" data-page-link="about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+      <li><a href="/terms.html" class="sidebar-link" data-page-link="terms"><i class="fa-solid fa-file-contract"></i> Terms of Service</a></li>
+      <li><a href="/privacy.html" class="sidebar-link" data-page-link="privacy"><i class="fa-solid fa-shield"></i> Privacy Policy</a></li>
+      <li><a href="/refund.html" class="sidebar-link" data-page-link="refund"><i class="fa-solid fa-rotate-left"></i> Refund Policy</a></li>
+    </ul>
+    <div class="sidebar-support-note">
+      <i class="fa-solid fa-envelope"></i>
+      <a href="mailto:support@tradoquent.com">support@tradoquent.com</a>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <main class="main-container">
+    <section id="knowledge-hub-section" class="content-section section-knowledge active">
+      <a href="/index.html" class="back-btn light-back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+      <div class="hero">
+        <span class="editorial-kicker">Guides &amp; Setups</span>
+        <h1>Knowledge Hub</h1>
+        <p class="subtitle">Practical setup walkthroughs, MetaTrader 5 installation steps, and strategy testing fundamentals to help you automate cleanly.</p>
+      </div>
+
+      <div class="kh-lessons-stack">
+        <article class="kh-lesson-card">
+          <h2>Requirements before automating trading</h2>
+          <p class="kh-lesson-explanation">
+            Before attaching any Expert Advisor to a live or demo account, prepare your foundation properly: select a low-spread, reliable broker with clean execution, fund an account size that matches the EA's margin and lot requirements, ensure your MetaTrader 5 terminal stays connected (ideally via a low-latency VPS), and enable <strong>Algo Trading</strong> plus <strong>WebRequest</strong> for our license server URL in MT5. Starting with clear risk limits and realistic expectations prevents avoidable execution errors from day one.
+          </p>
+          <div class="kh-video-center-wrap">
+            <video class="kh-video-player" controls preload="metadata" src="/videos/requirements-before-automating-trading.mp4">
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </article>
+
+        <article class="kh-lesson-card">
+          <h2>How to upload an EA in MetaTrader 5</h2>
+          <p class="kh-lesson-explanation">
+            Once you download your <code>.ex5</code> file, open MetaTrader 5, go to <strong>File &rarr; Open Data Folder</strong>, navigate to <code>MQL5/Experts</code>, and paste the <code>.ex5</code> file there. Return to MT5, right-click <strong>Expert Advisors</strong> in the <strong>Navigator</strong> panel and select <strong>Refresh</strong>, ensure <strong>Tools &rarr; Options &rarr; Expert Advisors &rarr; Allow algorithmic trading</strong> and <strong>Allow WebRequest for listed URL</strong> (with our license verification endpoint URL added) are enabled, and drag the EA onto your target chart with your license key configured.
+          </p>
+          <div class="kh-video-center-wrap">
+            <video class="kh-video-player" controls preload="metadata" src="/videos/how-to-upload-ea-in-metatrader-5.mp4">
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </article>
+
+        <article class="kh-lesson-card">
+          <h2>How to backtest in MetaTrader 5</h2>
+          <p class="kh-lesson-explanation">
+            Open the <strong>Strategy Tester</strong> in MetaTrader 5 (<code>Ctrl+R</code>), choose your Expert Advisor, select the trading symbol and timeframe, set a realistic date range and deposit currency, and pick an appropriate modeling mode (such as <strong>Every tick based on real ticks</strong> when tick data is available). Review not just net profit, but maximum drawdown, profit factor, trade count, and equity curve smoothness before moving forward.
+          </p>
+          <div class="kh-video-center-wrap">
+            <video class="kh-video-player" controls preload="metadata" src="/videos/how-to-backtest-in-metatrader-5.mp4">
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-logo">Tradoquent</div>
+        <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
+        <div class="footer-social-row" aria-label="Official community and results links">
+          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.myfxbook.com/portfolio/glisten-bars-cents/12356141" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-myfxbook" title="Myfxbook" aria-label="Myfxbook">
+            <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <path d="M8 16v-4"></path>
+              <path d="M12 16V8"></path>
+              <path d="M16 16v-2"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="/index.html" data-page-link="home">Home</a></li>
+          <li><a href="/products.html" data-page-link="products">Expert Advisors</a></li>
+          <li><a href="/referrals.html" data-page-link="referrals">Referrals Plan</a></li>
+          <li><a href="/copy-trading.html" data-page-link="copy-trading">Copy Trading</a></li>
+          <li><a href="/knowledge-hub.html" data-page-link="knowledge-hub">Knowledge Hub</a></li>
+          <li><a href="/contact.html" data-page-link="contact">Support &amp; Socials</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Expert Advisors</h4>
+        <ul id="footer-ea-list" class="footer-links"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company &amp; Policies</h4>
+        <ul class="footer-links">
+          <li><a href="/about.html" data-page-link="about">About</a></li>
+          <li><a href="/terms.html" data-page-link="terms">Terms of Service</a></li>
+          <li><a href="/privacy.html" data-page-link="privacy">Privacy Policy</a></li>
+          <li><a href="/refund.html" data-page-link="refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tradoquent (tradoquent.com). All rights reserved. High Risk Trading Disclaimer applies.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Advisor Details | Tradoquent</title>
+  <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="ea-detail">
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/index.html" class="logo brand-mark" aria-label="Tradoquent Home">
+        <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
+        <span class="brand-wordmark">Tradoquent</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-header">
+      <h3>Tradoquent</h3>
+      <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
+    </div>
+    <ul class="sidebar-links">
+      <li><a href="/index.html" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/products.html" class="sidebar-link active" data-page-link="products"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
+      <li><a href="/referrals.html" class="sidebar-link" data-page-link="referrals"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
+      <li><a href="/copy-trading.html" class="sidebar-link" data-page-link="copy-trading"><i class="fa-solid fa-copy"></i> Copy Trading</a></li>
+      <li><a href="/knowledge-hub.html" class="sidebar-link" data-page-link="knowledge-hub"><i class="fa-solid fa-book-open"></i> Knowledge Hub</a></li>
+      <li><a href="/contact.html" class="sidebar-link" data-page-link="contact"><i class="fa-solid fa-headset"></i> Support &amp; Socials</a></li>
+      <li><a href="/about.html" class="sidebar-link" data-page-link="about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+      <li><a href="/terms.html" class="sidebar-link" data-page-link="terms"><i class="fa-solid fa-file-contract"></i> Terms of Service</a></li>
+      <li><a href="/privacy.html" class="sidebar-link" data-page-link="privacy"><i class="fa-solid fa-shield"></i> Privacy Policy</a></li>
+      <li><a href="/refund.html" class="sidebar-link" data-page-link="refund"><i class="fa-solid fa-rotate-left"></i> Refund Policy</a></li>
+    </ul>
+    <div class="sidebar-support-note">
+      <i class="fa-solid fa-envelope"></i>
+      <a href="mailto:support@tradoquent.com">support@tradoquent.com</a>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <div id="purchase-pulse-toast" class="purchase-pulse-toast" aria-live="polite">
+    <span class="pulse-dot"></span>
+    <span id="purchase-pulse-text">A purchase of $199.00 has been made</span>
+  </div>
+
+  <main class="main-container">
+    <section id="product-detail-section" class="content-section section-detail active">
+      <div class="detail-nav-actions">
+        <a href="/products.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</a>
+        <a href="/index.html" class="back-btn"><i class="fa-solid fa-house"></i> Back to Home</a>
+      </div>
+
+      <div class="strategy-rules-container-full">
+        <div class="detail-top-header">
+          <span id="detail-badge" class="ea-badge-pill detail-xau-tag">XAUUSD &middot; Live &middot; Best Seller</span>
+        </div>
+        <div class="detail-inline-pic-wrap">
+          <img id="detail-img" src="/images/glisten-bars.jpg" alt="EA Showcase Image">
+        </div>
+        <h2 id="detail-title">EA Title</h2>
+        <p id="detail-desc" class="detail-lead-desc">Detailed description...</p>
+
+        <h3 class="detail-sub-heading"><i class="fa-solid fa-list-check"></i> Strategy Rules &amp; Characteristics</h3>
+        <div class="floating-rules-grid" id="characteristics-container"></div>
+      </div>
+
+      <div class="showcase-bottom-row-two">
+        <div class="showcase-sub-box">
+          <div class="sub-box-header">
+            <h3><i class="fa-solid fa-shield-halved"></i> License &amp; Purchase</h3>
+            <p>Instant download, email receipt &amp; license key.</p>
+          </div>
+          <div class="pricing-options-stack" id="pricing-options-stack"></div>
+        </div>
+
+        <div class="showcase-sub-box">
+          <div class="sub-box-header">
+            <div class="verified-perf-title-row">
+              <h3><i class="fa-solid fa-chart-line"></i> Verified Performance</h3>
+              <span id="myfxbook-live-pill" class="myfxbook-live-pill">LIVE</span>
+            </div>
+            <p>Audited track record on Myfxbook.</p>
+          </div>
+
+          <div class="metrics-four-grid">
+            <div class="metric-mini-item">
+              <div class="metric-mini-label">Gain</div>
+              <div class="metric-mini-val is-positive" id="metric-gain">--</div>
+            </div>
+            <div class="metric-mini-item">
+              <div class="metric-mini-label">Daily</div>
+              <div class="metric-mini-val" id="metric-daily">--</div>
+            </div>
+            <div class="metric-mini-item">
+              <div class="metric-mini-label">Monthly</div>
+              <div class="metric-mini-val" id="metric-monthly">--</div>
+            </div>
+            <div class="metric-mini-item">
+              <div class="metric-mini-label">Drawdown</div>
+              <div class="metric-mini-val is-dd" id="metric-dd">--</div>
+            </div>
+          </div>
+
+          <div class="myfxbook-chart-card">
+            <div class="myfxbook-chart-header">
+              <span class="myfxbook-chart-title"><i class="fa-solid fa-chart-area"></i> Live Growth Curve (%)</span>
+              <span id="myfxbook-chart-updated" class="myfxbook-chart-updated">Connecting to Myfxbook...</span>
+            </div>
+            <div id="myfxbook-chart-wrap" class="myfxbook-chart-wrap">
+              <div class="myfxbook-chart-loading">Loading live chart from Myfxbook...</div>
+            </div>
+          </div>
+
+          <a id="myfxbook-link-card" href="https://www.myfxbook.com/portfolio/glisten-bars-cents/12356141" target="_blank" rel="noopener noreferrer" class="myfxbook-verify-box">
+            <div class="myfxbook-verify-left">
+              <span class="myfxbook-badge-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+              <div>
+                <div class="myfxbook-verify-title">View Live Results on Myfxbook</div>
+                <div id="myfxbook-verify-sub" class="myfxbook-verify-sub">Opens audited Myfxbook portfolio #12356141</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square myfxbook-ext-icon"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="trustpilot-showcase-box">
+        <div class="trustpilot-showcase-text">
+          <span class="trustpilot-pill"><i class="fa-solid fa-star"></i> Trustpilot Verified Reviews</span>
+          <h3>Share Your Experience on Trustpilot</h3>
+          <p>Already tested our demo, referral EA, or paid license? Leave a review on our claimed Trustpilot profile—and automatically receive a review prompt link in your license delivery email too.</p>
+        </div>
+        <a id="trustpilot-review-link" href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn">
+          <i class="fa-solid fa-star"></i> Review Us on Trustpilot
+        </a>
+      </div>
+
+      <div class="youtube-sliding-section">
+        <h3><i class="fa-brands fa-youtube"></i> Historical Backtest &amp; Strategy Videos</h3>
+        <p class="sub-box-caption">Scroll horizontally to watch backtest executions and setup walkthroughs.</p>
+
+        <div class="videos-horizontal-strip">
+          <div class="video-thumb-card">
+            <h4>1. Stress Test Walkthrough</h4>
+            <div class="video-wrapper-small">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 1" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="video-thumb-card">
+            <h4>2. Live ECN Broker Feed</h4>
+            <div class="video-wrapper-small">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 2" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="video-thumb-card">
+            <h4>3. Risk Management Guide</h4>
+            <div class="video-wrapper-small">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 3" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="video-thumb-card">
+            <h4>4. Multi-Pair Setup</h4>
+            <div class="video-wrapper-small">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 4" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-logo">Tradoquent</div>
+        <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
+        <div class="footer-social-row" aria-label="Official community and results links">
+          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.myfxbook.com/portfolio/glisten-bars-cents/12356141" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-myfxbook" title="Myfxbook" aria-label="Myfxbook">
+            <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <path d="M8 16v-4"></path>
+              <path d="M12 16V8"></path>
+              <path d="M16 16v-2"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="/index.html" data-page-link="home">Home</a></li>
+          <li><a href="/products.html" data-page-link="products">Expert Advisors</a></li>
+          <li><a href="/referrals.html" data-page-link="referrals">Referrals Plan</a></li>
+          <li><a href="/copy-trading.html" data-page-link="copy-trading">Copy Trading</a></li>
+          <li><a href="/knowledge-hub.html" data-page-link="knowledge-hub">Knowledge Hub</a></li>
+          <li><a href="/contact.html" data-page-link="contact">Support &amp; Socials</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Expert Advisors</h4>
+        <ul id="footer-ea-list" class="footer-links"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company &amp; Policies</h4>
+        <ul class="footer-links">
+          <li><a href="/about.html" data-page-link="about">About</a></li>
+          <li><a href="/terms.html" data-page-link="terms">Terms of Service</a></li>
+          <li><a href="/privacy.html" data-page-link="privacy">Privacy Policy</a></li>
+          <li><a href="/refund.html" data-page-link="refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tradoquent (tradoquent.com). All rights reserved. High Risk Trading Disclaimer applies.</p>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-box">
+      <button type="button" class="close-modal" aria-label="Close Checkout" onclick="closeCheckout()">&times;</button>
+      <h3 id="modal-product-title">Secure Checkout</h3>
+      <div id="modal-product-price" class="modal-price-display"></div>
+
+      <div id="checkout-email-group" class="checkout-email-group">
+        <label for="checkout-email">Email for License Key &amp; .ex5 Download Link</label>
+        <div class="email-verify-row">
+          <input type="email" id="checkout-email" placeholder="you@example.com" autocomplete="email" required>
+          <button type="button" id="checkout-send-code-btn" class="btn demo verify-action-btn" onclick="sendCheckoutVerificationCode()">
+            <i class="fa-solid fa-envelope-circle-check"></i> Verify
+          </button>
+        </div>
+
+        <div id="checkout-code-panel" class="code-verify-panel hidden">
+          <label for="checkout-code-input">Enter 6-Digit Code Sent to Your Email</label>
+          <div class="email-verify-row">
+            <input type="text" id="checkout-code-input" inputmode="numeric" maxlength="6" placeholder="123456">
+            <button type="button" id="checkout-confirm-code-btn" class="btn buy verify-action-btn" onclick="confirmCheckoutVerificationCode()">
+              Confirm
+            </button>
+          </div>
+        </div>
+
+        <div id="checkout-verify-status" class="email-verify-status hidden" aria-live="polite"></div>
+      </div>
+
+      <div id="checkout-payment-gate" class="payment-gate-locked">
+        <div id="payment-method-selector" class="payment-method-tabs">
+          <button type="button" id="tab-paypal" class="payment-tab active" onclick="switchPaymentMethod('paypal')">
+            <i class="fa-brands fa-paypal"></i> PayPal / Card
+          </button>
+          <button type="button" id="tab-crypto" class="payment-tab" onclick="switchPaymentMethod('crypto')">
+            <i class="fa-brands fa-bitcoin"></i> Crypto (NOWPayments)
+          </button>
+        </div>
+
+        <div id="loading-spinner" class="hidden">
+          <div class="spinner"></div>
+          <p id="loading-status-text" class="loading-status-copy">Verifying payment &amp; sending license email...</p>
+        </div>
+
+        <div id="paypal-panel" class="payment-panel">
+          <p class="payment-sub-hint">Pay securely with your PayPal balance or debit/credit card via PayPal.</p>
+          <div id="paypal-button-container"></div>
+        </div>
+
+        <div id="crypto-panel" class="payment-panel hidden">
+          <p class="payment-sub-hint">Select a coin and network to generate a NOWPayments invoice.</p>
+          <div class="crypto-currency-row">
+            <label for="crypto-currency-select">Pay With Coin &amp; Network</label>
+            <select id="crypto-currency-select">
+              <option value="usdtbsc">USDT (BEP20 / BSC)</option>
+              <option value="usdttrc20">USDT (TRC20 / TRON)</option>
+              <option value="usdcbsc">USDC (BEP20 / BSC)</option>
+              <option value="usdctrc20">USDC (TRC20 / TRON)</option>
+              <option value="bnbbsc">BNB (BEP20 / BSC)</option>
+              <option value="eth">ETH (Ethereum Mainnet)</option>
+            </select>
+          </div>
+          <button type="button" id="create-crypto-invoice-btn" class="btn crypto-pay-btn" onclick="startNowPaymentsCheckout()">
+            <i class="fa-solid fa-coins"></i> Pay with Crypto
+          </button>
+
+          <div id="crypto-error-banner" class="email-verify-status is-error hidden" aria-live="polite"></div>
+
+          <div id="crypto-invoice-box" class="crypto-invoice-box hidden">
+            <p class="invoice-label">Send Exact Crypto Amount:</p>
+            <div id="crypto-pay-amount" class="crypto-amount-text">0.00 USDT</div>
+            <div class="crypto-address-box">
+              <code id="crypto-pay-address">0x...</code>
+            </div>
+            <p id="crypto-invoice-status" class="invoice-status-text">Waiting for payment...</p>
+            <div class="crypto-actions-row">
+              <a id="crypto-invoice-link" href="#" target="_blank" rel="noopener noreferrer" class="btn demo">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open NOWPayments Page
+              </a>
+              <button type="button" class="btn buy" onclick="checkNowPaymentsStatus()">
+                <i class="fa-solid fa-rotate"></i> Check Payment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="download-box" class="hidden">
+        <h4 class="success-heading">Payment Successful!</h4>
+        <p class="license-helper-text">Your License Key (also sent to your email):</p>
+        <div class="license-box-code">
+          <code id="display-license-key">TQ-XXXX-XXXX</code>
+        </div>
+        <a id="final-download-btn" href="#" class="btn buy full-width-btn"><i class="fa-solid fa-download"></i> Download .ex5 File Now</a>
+        <a id="modal-trustpilot-btn" href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn full-width-btn">
+          <i class="fa-solid fa-star"></i> Leave a Review on Trustpilot
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAiEuxvKOvh9QKzRNPnzUyl9v5jFnRsRkqiqwQMa_hKnqO4CV1FNBXCnnRE2ABQvsusreVXO6Otca9eLQ&currency=USD"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

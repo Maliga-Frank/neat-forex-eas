@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Tradoquent</title>
+  <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    (function () {
+      const cleanPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+      const staticMap = {
+        '/': '/index.html',
+        '/index': '/index.html',
+        '/products': '/products.html',
+        '/referrals': '/referrals.html',
+        '/copy-trading': '/copy-trading.html',
+        '/knowledge-hub': '/knowledge-hub.html',
+        '/contact': '/contact.html',
+        '/about': '/about.html',
+        '/terms': '/terms.html',
+        '/privacy': '/privacy.html',
+        '/refund': '/refund.html'
+      };
+
+      if (staticMap[cleanPath]) {
+        window.location.replace(`${staticMap[cleanPath]}${window.location.search}`);
+        return;
+      }
+
+      const eaMatch = cleanPath.match(/^\/ea\/([^/]+)$/);
+      if (eaMatch) {
+        const eaSlug = encodeURIComponent(decodeURIComponent(eaMatch[1]));
+        window.location.replace(`/ea.html?id=${eaSlug}`);
+      }
+    })();
+  </script>
+</head>
+<body data-page="404">
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/index.html" class="logo brand-mark" aria-label="Tradoquent Home">
+        <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
+        <span class="brand-wordmark">Tradoquent</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-header">
+      <h3>Tradoquent</h3>
+      <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
+    </div>
+    <ul class="sidebar-links">
+      <li><a href="/index.html" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/products.html" class="sidebar-link" data-page-link="products"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
+      <li><a href="/referrals.html" class="sidebar-link" data-page-link="referrals"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
+      <li><a href="/copy-trading.html" class="sidebar-link" data-page-link="copy-trading"><i class="fa-solid fa-copy"></i> Copy Trading</a></li>
+      <li><a href="/knowledge-hub.html" class="sidebar-link" data-page-link="knowledge-hub"><i class="fa-solid fa-book-open"></i> Knowledge Hub</a></li>
+      <li><a href="/contact.html" class="sidebar-link" data-page-link="contact"><i class="fa-solid fa-headset"></i> Support &amp; Socials</a></li>
+      <li><a href="/about.html" class="sidebar-link" data-page-link="about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+      <li><a href="/terms.html" class="sidebar-link" data-page-link="terms"><i class="fa-solid fa-file-contract"></i> Terms of Service</a></li>
+      <li><a href="/privacy.html" class="sidebar-link" data-page-link="privacy"><i class="fa-solid fa-shield"></i> Privacy Policy</a></li>
+      <li><a href="/refund.html" class="sidebar-link" data-page-link="refund"><i class="fa-solid fa-rotate-left"></i> Refund Policy</a></li>
+    </ul>
+    <div class="sidebar-support-note">
+      <i class="fa-solid fa-envelope"></i>
+      <a href="mailto:support@tradoquent.com">support@tradoquent.com</a>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <main class="main-container">
+    <section class="content-section active">
+      <div class="policy-card-white">
+        <span class="editorial-kicker">404</span>
+        <h2>Page Not Found</h2>
+        <p>The page you requested does not exist on Tradoquent.</p>
+        <div class="detail-nav-actions" style="margin-top: 1.25rem; margin-bottom: 0;">
+          <a href="/index.html" class="btn buy"><i class="fa-solid fa-house"></i> Go to Home</a>
+          <a href="/products.html" class="btn demo"><i class="fa-solid fa-robot"></i> View Expert Advisors</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-logo">Tradoquent</div>
+        <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="/index.html" data-page-link="home">Home</a></li>
+          <li><a href="/products.html" data-page-link="products">Expert Advisors</a></li>
+          <li><a href="/referrals.html" data-page-link="referrals">Referrals Plan</a></li>
+          <li><a href="/copy-trading.html" data-page-link="copy-trading">Copy Trading</a></li>
+          <li><a href="/knowledge-hub.html" data-page-link="knowledge-hub">Knowledge Hub</a></li>
+          <li><a href="/contact.html" data-page-link="contact">Support &amp; Socials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Expert Advisors</h4>
+        <ul id="footer-ea-list" class="footer-links"></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Policies</h4>
+        <ul class="footer-links">
+          <li><a href="/about.html" data-page-link="about">About</a></li>
+          <li><a href="/terms.html" data-page-link="terms">Terms of Service</a></li>
+          <li><a href="/privacy.html" data-page-link="privacy">Privacy Policy</a></li>
+          <li><a href="/refund.html" data-page-link="refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tradoquent (tradoquent.com). All rights reserved. High Risk Trading Disclaimer applies.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
