@@ -2424,17 +2424,13 @@ pre,
   color: #ffffff;
   margin-bottom: 0.25rem;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.55rem;
-  line-height: 1.2;
 }
 
 .youtube-sliding-section h3 i {
   color: #f87171;
-  margin-top: 0.22rem;
-  flex-shrink: 0;
 }
-
 
 .videos-horizontal-strip {
   display: flex;
@@ -2446,11 +2442,8 @@ pre,
   scrollbar-color: rgba(147, 197, 253, 0.4) transparent;
 }
 
-  .video-thumb-card {
-    flex: 0 0 84vw;
-    max-width: 340px;
-  }
-
+.video-thumb-card {
+  flex: 0 0 300px;
   background: #0d1d35;
   border: 1px solid rgba(147, 197, 253, 0.28);
   border-radius: 16px;
@@ -3038,8 +3031,14 @@ pre,
     align-items: flex-start;
   }
 
+    .videos-horizontal-strip {
+    scroll-snap-type: x mandatory;
+  }
+
   .video-thumb-card {
-    flex: 0 0 260px;
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
   }
 
   .purchase-pulse-toast {
