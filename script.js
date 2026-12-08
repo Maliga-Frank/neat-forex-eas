@@ -793,7 +793,7 @@ function initHomeLiveness() {
   stream.innerHTML = repeatedIcons.map(ea => {
     if (ea.live) {
       return `
-        <a href="${getEaUrl(ea.id)}" class="ea-drift-icon is-live is-clickable" title="Open ${ea.name}">
+        <a href="${getEaUrl(ea.id)}" class="ea-drift-icon is-live is-clickable" style="text-decoration: none;" title="Open ${ea.name}">
           <img src="${ea.img}" alt="${ea.name}">
           <span class="ea-drift-text">
             <span class="ea-drift-name">${ea.name}</span>
@@ -803,7 +803,7 @@ function initHomeLiveness() {
       `;
     }
     return `
-      <a href="/products.html" class="ea-drift-icon is-coming-soon is-clickable" title="${ea.name} (Coming Soon)">
+      <a href="/products.html" class="ea-drift-icon is-coming-soon is-clickable" style="text-decoration: none;" title="${ea.name} (Coming Soon)">
         <img src="${ea.img}" alt="${ea.name}">
         <span class="ea-drift-text">
           <span class="ea-drift-name">${ea.name}</span>
