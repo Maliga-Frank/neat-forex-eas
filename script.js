@@ -1525,7 +1525,6 @@ async function checkNowPaymentsStatus(options = {}) {
   if (!currentCheckoutState.paymentId || isPollingCryptoStatus) return;
 
   const sessionId = currentCheckoutState.sessionId;
-  const email = (document.getElementById('checkout-email')?.value || currentCheckoutState.buyerEmail || '').trim().toLowerCase();
   const statusEl = document.getElementById('crypto-invoice-status');
 
   isPollingCryptoStatus = true;
@@ -1535,18 +1534,18 @@ async function checkNowPaymentsStatus(options = {}) {
   }
 
   try {
-    const res = await fetch(apiUrl('/api/nowpayments/check-status'), {
-      method: 'POST',
-      mode: 'cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        paymentId: currentCheckoutState.paymentId,
-        productId: currentCheckoutState.productId,
-        tierName: currentCheckoutState.tierName,
-        buyerEmail: email,
-        verifiedEmailToken: currentCheckoutState.verifiedEmailToken
-      })
+    const params = new URLSearchParams({
+      productId: currentCheckoutState.productId || '',
+      tierName: currentCheckoutState.tierName || ''
     });
+    const res = await fetch(
+      apiUrl(`/api/nowpayments/status/${encodeURIComponent(currentCheckoutState.paymentId)}?${params.toString()}`),
+      {
+        method: 'GET',
+        mode: 'cors',
+        headers: { 'Accept': 'application/json' }
+      }
+    );
     const data = await parseJsonSafe(res);
     if (currentCheckoutState.sessionId !== sessionId) return;
 
@@ -1557,9 +1556,11 @@ async function checkNowPaymentsStatus(options = {}) {
       return;
     }
 
-    if (data.paid && data.licenseKey && data.downloadUrl) {
+    const downloadUrl = data.downloadUrl || (data.downloadToken ? apiUrl(`/api/download/${data.downloadToken}`) : '');
+
+    if (data.paid && data.licenseKey) {
       stopCryptoPolling();
-      finalizeSuccessfulOrder(data);
+      finalizeSuccessfulOrder({ ...data, downloadUrl });
     } else {
       statusEl.innerText = `Status: ${data.paymentStatus || 'waiting'} — complete transfer to unlock download.`;
     }
@@ -1587,7 +1588,7 @@ function finalizeSuccessfulOrder(data) {
 
   document.getElementById('display-license-key').innerText = data.licenseKey;
   const dlBtn = document.getElementById('final-download-btn');
-  dlBtn.href = data.downloadUrl;
+  dlBtn.href = data.downloadUrl || '#';
   dlBtn.setAttribute('download', '');
 
   const modalTp = document.getElementById('modal-trustpilot-btn');
@@ -1613,6 +1614,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooterEAList();
   renderProducts(EAPRODUCTS);
   updateActiveFilterBadge();
+
+  const filterToggleBtn = document.getElementById('filter-toggle-btn');
+  if (filterToggleBtn) {
+    filterToggleBtn.addEventListener('click', () => toggleFilterDrawer());
+  }
 
   const checkoutEmailEl = document.getElementById('checkout-email');
   if (checkoutEmailEl) {
