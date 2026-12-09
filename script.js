@@ -1,7 +1,7 @@
 const API_BASE_URL = 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
-const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/tradoquent.com';
 const CRYPTO_POLL_INTERVAL_MS = 6000;
 const DEFAULT_VERIFY_COOLDOWN_SEC = 45;
+const TP_INVITE_STORAGE_PREFIX = 'tq_tp_invited_v1_';
 
 const PAGE_ROUTES = {
   home: '/index.html',
@@ -28,6 +28,51 @@ async function parseJsonSafe(res) {
   } catch {
     return { success: false, message: rawText || `Server returned HTTP ${res.status}` };
   }
+}
+
+function deriveCustomerNameFromEmail(email) {
+  const localPart = String(email || '').split('@')[0] || 'Tradoquent Client';
+  const cleaned = localPart.replace(/[._-]+/g, ' ').trim();
+  if (!cleaned) return 'Tradoquent Client';
+  return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function triggerTrustpilotWebsiteInvitation({ recipientEmail, referenceId, productName, tags }) {
+  const cleanEmail = String(recipientEmail || '').trim().toLowerCase();
+  const cleanRef = String(referenceId || '').trim();
+  if (!cleanEmail || !cleanRef || typeof window.tp !== 'function') return;
+
+  const dedupeKey = `${TP_INVITE_STORAGE_PREFIX}${cleanEmail}_${cleanRef}`;
+  try {
+    if (localStorage.getItem(dedupeKey)) {
+      return;
+    }
+    localStorage.setItem(dedupeKey, new Date().toISOString());
+  } catch {
+    // Proceed if storage is restricted
+  }
+
+  const invitationPayload = {
+    recipientEmail: cleanEmail,
+    recipientName: deriveCustomerNameFromEmail(cleanEmail),
+    referenceId: cleanRef,
+    source: 'InvitationScript'
+  };
+
+  if (Array.isArray(tags) && tags.length > 0) {
+    invitationPayload.tags = tags;
+  }
+  if (productName) {
+    invitationPayload.products = [
+      {
+        sku: cleanRef,
+        name: productName,
+        productUrl: window.location.href
+      }
+    ];
+  }
+
+  window.tp('createInvitation', invitationPayload);
 }
 
 const EAPRODUCTS = [
@@ -670,14 +715,20 @@ async function submitReferralAccountClaim(event, brokerId) {
           <span><strong>Status: Pending Approval</strong> — ${data.message || 'Please wait up to 24 hours. If approved, your EA will be sent to your email automatically, and your status for this account number and email together will not be lost if you leave and come back later.'}</span>
         `;
       } else {
+        const selectedEa = EAPRODUCTS.find(item => item.id === productId);
         statusEl.className = 'broker-claim-status is-success';
         statusEl.innerHTML = `
           <span>${data.message || 'Referral verified! Your EA has been sent to your email.'}</span>
           <div class="broker-claim-actions-group">
             ${data.downloadUrl ? `<a href="${data.downloadUrl}" target="_blank" rel="noopener noreferrer" class="btn demo broker-inline-dl"><i class="fa-solid fa-download"></i> Download .ex5</a>` : ''}
-            <a href="${TRUSTPILOT_REVIEW_URL}" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn broker-inline-dl"><i class="fa-solid fa-star"></i> Review on Trustpilot</a>
           </div>
         `;
+        triggerTrustpilotWebsiteInvitation({
+          recipientEmail: email,
+          referenceId: data.licenseKey || `REF-${brokerId}-${accountNumber}`,
+          productName: selectedEa ? selectedEa.name : productId,
+          tags: ['referral', brokerId]
+        });
       }
     } else if (data.status === 'DENIED') {
       statusEl.className = 'broker-claim-status is-error';
@@ -1133,11 +1184,6 @@ function initEaDetailPage() {
   }
 
   loadMyfxbookLivePerformance(ea);
-
-  const tpLink = document.getElementById('trustpilot-review-link');
-  const modalTpLink = document.getElementById('modal-trustpilot-btn');
-  if (tpLink) tpLink.href = TRUSTPILOT_REVIEW_URL;
-  if (modalTpLink) modalTpLink.href = TRUSTPILOT_REVIEW_URL;
 
   const charContainer = document.getElementById('characteristics-container');
   if (charContainer) {
@@ -1628,6 +1674,9 @@ function finalizeSuccessfulOrder(data) {
   isCreatingCryptoInvoice = false;
   isVerifyingPayPalOrder = false;
 
+  const paidEmail = currentCheckoutState.verifiedEmail || currentCheckoutState.buyerEmail;
+  const paidEa = EAPRODUCTS.find(item => item.id === currentCheckoutState.productId);
+
   document.getElementById('loading-spinner').classList.add('hidden');
   document.getElementById('checkout-email-group').classList.add('hidden');
   document.getElementById('payment-method-selector').classList.add('hidden');
@@ -1640,8 +1689,12 @@ function finalizeSuccessfulOrder(data) {
   dlBtn.href = data.downloadUrl || '#';
   dlBtn.setAttribute('download', '');
 
-  const modalTp = document.getElementById('modal-trustpilot-btn');
-  if (modalTp) modalTp.href = TRUSTPILOT_REVIEW_URL;
+  triggerTrustpilotWebsiteInvitation({
+    recipientEmail: paidEmail,
+    referenceId: data.licenseKey,
+    productName: paidEa ? `${paidEa.name} (${currentCheckoutState.tierName})` : currentCheckoutState.productId,
+    tags: ['purchase', currentCheckoutState.productId]
+  });
 
   showPurchasePulse(currentCheckoutState.price);
 }
