@@ -3,45 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tradoquent | Institutional Expert Advisors</title>
+  <title>Tradoquent | Automated MT5 Trading Systems</title>
   <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
   <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://tradoquent.com/#organization",
-        "name": "Tradoquent",
-        "alternateName": ["Tradoquent EAs", "tradoquent.com"],
-        "url": "https://tradoquent.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://tradoquent.com/images/brand.jpg"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://tradoquent.com/#website",
-        "name": "Tradoquent",
-        "alternateName": ["Tradoquent EAs", "tradoquent.com"],
-        "url": "https://tradoquent.com/",
-        "publisher": {
-          "@id": "https://tradoquent.com/#organization"
-        }
-      }
-    ]
-  }
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    (function(w,d,s,r,n){w.TrustpilotObject=n;w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)};
+      a=d.createElement(s);a.async=1;a.src=r;a.type='text/java'+s;f=d.getElementsByTagName(s)[0];
+      f.parentNode.insertBefore(a,f)})(window,document,'script', 'https://invitejs.trustpilot.com/tp.min.js', 'tp');
+    tp('register', 'rdMNgbDzwi9VfRaR');
+  </script>
 </head>
 <body data-page="home">
-  <!-- Navbar -->
+  <!-- Minimalist Sticky Top Bar -->
   <header class="navbar">
     <div class="nav-left">
       <a href="/index.html" class="logo brand-mark" style="text-decoration: none;" aria-label="Tradoquent Home">
@@ -56,7 +34,7 @@
     </div>
   </header>
 
-  <!-- Sidebar Drawer -->
+  <!-- Slide-out Navigation Drawer -->
   <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
     <div class="sidebar-header">
       <h3>Tradoquent</h3>
@@ -77,222 +55,126 @@
   </aside>
   <div id="backdrop" class="backdrop"></div>
 
-  <!-- Live Purchase Pulse Toast -->
+  <!-- Purchase Pulse Toast Notification -->
   <div id="purchase-pulse-toast" class="purchase-pulse-toast" aria-live="polite">
     <span class="pulse-dot"></span>
     <span id="purchase-pulse-text">A purchase of $199.00 has been made</span>
   </div>
 
-  <!-- Main Container -->
+  <!-- Main Content Container -->
   <main class="main-container">
     <section id="home-section" class="content-section section-home active">
-      <div class="home-fullpage-stack">
+      <div class="hero">
+        <span class="editorial-kicker">MT5 Quantitative Systems</span>
+        <h1>Tradoquent</h1>
+        <p class="subtitle">
+          Precision automated trading systems built for MetaTrader 5. Engineered with disciplined risk controls, live verified execution, and transparent broker partnerships.
+        </p>
 
-        <!-- 1. Intro + Floating EA Preview -->
-        <div class="home-stage-band band-shade-overview" data-stage>
-          <div class="home-stage-inner home-hero-column">
-            <div class="home-hero-copy">
-              <h1>Automated trading systems, built with discipline.</h1>
-              <p class="subtitle">
-                Tradoquent builds MetaTrader 5 Expert Advisors, risk-aware execution tools, referral-backed EA access, and streamlined strategy workflows for traders who value structure over hype.
-              </p>
-              <div class="home-block-actions">
-                <a href="/products.html" class="btn buy home-toggle-btn">
-                  Explore Expert Advisors <i class="fa-solid fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
+        <div class="hero-actions">
+          <a href="/products.html" class="cta-primary" style="text-decoration: none;">
+            <i class="fa-solid fa-rocket"></i> Explore Expert Advisors
+          </a>
+        </div>
 
-            <div class="home-hero-spotlight-below" aria-label="Featured Expert Advisor preview">
-              <div id="home-ea-spotlight" class="floating-ea-showcase" aria-live="polite"></div>
-            </div>
+        <div class="hero-trustpilot-strip">
+          <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="trustpilot-direct-pill" aria-label="View Tradoquent reviews on Trustpilot">
+            <span class="tp-star-badge"><i class="fa-solid fa-star"></i></span>
+            <span class="tp-label-text">Reviewed on <strong>Trustpilot</strong></span>
+            <i class="fa-solid fa-arrow-up-right-from-square tp-ext-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Showcase Card 1: Expert Advisors -->
+      <div class="home-showcase-card home-card-eas">
+        <div class="home-card-top">
+          <span class="home-card-eyebrow"><i class="fa-solid fa-microchip"></i> Algorithmic Fleet</span>
+          <h2>Expert Advisors</h2>
+          <p class="home-card-lead">
+            Automated trading engines built for strict drawdown control, spread awareness, and live broker execution on MetaTrader 5.
+          </p>
+        </div>
+
+        <div id="home-ea-spotlight" class="floating-ea-spotlight" aria-live="polite"></div>
+
+        <div class="home-ea-liveness-wrap">
+          <div class="home-ea-liveness-header">
+            <span class="liveness-pulse-indicator"><span class="live-dot"></span> Fleet Preview</span>
+            <span class="liveness-hint">Click Glisten Bars to view live specs &amp; verified results</span>
+          </div>
+          <div class="ea-icon-marquee" aria-label="Expert Advisors icon preview">
+            <div id="ea-icon-stream" class="ea-icon-stream"></div>
           </div>
         </div>
 
-        <!-- 2. Expert Advisors Dark Card + Live Fleet Strip -->
-        <div class="home-stage-band band-shade-ea" data-stage>
-          <div class="home-stage-inner">
-            <div class="ea-floating-dark-card">
-              <h2 class="mt5-dark-orange-title">MetaTrader 5 systems</h2>
-              <p class="ea-floating-sub">
-                Discover Expert Advisors engineered with different qualities, strategy styles, execution speeds, and price tiers—from accessible monthly plans to lifetime licenses across XAUUSD, major currency pairs, and multi-pair setups. Each system is built with defined rules and risk controls so you can choose what fits your account size and trading pace.
-              </p>
-              <div class="ea-floating-actions">
-                <a href="/products.html" class="btn buy ea-floating-primary-btn">
-                  <i class="fa-solid fa-robot"></i> Explore Expert Advisors
-                </a>
-              </div>
-            </div>
+        <div class="home-card-footer">
+          <a href="/products.html" class="cta-primary" style="text-decoration: none;">
+            <i class="fa-solid fa-grid-2"></i> View All Expert Advisors
+          </a>
+        </div>
+      </div>
 
-            <div class="ea-liveness-strip strip-only" aria-label="EA Fleet Strip">
-              <div class="ea-liveness-viewport">
-                <div id="ea-icon-stream" class="ea-icon-stream"></div>
-              </div>
-            </div>
-          </div>
+      <!-- Showcase Card 2: Referrals Plan -->
+      <div class="home-showcase-card home-card-referrals">
+        <div class="home-card-top">
+          <span class="home-card-eyebrow"><i class="fa-solid fa-handshake"></i> IB Partner Access</span>
+          <h2>Referrals Plan</h2>
+          <p class="home-card-lead">
+            Open a broker account through our official partner link or code to unlock lifetime EA access tied to your trading account number—including future updates.
+          </p>
         </div>
 
-        <!-- 3. Referrals Plan Section -->
-        <div class="home-stage-band band-shade-referrals" data-stage>
-          <div class="home-stage-inner">
-            <h2>Free Referral EA Access</h2>
-            <p class="home-block-copy">
-              Open a trading account through our partner referral links or codes and claim an eligible Expert Advisor for a single trading account number with lifetime updates included once verified.
-            </p>
-
-            <div id="broker-stationary-grid" class="broker-stationary-grid" aria-label="Partner brokers"></div>
-
-            <div class="home-block-actions">
-              <a href="/referrals.html" class="btn buy home-toggle-btn">
-                Explore Referrals Plan <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
+        <div class="home-broker-stationary-wrap">
+          <div class="home-ea-liveness-header">
+            <span class="liveness-pulse-indicator"><span class="live-dot"></span> Partner Brokers</span>
+            <span class="liveness-hint">Automatic &amp; 24h manual approval tracks</span>
           </div>
+          <div id="broker-stationary-grid" class="broker-stationary-grid" aria-label="Supported referral brokers"></div>
         </div>
 
-        <!-- 4. Copy Trading Section -->
-        <div class="home-stage-band band-shade-copy" data-stage>
-          <div class="home-stage-inner">
-            <h2>Mirror Strategies Automatically</h2>
-            <p class="home-block-copy">
-              Follow our strategies on supported brokers without managing your own VPS or manual chart settings as copy trading options roll out per broker.
-            </p>
-            <div class="home-block-actions">
-              <a href="/copy-trading.html" class="btn buy home-toggle-btn">
-                Explore Copy Trading <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
+        <div class="home-card-footer">
+          <a href="/referrals.html" class="cta-primary" style="text-decoration: none;">
+            <i class="fa-solid fa-arrow-right"></i> Go to Referrals Plan
+          </a>
+        </div>
+      </div>
+
+      <!-- Showcase Card 3: Copy Trading -->
+      <div class="home-showcase-card home-card-copy">
+        <div class="home-card-top">
+          <span class="home-card-eyebrow"><i class="fa-solid fa-copy"></i> Hands-Free Execution</span>
+          <h2>Copy Trading</h2>
+          <p class="home-card-lead">
+            Mirror trades automatically from our master accounts onto your supported broker account without managing VPS setups or manual chart parameters.
+          </p>
         </div>
 
-        <!-- 5. Knowledge Hub Section -->
-        <div class="home-stage-band band-shade-knowledge" data-stage>
-          <div class="home-stage-inner">
-            <h2>Guides &amp; Setups</h2>
-            <p class="home-block-copy">
-              Access installation walkthroughs, risk parameters, and trading notes in our Knowledge Hub as new guides roll out.
-            </p>
-
-            <div class="home-kh-floating-row" aria-label="Knowledge Hub previews">
-              <div class="home-kh-float-card is-static">
-                <h4>Requirements before automating trading</h4>
-                <p>Broker execution, margin sizing, VPS uptime, Algo Trading, and WebRequest setup.</p>
-              </div>
-
-              <div class="home-kh-float-card is-static">
-                <h4>How to upload an EA in MetaTrader 5</h4>
-                <p>Drop compiled <code>.ex5</code> files into <code>MQL5/Experts</code>, refresh Navigator, and attach to chart.</p>
-              </div>
-
-              <div class="home-kh-float-card is-static">
-                <h4>How to backtest in MetaTrader 5</h4>
-                <p>Run Strategy Tester simulations and inspect drawdown, profit factor, and equity curves.</p>
-              </div>
-            </div>
-
-            <div class="home-block-actions">
-              <a href="/knowledge-hub.html" class="btn buy home-toggle-btn">
-                Explore Knowledge Hub <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
+        <div class="home-copy-highlights">
+          <div class="copy-highlight-pill"><i class="fa-solid fa-bolt"></i> Real-time trade mirroring</div>
+          <div class="copy-highlight-pill"><i class="fa-solid fa-server"></i> Zero VPS required</div>
+          <div class="copy-highlight-pill"><i class="fa-solid fa-building-columns"></i> HFM &amp; Tickmill support</div>
         </div>
 
-        <!-- 6. Trustpilot Section on Home Page -->
-        <div class="home-stage-band band-shade-trustpilot" data-stage>
-          <div class="home-stage-inner home-trustpilot-inner">
-            <div class="home-trustpilot-top">
-              <div>
-                <span class="home-tp-badge"><i class="fa-solid fa-star"></i> Trustpilot Verified Reviews</span>
-                <h2>Share Your Experience on Trustpilot</h2>
-                <p class="home-block-copy">
-                  Trustpilot Community &amp; Suggestions
-                  Trusted by Traders on Trustpilot
-                  Suggested ways to evaluate our MetaTrader 5 Expert Advisors, referral onboarding, news &amp; spread protection, and execution discipline—plus space to share your own feedback after demo testing, referral claims, or live use.
-                </p>
-              </div>
-              <div class="home-tp-summary-card">
-                <div class="home-tp-stars-row" aria-label="5 out of 5 stars">
-                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
-                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
-                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
-                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
-                  <span class="tp-star-box"><i class="fa-solid fa-star"></i></span>
-                </div>
-                <div class="home-tp-score"><strong>Trustpilot</strong> &middot; Official Profile</div>
-                <p class="home-tp-note">Share suggestions or leave a review directly on our claimed Trustpilot profile.</p>
-                <a href="https://www.trustpilot.com/review/tradoquent.com" target="_blank" rel="noopener noreferrer" class="btn trustpilot-btn home-tp-cta">
-                  <i class="fa-solid fa-star"></i> Review Us on Trustpilot
-                </a>
-              </div>
-            </div>
-
-            <div class="home-tp-cards-grid">
-              <article class="home-tp-review-card">
-                <div class="tp-card-header">
-                  <div class="tp-mini-stars">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                  </div>
-                </div>
-                <h4>Test demo settings around major gold news</h4>
-                <p>We suggest running your demo chart with Algo Trading and WebRequest enabled first so you can observe how spread and news filters behave before live deployment.</p>
-                <div class="tp-card-footer">
-                  <span>Recommended Practice</span>
-                  <span>MT5 Demo First</span>
-                </div>
-              </article>
-
-              <article class="home-tp-review-card">
-                <div class="tp-card-header">
-                  <div class="tp-mini-stars">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                  </div>
-                </div>
-                <h4>Match your account number &amp; verified email</h4>
-                <p>We suggest keeping the same email and trading account number handy when checking referral status so your single-account claim stays easy to track.</p>
-                <div class="tp-card-footer">
-                  <span>Recommended Practice</span>
-                  <span>1 Account Lock</span>
-                </div>
-              </article>
-
-              <article class="home-tp-review-card">
-                <div class="tp-card-header">
-                  <div class="tp-mini-stars">
-                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                  </div>
-                </div>
-                <h4>Walk through the setup guides before going live</h4>
-                <p>We suggest reviewing the Data Folder placement, Strategy Tester validation, and spread notes in the Knowledge Hub to avoid routine setup mistakes.</p>
-                <div class="tp-card-footer">
-                  <span>Recommended Practice</span>
-                  <span>Knowledge Hub</span>
-                </div>
-              </article>
-            </div>
-          </div>
+        <div class="home-card-footer">
+          <a href="/copy-trading.html" class="cta-primary" style="text-decoration: none;">
+            <i class="fa-solid fa-arrow-right"></i> View Copy Trading
+          </a>
         </div>
-
       </div>
     </section>
   </main>
 
-  <!-- Official Footer -->
+  <!-- Professional Persistent Footer -->
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-col footer-brand-col">
         <div class="footer-logo">Tradoquent</div>
         <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
         <div class="footer-social-row" aria-label="Official community and results links">
-          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel">
-            <i class="fa-brands fa-telegram"></i>
-          </a>
-          <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord">
-            <i class="fa-brands fa-discord"></i>
-          </a>
-          <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel">
-            <i class="fa-brands fa-whatsapp"></i>
-          </a>
+          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://discord.gg/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="https://whatsapp.com/channel/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
           <a href="https://www.myfxbook.com/portfolio/glisten-bars-cents/12356141" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-myfxbook" title="Myfxbook" aria-label="Myfxbook">
             <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="4"></rect>
