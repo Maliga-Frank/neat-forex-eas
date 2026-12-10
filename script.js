@@ -90,7 +90,7 @@ const EAPRODUCTS = [
     price6Months: '360.00',
     price1Year: '680.00',
     priceOnce: '1200.00',
-    shortDesc: 'A market-structure breakout EA designed for XAUUSD that places pending orders beyond confirmed swing highs and lows with strict drawdown control.',
+    shortDesc: 'A breakout EA designed for Gold that places pending orders beyond confirmed swing points with strict drawdown control.',
     desc: 'Glisten Bars reads the XAUUSD chart for confirmed swing highs and lows that are still intact in multiple timeframes, then places buy-stop and sell-stop orders just beyond them, so a trade opens only if price actually breaks the level. Every order carries its own stop loss and take profit, and unfilled orders expire on their own. ',
     img: '/images/glisten-bars.jpg',
     myfxbookAccountId: '12356141',
