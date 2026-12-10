@@ -1022,31 +1022,69 @@ function resetFilters() {
   renderProducts(EAPRODUCTS);
 }
 
-function renderMyfxbookGrowthChart(points) {
+function formatBalanceUsd(val) {
+  const num = Number(val || 0);
+  const absFormatted = Math.abs(num).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return num < 0 ? `-$${absFormatted}` : `$${absFormatted}`;
+}
+
+function renderMyfxbookGrowthChart(points, meta = {}) {
   const chartWrap = document.getElementById('myfxbook-chart-wrap');
   if (!chartWrap) return;
 
   if (!Array.isArray(points) || points.length === 0) {
-    chartWrap.innerHTML = `<div class="myfxbook-chart-loading">No daily growth points available yet on Myfxbook.</div>`;
+    chartWrap.innerHTML = `<div class="myfxbook-chart-loading">No balance points available yet on Myfxbook.</div>`;
     return;
   }
 
-  const normalized = points.length === 1
-    ? [{ date: points[0].date, growth: 0 }, points[0]]
-    : points;
+  const rawStart =
+    meta.initialBalance ??
+    meta.startingBalance ??
+    meta.balanceStart ??
+    points[0]?.initialBalance ??
+    points[0]?.startingBalance ??
+    points[0]?.balance ??
+    0;
+
+  let currentBalance = Number(rawStart) || 0;
+
+  const balanceSeries = points.map((pt, idx) => {
+    if (typeof pt.balance === 'number') {
+      currentBalance = Number(pt.balance);
+    } else {
+      const pnl = Number(pt.profit ?? pt.dailyProfit ?? pt.change ?? pt.growth ?? 0);
+      currentBalance += pnl;
+    }
+
+    return {
+      date: pt.date || `Day ${idx + 1}`,
+      balance: Number(currentBalance.toFixed(2))
+    };
+  });
+
+  const normalized = balanceSeries.length === 1
+    ? [
+        { date: balanceSeries[0].date, balance: Number(rawStart) || 0 },
+        balanceSeries[0]
+      ]
+    : balanceSeries;
 
   const width = 460;
   const height = 152;
-  const padLeft = 36;
+  const padLeft = 58;
   const padRight = 10;
   const padTop = 12;
   const padBottom = 22;
 
-  const values = normalized.map((p) => Number(p.growth || 0));
-  let minVal = Math.min(...values, 0);
-  let maxVal = Math.max(...values, 1);
+  const values = normalized.map((p) => p.balance);
+  let minVal = Math.min(...values);
+  let maxVal = Math.max(...values);
   if (maxVal === minVal) {
-    maxVal = minVal + 1;
+    minVal = minVal - 10;
+    maxVal = maxVal + 10;
   }
 
   const plotW = width - padLeft - padRight;
@@ -1054,9 +1092,14 @@ function renderMyfxbookGrowthChart(points) {
 
   const coords = normalized.map((pt, idx) => {
     const x = padLeft + (idx / Math.max(1, normalized.length - 1)) * plotW;
-    const ratio = (Number(pt.growth || 0) - minVal) / (maxVal - minVal);
+    const ratio = (pt.balance - minVal) / (maxVal - minVal);
     const y = padTop + plotH - ratio * plotH;
-    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), date: pt.date, growth: Number(pt.growth || 0) };
+    return {
+      x: Number(x.toFixed(1)),
+      y: Number(y.toFixed(1)),
+      date: pt.date,
+      balance: pt.balance
+    };
   });
 
   const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
@@ -1064,10 +1107,10 @@ function renderMyfxbookGrowthChart(points) {
   const lastPt = coords[coords.length - 1];
   const firstDate = normalized[0].date;
   const lastDate = normalized[normalized.length - 1].date;
-  const midVal = ((maxVal + minVal) / 2).toFixed(1);
+  const midVal = (maxVal + minVal) / 2;
 
   chartWrap.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" class="myfxbook-svg-chart" role="img" aria-label="Myfxbook Growth Chart">
+    <svg viewBox="0 0 ${width} ${height}" class="myfxbook-svg-chart" role="img" aria-label="Myfxbook Balance Curve">
       <defs>
         <linearGradient id="mfxGrowthFill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
@@ -1078,9 +1121,9 @@ function renderMyfxbookGrowthChart(points) {
       <line x1="${padLeft}" y1="${padTop + plotH / 2}" x2="${width - padRight}" y2="${padTop + plotH / 2}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3" />
       <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="rgba(148,163,184,0.28)" />
 
-      <text x="2" y="${padTop + 4}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${maxVal.toFixed(1)}$</text>
-      <text x="2" y="${padTop + plotH / 2 + 3}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${midVal}$</text>
-      <text x="2" y="${padTop + plotH}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${minVal.toFixed(1)}$</text>
+      <text x="2" y="${padTop + 4}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${formatBalanceUsd(maxVal)}</text>
+      <text x="2" y="${padTop + plotH / 2 + 3}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${formatBalanceUsd(midVal)}</text>
+      <text x="2" y="${padTop + plotH}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${formatBalanceUsd(minVal)}</text>
 
       <path d="${areaPath}" fill="url(#mfxGrowthFill)" />
       <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -1131,7 +1174,7 @@ async function loadMyfxbookLivePerformance(ea) {
       if (updatedEl) {
         updatedEl.innerText = data.lastUpdateDate ? `Updated ${data.lastUpdateDate}` : 'Live Myfxbook feed';
       }
-      renderMyfxbookGrowthChart(data.chartPoints || []);
+      renderMyfxbookGrowthChart(data.chartPoints || [], data);
     } else {
       if (livePill) livePill.innerText = 'MYFXBOOK';
       if (updatedEl) updatedEl.innerText = 'View full statement below';
@@ -1729,3 +1772,4 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutEmailEl.addEventListener('input', onCheckoutEmailInput);
   }
 });
+```[cite: 4]
