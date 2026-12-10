@@ -1078,9 +1078,9 @@ function renderMyfxbookGrowthChart(points) {
       <line x1="${padLeft}" y1="${padTop + plotH / 2}" x2="${width - padRight}" y2="${padTop + plotH / 2}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3" />
       <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="rgba(148,163,184,0.28)" />
 
-      <text x="2" y="${padTop + 4}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${maxVal.toFixed(1)}%</text>
-      <text x="2" y="${padTop + plotH / 2 + 3}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${midVal}%</text>
-      <text x="2" y="${padTop + plotH}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${minVal.toFixed(1)}%</text>
+      <text x="2" y="${padTop + 4}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${maxVal.toFixed(1)}$</text>
+      <text x="2" y="${padTop + plotH / 2 + 3}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${midVal}$</text>
+      <text x="2" y="${padTop + plotH}" fill="#bae6fd" font-size="9" font-family="IBM Plex Mono, monospace">${minVal.toFixed(1)}$</text>
 
       <path d="${areaPath}" fill="url(#mfxGrowthFill)" />
       <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
