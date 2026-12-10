@@ -104,8 +104,8 @@ const EAPRODUCTS = [
       { text: 'Built in timeframes therefore works the same when placed on any timeframe.', type: 'dos' },
       { text: 'Built-in automated news filter pauses trading before high-impact FOMC releases.', type: 'dos' },
       { text: 'Works for any broker, best for ECN broker with raw spreads.', type: 'dos' },
-      { text: 'Recommended Minimum balance is 600$.', type: 'dos' }
-      { text: 'Backtest based on real ticks before using real account.', type: 'dos' }
+      { text: 'Recommended Minimum balance is 600$.', type: 'dos' },
+      { text: 'Backtest based on real ticks before using real account.', type: 'dos' },
       { text: 'Do not use inputs that are not favourable with your balance.', type: 'dont' },
       { text: 'Do not manually override automated stop-loss thresholds during trades.', type: 'dont' }
     ]
