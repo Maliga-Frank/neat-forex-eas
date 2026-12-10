@@ -1036,7 +1036,7 @@ function renderMyfxbookGrowthChart(points, meta = {}) {
   if (!chartWrap) return;
 
   if (!Array.isArray(points) || points.length === 0) {
-    chartWrap.innerHTML = `<div class="myfxbook-chart-loading">No balance points available yet on Myfxbook.</div>`;
+    chartWrap.innerHTML = `<div class="myfxbook-chart-loading">No daily balance points available yet on Myfxbook.</div>`;
     return;
   }
 
@@ -1066,10 +1066,7 @@ function renderMyfxbookGrowthChart(points, meta = {}) {
   });
 
   const normalized = balanceSeries.length === 1
-    ? [
-        { date: balanceSeries[0].date, balance: Number(rawStart) || 0 },
-        balanceSeries[0]
-      ]
+    ? [{ date: balanceSeries[0].date, balance: Number(rawStart) || 0 }, balanceSeries[0]]
     : balanceSeries;
 
   const width = 460;
@@ -1772,4 +1769,3 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutEmailEl.addEventListener('input', onCheckoutEmailInput);
   }
 });
-```[cite: 4]
