@@ -82,7 +82,7 @@ const EAPRODUCTS = [
     name: 'Glisten Bars',
     badge: 'Live · Best Seller',
     pair: 'XAUUSD',
-    strategyType: 'Scalper',
+    strategyType: 'Breakout',
     returnTimeframe: 'Daily',
     numericPrice: 1200,
     priceMonthly: '80.00',
@@ -90,8 +90,8 @@ const EAPRODUCTS = [
     price6Months: '360.00',
     price1Year: '680.00',
     priceOnce: '1200.00',
-    shortDesc: 'Momentum scalper for XAUUSD with smart trailing stops and news protection.',
-    desc: 'High-frequency momentum scalper engineered specifically for XAUUSD (Gold). Low drawdown, smart trailing stop, and automated news filter to dodge high volatility spikes.',
+    shortDesc: 'A market-structure breakout EA designed for XAUUSD that places pending orders beyond confirmed swing highs and lows with strict drawdown control.',
+    desc: 'Glisten Bars reads the XAUUSD chart for confirmed swing highs and lows that are still intact in multiple timeframes, then places buy-stop and sell-stop orders just beyond them, so a trade opens only if price actually breaks the level. Every order carries its own stop loss and take profit, and unfilled orders expire on their own. ',
     img: '/images/glisten-bars.jpg',
     myfxbookAccountId: '12356141',
     myfxbookUrl: 'https://www.myfxbook.com/portfolio/glisten-bars-cents/12356141',
@@ -100,10 +100,13 @@ const EAPRODUCTS = [
     monthly: '--',
     dd: '--',
     characteristics: [
-      { text: 'Optimized strictly for XAUUSD (Gold) on M1 and M5 timeframes.', type: 'dos' },
+      { text: 'Optimized strictly for XAUUSD (Gold).', type: 'dos' },
+      { text: 'Built in timeframes therefore works the same when placed on any timeframe.', type: 'dos' },
       { text: 'Built-in automated news filter pauses trading before high-impact FOMC releases.', type: 'dos' },
-      { text: 'Requires ECN broker with raw spreads under 20 points.', type: 'dos' },
-      { text: 'Do not run on high-spread retail market maker accounts during rollovers.', type: 'dont' },
+      { text: 'Works for any broker, best for ECN broker with raw spreads.', type: 'dos' },
+      { text: 'Recommended Minimum balance is 600$.', type: 'dos' }
+      { text: 'Backtest based on real ticks before using real account.', type: 'dos' }
+      { text: 'Do not use inputs that are not favourable with your balance.', type: 'dont' },
       { text: 'Do not manually override automated stop-loss thresholds during trades.', type: 'dont' }
     ]
   },
