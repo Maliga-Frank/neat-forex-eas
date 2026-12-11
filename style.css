@@ -1393,6 +1393,11 @@ pre,
   background: var(--brand-primary-tint);
 }
 
+.ea-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .ea-card-desc {
   position: relative;
   color: var(--ink-soft);
@@ -1400,7 +1405,7 @@ pre,
   line-height: 1.55;
   height: calc(0.88rem * 1.55 * 3);
   overflow: hidden;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .ea-card-desc::after {
@@ -1417,16 +1422,15 @@ pre,
 .ea-card.coming-soon-card .ea-card-desc::after {
   background: linear-gradient(to bottom, rgba(250, 248, 242, 0), var(--surface-paper));
 }
-```
 
 .ea-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border-line);
   margin-top: auto;
-  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .ea-card-price {
