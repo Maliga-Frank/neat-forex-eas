@@ -1394,11 +1394,30 @@ pre,
 }
 
 .ea-card-desc {
+  position: relative;
   color: var(--ink-soft);
   font-size: 0.88rem;
+  line-height: 1.55;
+  height: calc(0.88rem * 1.55 * 3);
+  overflow: hidden;
   margin-bottom: 1.25rem;
-  flex-grow: 1;
 }
+
+.ea-card-desc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.45em;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--surface-card));
+  pointer-events: none;
+}
+
+.ea-card.coming-soon-card .ea-card-desc::after {
+  background: linear-gradient(to bottom, rgba(250, 248, 242, 0), var(--surface-paper));
+}
+```
 
 .ea-card-footer {
   display: flex;
