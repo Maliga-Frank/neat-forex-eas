@@ -77,7 +77,7 @@ function triggerTrustpilotWebsiteInvitation({ recipientEmail, referenceId, produ
 
 const EAPRODUCTS = [
   {
-    id: 'gold-buzz-pro',
+    id: 'glisten-bars',
     live: true,
     name: 'Glisten Bars',
     badge: 'Live · Best Seller',
@@ -1192,7 +1192,7 @@ function initEaDetailPage() {
   if (document.body.dataset.page !== 'ea-detail') return;
 
   const params = new URLSearchParams(window.location.search);
-  const requestedId = (params.get('id') || 'gold-buzz-pro').trim();
+  const requestedId = (params.get('id') || 'glisten-bars').trim();
   const ea = EAPRODUCTS.find(item => item.id === requestedId && item.live) || EAPRODUCTS.find(item => item.live);
 
   if (!ea) {
