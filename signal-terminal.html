@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Terminal | Tradoquent</title>
+  <meta name="description" content="Tradoquent Signal Terminal: live TradingView charts with Tradoquent indicator signals, entry, stop loss, take profit, lot size and full signal history.">
+  <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/terminal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="signal-terminal">
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/index.html" class="logo brand-mark" style="text-decoration: none;" aria-label="Tradoquent Home">
+        <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
+        <span class="brand-wordmark">Tradoquent</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-header">
+      <h3>Tradoquent</h3>
+      <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
+    </div>
+    <ul class="sidebar-links">
+      <li><a href="/index.html" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/products.html" class="sidebar-link" data-page-link="products"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
+      <li><a href="/signal-terminal.html" class="sidebar-link active" data-page-link="signal-terminal"><i class="fa-solid fa-chart-line"></i> Signal Terminal</a></li>
+      <li><a href="/referrals.html" class="sidebar-link" data-page-link="referrals"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
+      <li><a href="/copy-trading.html" class="sidebar-link" data-page-link="copy-trading"><i class="fa-solid fa-copy"></i> Copy Trading</a></li>
+      <li><a href="/knowledge-hub.html" class="sidebar-link" data-page-link="knowledge-hub"><i class="fa-solid fa-book-open"></i> Knowledge Hub</a></li>
+      <li><a href="/contact.html" class="sidebar-link" data-page-link="contact"><i class="fa-solid fa-headset"></i> Support &amp; Socials</a></li>
+    </ul>
+    <div class="sidebar-support-note">
+      <i class="fa-solid fa-envelope"></i>
+      <a href="mailto:support@tradoquent.com">support@tradoquent.com</a>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <main class="main-container">
+    <section id="signal-terminal-section" class="content-section tq-terminal-section active">
+      <div class="tq-wrap">
+        <a href="/index.html" class="back-btn light-back-btn" style="text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+        <div class="hero">
+          <span class="editorial-kicker">Live Terminal</span>
+          <h1>Signal Terminal</h1>
+          <p class="subtitle">A full TradingView chart with every pair, broker feed, indicator and drawing tool &mdash; plus Tradoquent indicator signals with entry, stop loss, take profit, lot size and a complete win/loss history. No login required.</p>
+        </div>
+
+        <div id="tq-terminal-root" class="tq-terminal" data-tq-theme="dark">
+          <div class="tq-toolbar">
+            <div class="tq-field"><label>Chart</label><div class="tq-seg"><button type="button" id="tq-mode-tv">TradingView</button><button type="button" id="tq-mode-pro">Tradoquent</button></div></div>
+            <div class="tq-field" id="tq-feed-field"><label for="tq-feed">Broker feed</label><select id="tq-feed"></select></div>
+            <div class="tq-field"><label for="tq-symbol">Pair</label><select id="tq-symbol"></select></div>
+            <div class="tq-field"><label for="tq-tf">Timeframe</label><select id="tq-tf"></select></div>
+            <div class="tq-toolbar-spacer"></div>
+            <button type="button" id="tq-theme-btn" class="tq-icon-btn"><i class="fa-solid fa-circle-half-stroke"></i> <span id="tq-theme-label">Light mode</span></button>
+            <button type="button" id="tq-full-btn" class="tq-icon-btn"><i class="fa-solid fa-expand"></i> Fullscreen</button>
+          </div>
+          <div id="tq-mode-note" class="tq-mode-note"></div>
+          <div id="tq-chart-wrap" class="tq-chart-wrap"><div id="tq-chart"></div></div>
+          <div class="tq-credit">Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>. <span id="tq-credit-text"></span></div>
+        </div>
+
+        <div class="tq-grid">
+          <div>
+            <div class="tq-panel">
+              <h3>Tradoquent Indicators</h3>
+              <p class="tq-panel-sub">Choose which indicators you want signals from.</p>
+              <div class="tq-ind-actions">
+                <button type="button" id="tq-ind-all" class="tq-link-btn">Select all</button>
+                <button type="button" id="tq-ind-none" class="tq-link-btn">Clear</button>
+              </div>
+              <div id="tq-ind-list" class="tq-ind-list"></div>
+            </div>
+            <div class="tq-panel">
+              <h3>Lot Size Helper</h3>
+              <p class="tq-panel-sub">Lot sizes on every signal update from your balance and risk.</p>
+              <div class="tq-risk-row">
+                <div class="tq-field"><label for="tq-balance">Balance (USD)</label><input id="tq-balance" type="number" min="1" step="any" value="1000"></div>
+                <div class="tq-field"><label for="tq-risk">Risk per trade (%)</label><input id="tq-risk" type="number" min="0.1" max="100" step="0.1" value="1"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tq-panel">
+            <h3>Signals &amp; History</h3>
+            <p class="tq-panel-sub">Every signal is also posted to our Telegram channel the moment it fires.</p>
+            <div id="tq-demo-banner" class="tq-banner" style="display:none">Showing demo data &mdash; the signals backend is not connected yet.</div>
+            <div class="tq-stats">
+              <div class="tq-stat"><b id="st-total">0</b><span>Signals</span></div>
+              <div class="tq-stat win"><b id="st-win">0</b><span>Wins</span></div>
+              <div class="tq-stat loss"><b id="st-loss">0</b><span>Losses</span></div>
+              <div class="tq-stat"><b id="st-be">0</b><span>Break even</span></div>
+              <div class="tq-stat"><b id="st-rate">&mdash;</b><span>Win rate</span></div>
+            </div>
+            <div id="tq-filters" class="tq-filters">
+              <button type="button" class="tq-pill is-on" data-f="ALL">All</button>
+              <button type="button" class="tq-pill" data-f="OPEN">Open</button>
+              <button type="button" class="tq-pill" data-f="WIN">Win</button>
+              <button type="button" class="tq-pill" data-f="LOSS">Loss</button>
+              <button type="button" class="tq-pill" data-f="BE">Break even</button>
+            </div>
+            <div id="tq-signals" class="tq-signals"></div>
+          </div>
+        </div>
+
+        <div class="tq-cta">
+          <p>Get every signal instantly on Telegram, the same moment it appears here.</p>
+          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="btn buy"><i class="fa-brands fa-telegram"></i> Join our Telegram channel</a>
+        </div>
+        <p class="tq-disclaimer">Signals are educational market analysis, not financial advice. Trading leveraged instruments carries substantial risk of loss; past results do not guarantee future results. Lot sizes are estimates &mdash; contract sizes and pip values differ between brokers.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-logo">Tradoquent</div>
+        <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
+        <div class="footer-social-row" aria-label="Official community and results links">
+          <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://discord.gg/6TP52hG5P" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="https://whatsapp.com/channel/0029Vb9ZwykFy725NTBz0K2E" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-whatsapp" title="WhatsApp Channel" aria-label="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.myfxbook.com/members/Tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-myfxbook" title="Myfxbook" aria-label="Myfxbook">
+            <svg class="fxbook-modern-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <path d="M8 16v-4"></path>
+              <path d="M12 16V8"></path>
+              <path d="M16 16v-2"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="/index.html" data-page-link="home">Home</a></li>
+          <li><a href="/products.html" data-page-link="products">Expert Advisors</a></li>
+          <li><a href="/signal-terminal.html" data-page-link="signal-terminal">Signal Terminal</a></li>
+          <li><a href="/referrals.html" data-page-link="referrals">Referrals Plan</a></li>
+          <li><a href="/copy-trading.html" data-page-link="copy-trading">Copy Trading</a></li>
+          <li><a href="/knowledge-hub.html" data-page-link="knowledge-hub">Knowledge Hub</a></li>
+          <li><a href="/contact.html" data-page-link="contact">Support &amp; Socials</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Expert Advisors</h4>
+        <ul id="footer-ea-list" class="footer-links"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company &amp; Policies</h4>
+        <ul class="footer-links">
+          <li><a href="/about.html" data-page-link="about">About</a></li>
+          <li><a href="/terms.html" data-page-link="terms">Terms of Service</a></li>
+          <li><a href="/privacy.html" data-page-link="privacy">Privacy Policy</a></li>
+          <li><a href="/refund.html" data-page-link="refund">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tradoquent (tradoquent.com). All rights reserved. High Risk Trading Disclaimer applies.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/tq-datafeed.js"></script>
+  <script src="/terminal.js"></script>
+</body>
+</html>
