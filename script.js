@@ -7,6 +7,7 @@ const PAGE_ROUTES = {
   home: '/index.html',
   products: '/products.html',
   'ea-detail': '/ea.html',
+'signal-terminal': '/signal-terminal.html',
   referrals: '/referrals.html',
   'copy-trading': '/copy-trading.html',
   'knowledge-hub': '/knowledge-hub.html',
