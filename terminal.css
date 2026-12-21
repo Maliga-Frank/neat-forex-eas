@@ -120,3 +120,8 @@
 .tq-home-chart iframe,.tq-home-chart .tradingview-widget-container,.tq-home-chart .tradingview-widget-container__widget{width:100%!important;max-width:100%!important}
 .tq-home-features>*,.tq-home-latest>*{min-width:0}
 .home-fullpage-stack{overflow-x:clip}
+
+/* ===== Fix pack 3: home bands edge-to-edge on phones =====
+   style.css gives every .content-section 1rem side padding on screens <= 768px, which also hit the home page
+   (.section-home) and left strips on both sides of every coloured band. This restores zero padding for the home page. */
+.content-section.section-home{padding:0}
