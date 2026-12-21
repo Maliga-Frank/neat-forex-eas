@@ -107,3 +107,16 @@
 .tq-seg button{font:600 .78rem var(--font-body);padding:.5rem .8rem;border:0;background:var(--tq-bg);color:var(--tq-ink);cursor:pointer}
 .tq-seg button.is-on{background:var(--brand-primary);color:#fff}
 .tq-mode-note{display:none;font-size:.78rem;background:#fff7e0;border-bottom:1px solid #f0d98a;color:#6b4e00;padding:.55rem .9rem}
+
+/* ===== Fix pack 2 ===== */
+/* chart area: no rounded clipping around the iframe (helps drawing/hit-testing); corners kept on bars */
+.tq-terminal{overflow:visible}
+.tq-toolbar{border-radius:18px 18px 0 0}
+.tq-credit{border-radius:0 0 18px 18px}
+/* home Signal Terminal band: can never be wider than the phone screen, so every band stays edge to edge */
+.band-shade-terminal{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+.band-shade-terminal .home-stage-inner{min-width:0;width:100%}
+.tq-home-chart,.tq-home-mount{width:100%;max-width:100%;min-width:0}
+.tq-home-chart iframe,.tq-home-chart .tradingview-widget-container,.tq-home-chart .tradingview-widget-container__widget{width:100%!important;max-width:100%!important}
+.tq-home-features>*,.tq-home-latest>*{min-width:0}
+.home-fullpage-stack{overflow-x:clip}

@@ -14,7 +14,7 @@
   var TV_SRC = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
   var LS = 'tq_terminal_v1', LS_PRO = 'tq_pro_state_v1';
 
-  var FEEDS = ['OANDA', 'FXCM', 'FOREXCOM', 'PEPPERSTONE', 'ICMARKETS', 'CAPITALCOM', 'EIGHTCAP', 'VANTAGE', 'SAXO'];
+  var FEEDS = [['OANDA', 'OANDA'], ['FX', 'FXCM'], ['FX_IDC', 'TradingView (FX_IDC)'], ['FOREXCOM', 'FOREX.com'], ['PEPPERSTONE', 'Pepperstone'], ['ICMARKETS', 'IC Markets'], ['CAPITALCOM', 'Capital.com'], ['EIGHTCAP', 'Eightcap'], ['VANTAGE', 'Vantage'], ['SAXO', 'Saxo']];
   var SYMBOLS = ['XAUUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'GBPJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'XAGUSD'];
   var TFS = [['1', '1m'], ['5', '5m'], ['15', '15m'], ['30', '30m'], ['60', '1H'], ['240', '4H'], ['D', '1D']];
   var TF_LABEL = { '1': 'M1', '5': 'M5', '15': 'M15', '30': 'M30', '60': 'H1', '240': 'H4', 'D': 'D1' };
@@ -104,6 +104,7 @@
       selected: st.selected || null, balance: st.balance || 1000, risk: st.risk || 1, filter: 'ALL',
       indicators: [], signals: [], demo: false
     };
+    if (!FEEDS.some(function (f) { return f[0] === state.feed; })) state.feed = 'OANDA'; // old saved feed names (e.g. FXCM) fall back to OANDA
     function persist() { saveState({ mode: state.mode, feed: state.feed, symbol: state.symbol, tf: state.tf, theme: state.theme, selected: state.selected, balance: state.balance, risk: state.risk }); }
 
     function fillSelect(id, items, cur) {
@@ -226,7 +227,7 @@
       $('tq-mode-tv').classList.toggle('is-on', state.mode === 'tv');
       $('tq-mode-pro').classList.toggle('is-on', state.mode === 'pro');
       $('tq-feed-field').style.display = '';
-      $('tq-credit-text').textContent = "Use the chart's own toolbar for indicators, drawing tools and symbol search. Tradoquent signals are listed below the chart; switch to Tradoquent Chart to see them drawn on it.";
+      $('tq-credit-text').textContent = "Use the chart's own toolbar for indicators, drawing tools and symbol search. Tradoquent signals are listed below the chart. If a broker feed shows no data, TradingView does not allow that feed on free website charts - use OANDA or FXCM.";
       mountTv($('tq-chart'), baseCfg(state.feed + ':' + state.symbol, state.tf, state.theme));
     }
     $('tq-mode-tv').addEventListener('click', function () { state.mode = 'tv'; persist(); renderChart(); });
