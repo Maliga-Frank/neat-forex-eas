@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Signal Terminal | Tradoquent</title>
+  <link rel="canonical" href="https://tradoquent.com/signal-terminal.html">
   <meta name="description" content="Tradoquent Signal Terminal: live TradingView charts with Tradoquent indicator signals, entry, stop loss, take profit, lot size and full signal history.">
   <link rel="icon" type="image/jpeg" href="https://tradoquent.com/images/brand.jpg">
   <link rel="apple-touch-icon" href="https://tradoquent.com/images/brand.jpg">
@@ -58,7 +59,7 @@
         <div class="hero">
           <span class="editorial-kicker">Live Terminal</span>
           <h1>Signal Terminal</h1>
-          <p class="subtitle">A full TradingView chart with every pair, broker feed, indicator and drawing tool &mdash; plus Tradoquent indicator signals with entry, stop loss, take profit, lot size and a complete win/loss history. No login required.</p>
+          <p class="subtitle">Draw on the chart and keep your drawings, switch pairs and timeframes, add indicators &mdash; plus Tradoquent indicator signals with entry, stop loss, take profit, lot size and a complete win/loss history. No login required.</p>
         </div>
 
         <div id="tq-terminal-root" class="tq-terminal" data-tq-theme="dark">
@@ -72,7 +73,30 @@
             <button type="button" id="tq-full-btn" class="tq-icon-btn"><i class="fa-solid fa-expand"></i> Fullscreen</button>
           </div>
           <div id="tq-mode-note" class="tq-mode-note"></div>
-          <div id="tq-chart-wrap" class="tq-chart-wrap"><div id="tq-chart"></div></div>
+          <div id="tq-ind-bar" class="tq-ind-bar" style="display:none">
+            <span>Chart indicators</span>
+            <button type="button" data-i="sma">SMA 20</button>
+            <button type="button" data-i="ema50">EMA 50</button>
+            <button type="button" data-i="ema200">EMA 200</button>
+            <button type="button" data-i="bb">Bollinger</button>
+            <button type="button" data-i="rsi">RSI 14</button>
+            <button type="button" data-i="vol">Volume</button>
+          </div>
+          <div id="tq-chart-wrap" class="tq-chart-wrap">
+            <div id="tq-draw-bar" class="tq-draw-bar" style="display:none">
+              <button type="button" data-tool="cursor" class="is-on" title="Select / move (Esc)"><i class="fa-solid fa-arrow-pointer"></i></button>
+              <button type="button" data-tool="trend" title="Trend line"><i class="fa-solid fa-slash"></i></button>
+              <button type="button" data-tool="hline" title="Horizontal line"><i class="fa-solid fa-minus"></i></button>
+              <button type="button" data-tool="rect" title="Rectangle"><i class="fa-regular fa-square"></i></button>
+              <button type="button" data-tool="fib" title="Fib retracement"><i class="fa-solid fa-bars-staggered"></i></button>
+              <button type="button" data-tool="text" title="Text"><i class="fa-solid fa-font"></i></button>
+              <div class="tq-sep"></div>
+              <input type="color" id="tq-color" value="#3b82f6" title="Colour (changes the selected drawing too)">
+              <button type="button" id="tq-del-btn" title="Delete selected drawing (Del)"><i class="fa-solid fa-eraser"></i></button>
+              <button type="button" id="tq-clear-btn" title="Delete ALL drawings on this pair"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            <div id="tq-chart"></div>
+          </div>
           <div class="tq-credit">Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>. <span id="tq-credit-text"></span></div>
         </div>
 
@@ -182,7 +206,8 @@
   </footer>
 
   <script src="/script.js"></script>
-  <script src="/tq-datafeed.js"></script>
+  <script src="/lightweight-charts.standalone.production.js"></script>
+  <script src="/tq-chart.js"></script>
   <script src="/terminal.js"></script>
 </body>
 </html>

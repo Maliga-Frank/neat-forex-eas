@@ -1203,6 +1203,9 @@ function initEaDetailPage() {
 
   currentSelectedId = ea.id;
   document.title = `${ea.name} | Tradoquent`;
+  let canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (!canonicalEl) { canonicalEl = document.createElement('link'); canonicalEl.rel = 'canonical'; document.head.appendChild(canonicalEl); }
+  canonicalEl.href = `https://tradoquent.com/ea.html?id=${encodeURIComponent(ea.id)}`;
 
   const badgeEl = document.getElementById('detail-badge');
   if (badgeEl) {

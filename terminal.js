@@ -1,24 +1,19 @@
-/* Tradoquent Signal Terminal – terminal.js (REPLACES the earlier version). Loaded after script.js. */
+/* Tradoquent Signal Terminal – terminal.js (v3). Loaded after script.js, tq-chart.js and the Lightweight Charts file. */
 (function () {
   'use strict';
 
-  /* ===== EDIT THESE IF NEEDED ===== */
-  var CFG = {
-    LIB_BASE: '/charting_library/',                 // folder that holds the TradingView Charting Library files (can be a full https:// URL)
-    LIB_FILE: 'charting_library.standalone.js',     // exact name of the main .js file inside that folder
-    DEFAULT_MODE: 'tv'                              // 'tv' = free TradingView widget, 'pro' = Tradoquent chart (Charting Library + your drawings)
-  };
-  /* ================================ */
+  /* ===== EDIT THIS IF NEEDED ===== */
+  var CFG = { DEFAULT_MODE: 'tq' };   // 'tq' = Tradoquent chart (drawings saved), 'tv' = TradingView widget
+  /* =============================== */
 
   var API = (typeof API_BASE_URL !== 'undefined' && API_BASE_URL) ? API_BASE_URL : 'https://itbgtofruhenrtt6z2g2up34vq0ibksi.lambda-url.eu-north-1.on.aws';
   var TV_SRC = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-  var LS = 'tq_terminal_v1', LS_PRO = 'tq_pro_state_v1';
+  var LS = 'tq_terminal_v1';
 
   var FEEDS = [['OANDA', 'OANDA'], ['FX', 'FXCM'], ['FX_IDC', 'TradingView (FX_IDC)'], ['FOREXCOM', 'FOREX.com'], ['PEPPERSTONE', 'Pepperstone'], ['ICMARKETS', 'IC Markets'], ['CAPITALCOM', 'Capital.com'], ['EIGHTCAP', 'Eightcap'], ['VANTAGE', 'Vantage'], ['SAXO', 'Saxo']];
   var SYMBOLS = ['XAUUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'GBPJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'XAGUSD'];
   var TFS = [['1', '1m'], ['5', '5m'], ['15', '15m'], ['30', '30m'], ['60', '1H'], ['240', '4H'], ['D', '1D']];
   var TF_LABEL = { '1': 'M1', '5': 'M5', '15': 'M15', '30': 'M30', '60': 'H1', '240': 'H4', 'D': 'D1' };
-  var TF_SEC = { '1': 60, '5': 300, '15': 900, '30': 1800, '60': 3600, '240': 14400, 'D': 86400 };
 
   var FALLBACK_INDICATORS = [1, 2, 3, 4, 5, 6, 7].map(function (n) {
     return { id: 'type-' + n, name: n === 1 ? 'Type 1 · Liquidity' : 'Type ' + n, description: n === 1 ? 'Level liquidity zones' : 'Placeholder indicator ' + n };
@@ -29,8 +24,6 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
   function saveState(s) { try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) { /* storage blocked */ } }
-  function toLib(tf) { return tf === 'D' ? '1D' : String(tf); }
-  function fromLib(i) { return (i === '1D' || i === 'D') ? 'D' : String(i); }
   function fmtPrice(sym, n) {
     n = Number(n); if (!isFinite(n)) return '—';
     var d = /JPY/.test(sym) ? 3 : /XAU|XAG|US30|NAS|SPX|BTC|ETH/.test(sym) ? 2 : 5;
@@ -56,7 +49,7 @@
     return { lot: Math.floor((riskUsd / (dist * vpu)) * 100) / 100, riskUsd: riskUsd };
   }
 
-  /* ---------- Mode A: free TradingView widget ---------- */
+  /* ---------- TradingView widget (free) ---------- */
   function mountTv(container, cfg) {
     container.innerHTML = '';
     var wrap = document.createElement('div');
@@ -100,12 +93,15 @@
     var root = $('tq-terminal-root'); if (!root) return;
     var st = loadState();
     var state = {
-      mode: st.mode || CFG.DEFAULT_MODE, feed: st.feed || 'OANDA', symbol: st.symbol || 'XAUUSD', tf: st.tf || '15', theme: st.theme || 'dark',
+      mode: (st.mode === 'tv' || st.mode === 'tq') ? st.mode : CFG.DEFAULT_MODE,    // what the visitor chose
+      view: 'tv',                                                                  // what is on screen right now
+      feed: st.feed || 'OANDA', symbol: st.symbol || 'XAUUSD', tf: st.tf || '15', theme: st.theme || 'dark',
       selected: st.selected || null, balance: st.balance || 1000, risk: st.risk || 1, filter: 'ALL',
+      chartInd: st.chartInd || {}, color: st.color || '#3b82f6',
       indicators: [], signals: [], demo: false
     };
-    if (!FEEDS.some(function (f) { return f[0] === state.feed; })) state.feed = 'OANDA'; // old saved feed names (e.g. FXCM) fall back to OANDA
-    function persist() { saveState({ mode: state.mode, feed: state.feed, symbol: state.symbol, tf: state.tf, theme: state.theme, selected: state.selected, balance: state.balance, risk: state.risk }); }
+    if (!FEEDS.some(function (f) { return f[0] === state.feed; })) state.feed = 'OANDA';
+    function persist() { saveState({ mode: state.mode, feed: state.feed, symbol: state.symbol, tf: state.tf, theme: state.theme, selected: state.selected, balance: state.balance, risk: state.risk, chartInd: state.chartInd, color: state.color }); }
 
     function fillSelect(id, items, cur) {
       $(id).innerHTML = items.map(function (it) {
@@ -114,95 +110,36 @@
       }).join('');
     }
     fillSelect('tq-feed', FEEDS, state.feed); fillSelect('tq-symbol', SYMBOLS, state.symbol); fillSelect('tq-tf', TFS, state.tf);
-    $('tq-balance').value = state.balance; $('tq-risk').value = state.risk;
+    $('tq-balance').value = state.balance; $('tq-risk').value = state.risk; $('tq-color').value = state.color;
 
     function note(msg) { var n = $('tq-mode-note'); n.textContent = msg || ''; n.style.display = msg ? 'block' : 'none'; }
 
-    /* ---------- Mode B: Charting Library ---------- */
-    var libPromise = null, proWidget = null, proReady = false, drawn = [];
-    function loadLib() {
-      if (window.TradingView && window.TradingView.widget && window.__tqLibLoaded) return Promise.resolve();
-      if (libPromise) return libPromise;
-      libPromise = new Promise(function (res, rej) {
-        var s = document.createElement('script');
-        s.src = CFG.LIB_BASE + CFG.LIB_FILE;
-        s.onload = function () { window.__tqLibLoaded = true; res(); };
-        s.onerror = function () { libPromise = null; rej(new Error('Charting Library files were not found at ' + CFG.LIB_BASE + CFG.LIB_FILE + '.')); };
-        document.head.appendChild(s);
-      });
-      return libPromise;
+    /* ---------- Tradoquent chart (own drawing tools) ---------- */
+    var tq = null;
+    function destroyTq() { if (tq) { try { tq.destroy(); } catch (e) { /* gone */ } tq = null; } }
+    function syncToolButtons(tool) {
+      Array.prototype.forEach.call(document.querySelectorAll('#tq-draw-bar [data-tool]'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-tool') === tool); });
     }
-    function destroyPro() {
-      if (proWidget) { try { proWidget.remove(); } catch (e) { /* already gone */ } }
-      proWidget = null; proReady = false; drawn = [];
+    function syncIndButtons() {
+      Array.prototype.forEach.call(document.querySelectorAll('#tq-ind-bar [data-i]'), function (b) { b.classList.toggle('is-on', !!state.chartInd[b.getAttribute('data-i')]); });
     }
-    function mountPro() {
-      return loadLib().then(function () {
-        if (typeof window.TqDatafeed !== 'function') throw new Error('tq-datafeed.js is not loaded.');
-        destroyPro();
-        var el = $('tq-chart'); el.innerHTML = '';
-        var saved = null;
-        try { saved = JSON.parse(localStorage.getItem(LS_PRO)); } catch (e) { saved = null; }
-        var opts = {
-          container: el, library_path: CFG.LIB_BASE, datafeed: window.TqDatafeed(API),
-          symbol: state.symbol, interval: toLib(state.tf), locale: 'en', autosize: true, timezone: 'Etc/UTC',
-          theme: state.theme === 'dark' ? 'dark' : 'light', fullscreen: false
-        };
-        if (saved) opts.saved_data = saved;
-        var w = new window.TradingView.widget(opts);
-        proWidget = w;
-        w.onChartReady(function () {
-          proReady = true;
-          var chart = w.activeChart();
-          chart.onSymbolChanged().subscribe(null, function () {
-            var s = String(chart.symbol() || '').split(':').pop();
-            if (s) { state.symbol = s; if (SYMBOLS.indexOf(s) < 0) { SYMBOLS.push(s); fillSelect('tq-symbol', SYMBOLS, s); } $('tq-symbol').value = s; persist(); drawSignals(); }
-          });
-          chart.onIntervalChanged().subscribe(null, function (i) {
-            state.tf = fromLib(i); $('tq-tf').value = state.tf; persist(); drawSignals();
-          });
-          // keep the user's OWN drawings/indicators in this browser (no login needed)
-          w.subscribe('onAutoSaveNeeded', function () {
-            w.save(function (data) { try { localStorage.setItem(LS_PRO, JSON.stringify(data)); } catch (e) { /* full */ } });
-          });
-          drawSignals();
-        });
-      });
+    function tqSignals() {
+      var sel = state.selected || [];
+      return state.demo ? [] : state.signals.filter(function (s) { return sel.indexOf(s.indicatorId) > -1; });
     }
-    function shape(chart, pts, opt) {
-      try {
-        var base = { lock: true, disableSelection: true, disableSave: true, disableUndo: true };
-        for (var k in opt) base[k] = opt[k];
-        Promise.resolve(chart.createMultipointShape(pts, base)).then(function (id) { if (id) drawn.push(id); });
-      } catch (e) { console.warn('draw failed', e); }
+    function mountTq() {
+      destroyTq();
+      if (!window.TqChart || !window.LightweightCharts) return Promise.reject(new Error('The chart files could not be loaded.'));
+      var el = $('tq-chart'); el.innerHTML = '';
+      tq = window.TqChart.create(el, { apiBase: API, theme: state.theme, onTool: syncToolButtons });
+      var mine = tq;
+      tq.setColor(state.color); tq.setIndicators(state.chartInd); tq.setSignals(tqSignals());
+      return tq.loadSymbol(state.symbol, state.tf).then(function () { if (mine !== tq) return; syncToolButtons('cursor'); });
     }
-    function clearDrawn() {
-      if (!proWidget || !proReady) return;
-      var chart = proWidget.activeChart();
-      drawn.forEach(function (id) { try { chart.removeEntity(id); } catch (e) { /* stale */ } });
-      drawn = [];
-    }
-    function drawSignals() {
-      if (state.mode !== 'pro' || !proWidget || !proReady) return;
-      var chart = proWidget.activeChart();
-      clearDrawn();
-      if (state.demo) return;
-      var sel = state.selected || [], tfSec = TF_SEC[state.tf] || 900, now = Math.floor(Date.now() / 1000);
-      state.signals.filter(function (s) { return s.symbol === state.symbol && sel.indexOf(s.indicatorId) > -1; }).slice(0, 15).forEach(function (s) {
-        var t0 = Math.floor(new Date(s.createdAt).getTime() / 1000);
-        var tEnd = s.closedAt ? Math.floor(new Date(s.closedAt).getTime() / 1000) : now + tfSec * 40;
-        if (tEnd <= t0) tEnd = t0 + tfSec * 10;
-        var G = '#16a34a', R = '#dc2626', B = '#3b82f6';
-        function rect(p1, p2, c) { shape(chart, [{ time: t0, price: p1 }, { time: tEnd, price: p2 }], { shape: 'rectangle', overrides: { backgroundColor: c, color: c, linewidth: 1, transparency: 85, fillBackground: true } }); }
-        function line(p, c, label) { shape(chart, [{ time: t0, price: p }, { time: tEnd, price: p }], { shape: 'trend_line', text: label, overrides: { linecolor: c, linewidth: 1 } }); }
-        rect(s.entry, s.tp, G); rect(s.entry, s.sl, R);
-        line(s.entry, B, s.side + ' ' + fmtPrice(s.symbol, s.entry)); line(s.sl, R, 'SL'); line(s.tp, G, 'TP');
-        (s.drawings || []).forEach(function (d) {      // drawings sent by your indicators (times are milliseconds)
-          var p = [{ time: Math.floor(d.t1 / 1000), price: d.p1 }, { time: Math.floor(d.t2 / 1000), price: d.p2 }], c = d.c || B;
-          if (d.k === 'line') shape(chart, p, { shape: 'trend_line', text: d.l || '', overrides: { linecolor: c, linewidth: 2 } });
-          else shape(chart, p, { shape: 'rectangle', text: d.l || '', overrides: { backgroundColor: c, color: c, linewidth: 1, transparency: 80, fillBackground: true } });
-        });
-      });
+    function setBars(show) {
+      $('tq-draw-bar').style.display = show ? '' : 'none';
+      $('tq-ind-bar').style.display = show ? '' : 'none';
+      $('tq-chart-wrap').classList.toggle('has-draw-bar', !!show);
     }
 
     /* ---------- chart rendering (both modes) ---------- */
@@ -210,43 +147,64 @@
       root.setAttribute('data-tq-theme', state.theme);
       $('tq-theme-label').textContent = state.theme === 'dark' ? 'Light mode' : 'Dark mode';
       $('tq-mode-tv').classList.toggle('is-on', state.mode === 'tv');
-      $('tq-mode-pro').classList.toggle('is-on', state.mode === 'pro');
-      $('tq-feed-field').style.display = state.mode === 'pro' ? 'none' : '';
-      if (state.mode === 'pro') {
-        note('');
-        $('tq-credit-text').textContent = 'Tradoquent Chart powered by the TradingView Charting Library. Draw with the left toolbar; your drawings are kept in this browser. Signal zones and levels are drawn automatically.';
-        return mountPro().catch(function (err) {
-          note(err.message + ' Showing the standard TradingView chart instead.');
-          state.mode = 'tv'; persist(); renderTv();
+      $('tq-mode-pro').classList.toggle('is-on', state.mode === 'tq');
+      if (state.mode === 'tq') {
+        note(''); state.view = 'tq';
+        $('tq-feed-field').style.display = 'none'; setBars(true); syncIndButtons();
+        $('tq-credit-text').innerHTML = 'Tradoquent Chart built with <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts&trade;</a>. Draw with the left toolbar &mdash; your drawings and indicators are saved in this browser until you delete them. Signals are drawn automatically.';
+        return mountTq().catch(function (err) {
+          destroyTq(); state.view = 'tv';
+          note((err && err.message ? err.message : 'Candle data is not available.') + ' Showing the TradingView chart instead.');
+          renderTv();
         });
       }
-      destroyPro(); renderTv();
+      state.view = 'tv'; destroyTq(); renderTv();
     }
     function renderTv() {
       root.setAttribute('data-tq-theme', state.theme);
-      $('tq-mode-tv').classList.toggle('is-on', state.mode === 'tv');
-      $('tq-mode-pro').classList.toggle('is-on', state.mode === 'pro');
-      $('tq-feed-field').style.display = '';
-      $('tq-credit-text').textContent = "Use the chart's own toolbar for indicators, drawing tools and symbol search. Tradoquent signals are listed below the chart. If a broker feed shows no data, TradingView does not allow that feed on free website charts - use OANDA or FXCM.";
+      $('tq-feed-field').style.display = ''; setBars(false);
+      $('tq-credit-text').textContent = "Use the chart's own toolbar for indicators, drawing tools and symbol search. TradingView's free chart cannot save drawings after a refresh - use the Tradoquent chart for that. If a broker feed shows no data, TradingView does not allow that feed on free website charts - use OANDA or FXCM.";
       mountTv($('tq-chart'), baseCfg(state.feed + ':' + state.symbol, state.tf, state.theme));
     }
     $('tq-mode-tv').addEventListener('click', function () { state.mode = 'tv'; persist(); renderChart(); });
-    $('tq-mode-pro').addEventListener('click', function () { state.mode = 'pro'; persist(); renderChart(); });
+    $('tq-mode-pro').addEventListener('click', function () { state.mode = 'tq'; persist(); renderChart(); });
 
     ['tq-feed', 'tq-symbol', 'tq-tf'].forEach(function (id) {
       $(id).addEventListener('change', function () {
         state.feed = $('tq-feed').value; state.symbol = $('tq-symbol').value; state.tf = $('tq-tf').value; persist();
-        if (state.mode === 'pro' && proReady) proWidget.setSymbol(state.symbol, toLib(state.tf), function () { drawSignals(); });
-        else renderChart();
+        if (state.view === 'tq' && tq) {
+          tq.setSignals(tqSignals());
+          tq.loadSymbol(state.symbol, state.tf).catch(function (err) { note((err && err.message ? err.message : 'Candle data is not available.') + ' Showing the TradingView chart instead.'); destroyTq(); state.view = 'tv'; renderTv(); });
+        } else renderChart();
       });
     });
-    $('tq-theme-btn').addEventListener('click', function () { state.theme = state.theme === 'dark' ? 'light' : 'dark'; persist(); renderChart(); });
+    $('tq-theme-btn').addEventListener('click', function () {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark'; persist();
+      if (state.view === 'tq' && tq) { root.setAttribute('data-tq-theme', state.theme); $('tq-theme-label').textContent = state.theme === 'dark' ? 'Light mode' : 'Dark mode'; tq.setTheme(state.theme); }
+      else renderChart();
+    });
     $('tq-full-btn').addEventListener('click', function () {
       var el = $('tq-chart-wrap');
       if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen();
     });
 
-    /* ---------- indicators ---------- */
+    /* drawing toolbar */
+    $('tq-draw-bar').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tool]'); if (!b || !tq) return;
+      tq.setTool(b.getAttribute('data-tool')); syncToolButtons(tq.getTool());
+    });
+    $('tq-color').addEventListener('input', function () { state.color = this.value; persist(); if (tq) tq.setColor(state.color); });
+    $('tq-del-btn').addEventListener('click', function () { if (tq) tq.deleteSelected(); });
+    $('tq-clear-btn').addEventListener('click', function () {
+      if (!tq) return;
+      if (window.confirm('Delete ALL your drawings on ' + state.symbol + '? This cannot be undone.')) tq.clearAll();
+    });
+    $('tq-ind-bar').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]'); if (!b || !tq) return;
+      var k = b.getAttribute('data-i'); state.chartInd[k] = !state.chartInd[k]; persist(); syncIndButtons(); tq.setIndicators(state.chartInd);
+    });
+
+    /* ---------- Tradoquent indicators + signals panel ---------- */
     function renderIndicators() {
       if (!state.selected) state.selected = state.indicators.slice(0, 1).map(function (i) { return i.id; });
       $('tq-ind-list').innerHTML = state.indicators.map(function (i) {
@@ -279,7 +237,6 @@
       renderSignals();
     });
 
-    /* ---------- signals ---------- */
     function indName(id) { var m = state.indicators.filter(function (i) { return i.id === id; })[0]; return m ? m.name : id; }
     function renderSignals() {
       var sel = state.selected || [];
@@ -318,12 +275,10 @@
       state.symbol = s.symbol; state.tf = String(s.tf || state.tf);
       if (SYMBOLS.indexOf(state.symbol) < 0) { SYMBOLS.push(state.symbol); fillSelect('tq-symbol', SYMBOLS, state.symbol); }
       $('tq-symbol').value = state.symbol; $('tq-tf').value = state.tf; persist();
-      if (state.mode === 'pro' && proReady) {
-        var t0 = Math.floor(new Date(s.createdAt).getTime() / 1000), sec = TF_SEC[state.tf] || 900;
-        proWidget.setSymbol(state.symbol, toLib(state.tf), function () {
-          drawSignals();
-          try { proWidget.activeChart().setVisibleRange({ from: t0 - sec * 60, to: t0 + sec * 80 }); } catch (err) { /* ignore */ }
-        });
+      if (state.view === 'tq' && tq) {
+        var t0 = Math.floor(new Date(s.createdAt).getTime() / 1000);
+        tq.setSignals(tqSignals());
+        tq.loadSymbol(state.symbol, state.tf).then(function () { tq.focusTime(t0); }).catch(function () { /* keep current chart */ });
       } else renderChart();
       root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -332,11 +287,11 @@
       var q = '/api/signals?limit=200&indicators=' + encodeURIComponent((state.selected || []).join(','));
       return getJson(q).then(function (d) { state.signals = d.signals || []; state.demo = false; })
         .catch(function () { state.signals = demoSignals(); state.demo = true; })
-        .then(function () { renderSignals(); drawSignals(); });
+        .then(function () { renderSignals(); if (state.view === 'tq' && tq) tq.setSignals(tqSignals()); });
     }
     getJson('/api/signals/indicators').then(function (d) { state.indicators = d.indicators; })
       .catch(function () { state.indicators = FALLBACK_INDICATORS; })
-      .then(function () { renderIndicators(); renderChart(); return loadSignals(); });
+      .then(function () { renderIndicators(); loadSignals(); renderChart(); });
     setInterval(function () { if (!document.hidden) loadSignals(); }, 30000);
   }
 
