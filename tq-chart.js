@@ -440,7 +440,7 @@
           setCandles(list);
           var n = list.length;
           ts.setVisibleLogicalRange({ from: Math.max(0, n - 140), to: n + 12 });
-          if (!pollTimer) pollTimer = setInterval(poll, 8000);
+          if (!pollTimer) pollTimer = setInterval(poll, 3000);
         });
       },
       setTheme: function (t) {

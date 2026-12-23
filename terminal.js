@@ -12,7 +12,7 @@
 
   var FEEDS = [['OANDA', 'OANDA'], ['FX', 'FXCM'], ['FX_IDC', 'TradingView (FX_IDC)'], ['FOREXCOM', 'FOREX.com'], ['PEPPERSTONE', 'Pepperstone'], ['ICMARKETS', 'IC Markets'], ['CAPITALCOM', 'Capital.com'], ['EIGHTCAP', 'Eightcap'], ['VANTAGE', 'Vantage'], ['SAXO', 'Saxo']];
   var SYMBOLS = ['XAUUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'GBPJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'XAGUSD'];
-  var TFS = [['1', '1m'], ['5', '5m'], ['15', '15m'], ['30', '30m'], ['60', '1H'], ['240', '4H'], ['D', '1D']];
+  var TFS = [['5', '5m'], ['15', '15m'], ['30', '30m'], ['60', '1H'], ['240', '4H'], ['D', '1D']];
   var TF_LABEL = { '1': 'M1', '5': 'M5', '15': 'M15', '30': 'M30', '60': 'H1', '240': 'H4', 'D': 'D1' };
 
   var FALLBACK_INDICATORS = [1, 2, 3, 4, 5, 6, 7].map(function (n) {
@@ -101,6 +101,7 @@
       indicators: [], signals: [], demo: false
     };
     if (!FEEDS.some(function (f) { return f[0] === state.feed; })) state.feed = 'OANDA';
+    if (!TFS.some(function (t) { return t[0] === state.tf; })) state.tf = '15';
     function persist() { saveState({ mode: state.mode, feed: state.feed, symbol: state.symbol, tf: state.tf, theme: state.theme, selected: state.selected, balance: state.balance, risk: state.risk, chartInd: state.chartInd, color: state.color }); }
 
     function fillSelect(id, items, cur) {
