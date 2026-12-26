@@ -112,128 +112,26 @@ const EAPRODUCTS = [
     ]
   },
   {
-    id: 'trend-master',
+    id: 'validator',
     live: false,
-    name: 'Tradoquent Trend Master EA',
+    name: 'Validator',
     badge: 'Coming Soon',
-    pair: 'EURUSD',
-    strategyType: 'Trend',
-    returnTimeframe: 'Weekly',
-    numericPrice: 149,
-    priceMonthly: '19.00',
-    price3Months: '49.00',
-    price6Months: '89.00',
-    price1Year: '129.00',
-    priceOnce: '149.00',
-    shortDesc: 'Multi-timeframe trend follower for major currency pairs with profit locks.',
-    desc: 'Multi-currency trend follower designed for EURUSD and GBPUSD H4 timeframes with advanced multi-timeframe trend confirmation and dynamic lot-scaling.',
-    img: '/images/trend-master.jpg',
+    pair: 'To be announced',
+    strategyType: 'To be announced',
+    returnTimeframe: '--',
+    numericPrice: 0,
+    priceMonthly: '0.00',
+    priceLifetime: '0.00',
+    shortDesc: 'Coming soon.',
+    desc: 'Validator is coming soon. Full details will be announced here.',
+    img: '/images/validator.jpg',
     myfxbookAccountId: '',
     myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+215.4%',
-    daily: '+0.28%',
-    monthly: '+8.45%',
-    dd: '9.5%',
-    characteristics: [
-      { text: 'Trades major pairs (EURUSD, GBPUSD) on H4 trend breakouts.', type: 'dos' },
-      { text: 'Utilizes trailing profit locks to protect open equity during retracements.', type: 'dos' },
-      { text: 'Recommended minimum account balance of $500 for standard micro lots.', type: 'dos' },
-      { text: 'Do not interrupt basket closures during major session openings.', type: 'dont' },
-      { text: 'Avoid running on exotic currency crosses with high swap fees.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'nexus-grid',
-    live: false,
-    name: 'Tradoquent Nexus Grid EA',
-    badge: 'Coming Soon',
-    pair: 'Multi',
-    strategyType: 'Averaging',
-    returnTimeframe: 'Monthly',
-    numericPrice: 249,
-    priceMonthly: '39.00',
-    price3Months: '99.00',
-    price6Months: '169.00',
-    price1Year: '219.00',
-    priceOnce: '249.00',
-    shortDesc: 'Structured averaging engine with basket take-profit and equity guards.',
-    desc: 'Sophisticated grid averaging system with dynamic basket take-profit, intelligent drawdown mitigation controls, and institutional risk management algorithms.',
-    img: '/images/nexus-grid.jpg',
-    myfxbookAccountId: '',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+410.2%',
-    daily: '+0.41%',
-    monthly: '+12.10%',
-    dd: '11.0%',
-    characteristics: [
-      { text: 'Advanced grid recovery algorithm with hard equity stop protection.', type: 'dos' },
-      { text: 'Operates efficiently across correlated currency pairs simultaneously.', type: 'dos' },
-      { text: 'Requires VPS with ping under 15ms to broker trading server.', type: 'dos' },
-      { text: 'Do not exceed recommended risk multipliers in input settings.', type: 'dont' },
-      { text: 'Do not use accounts with leverage lower than 1:100.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'news-flash-sniper',
-    live: false,
-    name: 'Tradoquent News Flash Sniper',
-    badge: 'Coming Soon',
-    pair: 'XAUUSD',
-    strategyType: 'Hedging',
-    returnTimeframe: 'Daily',
-    numericPrice: 299,
-    priceMonthly: '49.00',
-    price3Months: '129.00',
-    price6Months: '199.00',
-    price1Year: '259.00',
-    priceOnce: '299.00',
-    shortDesc: 'Volatility hedge and breakout execution around scheduled macro releases.',
-    desc: 'Automated pending order straddle strategy engineered to capture explosive volatility during NFP, CPI, and FOMC macroeconomic releases.',
-    img: '/images/news-flash-sniper.jpg',
-    myfxbookAccountId: '',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+520.5%',
-    daily: '+0.52%',
-    monthly: '+15.40%',
-    dd: '12.4%',
-    characteristics: [
-      { text: 'Places automated bracket orders moments before major macroeconomic data drops.', type: 'dos' },
-      { text: 'Includes instant breakeven trailing stops to lock in windfall gains.', type: 'dos' },
-      { text: 'Works best on institutional low-latency ECN execution feeds.', type: 'dos' },
-      { text: 'Do not disable automated slippage protection parameters.', type: 'dont' },
-      { text: 'Avoid testing on demo servers with artificial execution latency.', type: 'dont' }
-    ]
-  },
-  {
-    id: 'volatility-breakout',
-    live: false,
-    name: 'Tradoquent Volatility Breakout',
-    badge: 'Coming Soon',
-    pair: 'EURUSD',
-    strategyType: 'Breakout',
-    returnTimeframe: 'Weekly',
-    numericPrice: 179,
-    priceMonthly: '24.00',
-    price3Months: '64.00',
-    price6Months: '114.00',
-    price1Year: '149.00',
-    priceOnce: '179.00',
-    shortDesc: 'Session breakout logic with spread filtering and automated stop management.',
-    desc: 'Captures breakout momentum at the London and New York session opens with automated trailing stops, spread filters, and robust risk protection.',
-    img: '/images/volatility-breakout.jpg',
-    myfxbookAccountId: '',
-    myfxbookUrl: 'https://www.myfxbook.com/',
-    gain: '+289.1%',
-    daily: '+0.33%',
-    monthly: '+9.80%',
-    dd: '7.9%',
-    characteristics: [
-      { text: 'Targets opening range breakouts during London and NY crossover hours.', type: 'dos' },
-      { text: 'Strict spread filter avoids executing trades during quiet Asian liquidity hours.', type: 'dos' },
-      { text: 'Compatible with standard and cent accounts on MetaTrader 5.', type: 'dos' },
-      { text: 'Do not run outside specified trading hours without adjusting session filters.', type: 'dont' },
-      { text: 'Do not trade during bank holidays when liquidity is thin.', type: 'dont' }
-    ]
+    gain: '--',
+    daily: '--',
+    monthly: '--',
+    dd: '--',
+    characteristics: []
   }
 ];
 
@@ -256,7 +154,10 @@ const BROKER_PARTNERS = [
     referralUrl: 'https://register.hfm.com/sv/en/new-live-account/?refid=30612472',
     referralCode: '',
     supportsCopyTrade: true,
-    copyNote: 'Flexible account types with built-in copy trading support.'
+    copyNote: 'Flexible account types with built-in copy trading support.',
+    copySignals: [
+      { name: 'Glisten Bars (cents)', url: 'https://my.hfm.com/en/copy-trading/provider-details.html?provider=153270330' }
+    ]
   },
   {
     id: 'tickmill',
@@ -770,10 +671,10 @@ function initCopyTradeBrokers() {
           </div>
           <div class="broker-links-col">
             <p class="broker-copy-note">${broker.copyNote}</p>
-            <div>
-              <button type="button" class="btn demo broker-copy-btn" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')">
-                <i class="fa-regular fa-clock"></i> Coming Soon
-              </button>
+            <div class="broker-copy-actions">
+              ${(broker.copySignals && broker.copySignals.length)
+                ? broker.copySignals.map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="btn buy broker-copy-btn"><i class="fa-solid fa-copy"></i> ${sig.name}</a>`).join('')
+                : `<button type="button" class="btn demo broker-copy-btn" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')"><i class="fa-regular fa-clock"></i> Coming Soon</button>`}
             </div>
           </div>
         </div>

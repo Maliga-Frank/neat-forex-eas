@@ -3087,3 +3087,6 @@ pre,
 #referrals-section .broker-row-card{width:100%;max-width:820px}
 #referrals-section .broker-claim-grid{grid-template-columns:1fr;max-width:520px}
 #referrals-section .broker-claim-submit-wrap{max-width:520px}
+
+/* Copy trading: signal buttons */
+.broker-copy-actions{display:flex;flex-wrap:wrap;gap:.6rem}

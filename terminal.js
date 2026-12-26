@@ -15,9 +15,7 @@
   var TFS = [['5', '5m'], ['15', '15m'], ['30', '30m'], ['60', '1H'], ['240', '4H'], ['D', '1D']];
   var TF_LABEL = { '1': 'M1', '5': 'M5', '15': 'M15', '30': 'M30', '60': 'H1', '240': 'H4', 'D': 'D1' };
 
-  var FALLBACK_INDICATORS = [1, 2, 3, 4, 5, 6, 7].map(function (n) {
-    return { id: 'type-' + n, name: n === 1 ? 'Type 1 · Liquidity' : 'Type ' + n, description: n === 1 ? 'Level liquidity zones' : 'Placeholder indicator ' + n };
-  });
+  var FALLBACK_INDICATORS = [{ id: 'glisten-bars', name: 'Glisten Bars', description: 'Gold breakout EA - market entries with live SL/TP updates' }];
 
   /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -25,7 +23,7 @@
   function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
   function saveState(s) { try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) { /* storage blocked */ } }
   function fmtPrice(sym, n) {
-    n = Number(n); if (!isFinite(n)) return '—';
+    n = Number(n); if (!isFinite(n) || n <= 0) return '—';
     var d = /JPY/.test(sym) ? 3 : /XAU|XAG|US30|NAS|SPX|BTC|ETH/.test(sym) ? 2 : 5;
     return n.toFixed(d);
   }
@@ -33,22 +31,6 @@
     var d = new Date(iso); if (isNaN(d)) return '—';
     return d.toLocaleString(undefined, { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
-  function rr(s) { var risk = Math.abs(s.entry - s.sl), reward = Math.abs(s.tp - s.entry); return risk > 0 ? (reward / risk).toFixed(2) : '—'; }
-  function valuePerUnit(sym, price) {
-    if (sym === 'XAUUSD') return 100;
-    if (sym === 'XAGUSD') return 5000;
-    if (/USD$/.test(sym) && sym.length === 6) return 100000;
-    if (/^USD/.test(sym) && sym.length === 6) return price ? 100000 / price : null;
-    if (/JPY$/.test(sym) && sym.length === 6) return 100000 / 150;
-    return null;
-  }
-  function calcLot(balance, riskPct, s) {
-    var vpu = valuePerUnit(s.symbol, s.entry), dist = Math.abs(s.entry - s.sl);
-    if (!vpu || !dist || !(balance > 0)) return null;
-    var riskUsd = balance * riskPct / 100;
-    return { lot: Math.floor((riskUsd / (dist * vpu)) * 100) / 100, riskUsd: riskUsd };
-  }
-
   /* ---------- TradingView widget (free) ---------- */
   function mountTv(container, cfg) {
     container.innerHTML = '';
@@ -75,19 +57,6 @@
       return r.json().then(function (d) { if (!r.ok || d.success === false) throw new Error(d.message || r.status); return d; });
     });
   }
-  function demoSignals() {
-    var now = Date.now(), H = 3600e3;
-    function mk(i, ind, sym, tf, side, e, sl, tp, st, ago) {
-      return { signalId: 'demo-' + i, indicatorId: ind, symbol: sym, tf: tf, side: side, entry: e, sl: sl, tp: tp, status: st, createdAt: new Date(now - ago * H).toISOString() };
-    }
-    return [
-      mk(1, 'type-1', 'XAUUSD', '15', 'BUY', 2650.5, 2645, 2661.5, 'OPEN', 0.5),
-      mk(2, 'type-2', 'EURUSD', '60', 'SELL', 1.0850, 1.0880, 1.0790, 'WIN', 9),
-      mk(3, 'type-1', 'XAUUSD', '15', 'SELL', 2662, 2667, 2652, 'LOSS', 26),
-      mk(4, 'type-3', 'GBPUSD', '60', 'BUY', 1.2700, 1.2670, 1.2760, 'BE', 50)
-    ];
-  }
-
   /* ================= TERMINAL PAGE ================= */
   function initTerminal() {
     var root = $('tq-terminal-root'); if (!root) return;
@@ -96,13 +65,13 @@
       mode: (st.mode === 'tv' || st.mode === 'tq') ? st.mode : CFG.DEFAULT_MODE,    // what the visitor chose
       view: 'tv',                                                                  // what is on screen right now
       feed: st.feed || 'OANDA', symbol: st.symbol || 'XAUUSD', tf: st.tf || '15', theme: st.theme || 'dark',
-      selected: st.selected || null, balance: st.balance || 1000, risk: st.risk || 1, filter: 'ALL',
+      selected: st.selected || null, filter: 'ALL', open: {},
       chartInd: st.chartInd || {}, color: st.color || '#3b82f6',
-      indicators: [], signals: [], demo: false
+      indicators: [], signals: [], loaded: false, error: false
     };
     if (!FEEDS.some(function (f) { return f[0] === state.feed; })) state.feed = 'OANDA';
     if (!TFS.some(function (t) { return t[0] === state.tf; })) state.tf = '15';
-    function persist() { saveState({ mode: state.mode, feed: state.feed, symbol: state.symbol, tf: state.tf, theme: state.theme, selected: state.selected, balance: state.balance, risk: state.risk, chartInd: state.chartInd, color: state.color }); }
+    function persist() { saveState({ mode: state.mode, feed: state.feed, symbol: state.symbol, tf: state.tf, theme: state.theme, selected: state.selected, chartInd: state.chartInd, color: state.color }); }
 
     function fillSelect(id, items, cur) {
       $(id).innerHTML = items.map(function (it) {
@@ -111,7 +80,7 @@
       }).join('');
     }
     fillSelect('tq-feed', FEEDS, state.feed); fillSelect('tq-symbol', SYMBOLS, state.symbol); fillSelect('tq-tf', TFS, state.tf);
-    $('tq-balance').value = state.balance; $('tq-risk').value = state.risk; $('tq-color').value = state.color;
+    $('tq-color').value = state.color;
 
     function note(msg) { var n = $('tq-mode-note'); n.textContent = msg || ''; n.style.display = msg ? 'block' : 'none'; }
 
@@ -126,7 +95,7 @@
     }
     function tqSignals() {
       var sel = state.selected || [];
-      return state.demo ? [] : state.signals.filter(function (s) { return sel.indexOf(s.indicatorId) > -1; });
+      return state.signals.filter(function (s) { return sel.indexOf(s.indicatorId) > -1; });
     }
     function mountTq() {
       destroyTq();
@@ -224,13 +193,6 @@
     $('tq-ind-all').addEventListener('click', function () { state.selected = state.indicators.map(function (i) { return i.id; }); persist(); renderIndicators(); loadSignals(); });
     $('tq-ind-none').addEventListener('click', function () { state.selected = []; persist(); renderIndicators(); loadSignals(); });
 
-    function onRisk() {
-      state.balance = Math.max(0, parseFloat($('tq-balance').value) || 0);
-      state.risk = Math.min(100, Math.max(0.1, parseFloat($('tq-risk').value) || 1));
-      persist(); renderSignals();
-    }
-    $('tq-balance').addEventListener('input', onRisk); $('tq-risk').addEventListener('input', onRisk);
-
     $('tq-filters').addEventListener('click', function (e) {
       var b = e.target.closest('[data-f]'); if (!b) return;
       state.filter = b.getAttribute('data-f');
@@ -239,43 +201,67 @@
     });
 
     function indName(id) { var m = state.indicators.filter(function (i) { return i.id === id; })[0]; return m ? m.name : id; }
+    function fmtShort(iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+    function pipsCell(s) {
+      if (s.status === 'OPEN') return '<span class="tq-pips">open</span>';
+      var p = Number(s.pips) || 0;
+      return '<span class="tq-pips ' + (p > 0 ? 'pos' : p < 0 ? 'neg' : '') + '">' + (p > 0 ? '+' : '') + p.toFixed(1) + '</span>';
+    }
+    function detailHtml(s) {
+      var ups = (s.updates || []).slice().reverse().map(function (u) {
+        var parts = [];
+        if (Math.abs(u.sl - u.prevSl) > 1e-9) parts.push('SL ' + fmtPrice(s.symbol, u.prevSl) + ' &rarr; <b>' + fmtPrice(s.symbol, u.sl) + '</b>');
+        if (Math.abs(u.tp - u.prevTp) > 1e-9) parts.push('TP ' + fmtPrice(s.symbol, u.prevTp) + ' &rarr; <b>' + fmtPrice(s.symbol, u.tp) + '</b>');
+        return '<li><span>' + esc(fmtShort(u.t)) + '</span>' + parts.join(' &middot; ') + '</li>';
+      }).join('');
+      var closed = s.status === 'OPEN' ? '' : '<div class="tq-d-item"><span>Closed</span><b>' + esc(fmtShort(s.closedAt)) + ' at ' + fmtPrice(s.symbol, s.closePrice) + (s.closeReason ? ' &middot; ' + esc(s.closeReason) : '') + '</b></div>';
+      return '<div class="tq-detail">' +
+        '<div class="tq-d-grid">' +
+        '<div class="tq-d-item"><span>Opened</span><b>' + esc(fmtDate(s.createdAt)) + '</b></div>' +
+        '<div class="tq-d-item"><span>Original SL / TP</span><b>' + fmtPrice(s.symbol, s.initialSl) + ' / ' + fmtPrice(s.symbol, s.initialTp) + '</b></div>' +
+        '<div class="tq-d-item"><span>Current SL / TP</span><b>' + fmtPrice(s.symbol, s.sl) + ' / ' + fmtPrice(s.symbol, s.tp) + '</b></div>' + closed +
+        '</div>' +
+        '<div class="tq-d-title">SL / TP updates (' + (s.updates || []).length + ')</div>' +
+        (ups ? '<ul class="tq-d-updates">' + ups + '</ul>' : '<p class="tq-d-none">No updates yet &mdash; the original levels are still active.</p>') +
+        '<button type="button" class="tq-link-btn" data-view="' + esc(s.signalId) + '"><i class="fa-solid fa-chart-line"></i> Show on chart</button>' +
+        '</div>';
+    }
     function renderSignals() {
       var sel = state.selected || [];
       var list = state.signals.filter(function (s) { return sel.indexOf(s.indicatorId) > -1; });
-      var c = { OPEN: 0, WIN: 0, LOSS: 0, BE: 0 };
-      list.forEach(function (s) { c[s.status] = (c[s.status] || 0) + 1; });
+      var c = { OPEN: 0, WIN: 0, LOSS: 0, BE: 0 }, net = 0;
+      list.forEach(function (s) { c[s.status] = (c[s.status] || 0) + 1; if (s.status !== 'OPEN') net += Number(s.pips) || 0; });
       var decided = c.WIN + c.LOSS;
       $('st-total').textContent = list.length; $('st-win').textContent = c.WIN; $('st-loss').textContent = c.LOSS; $('st-be').textContent = c.BE;
       $('st-rate').textContent = decided ? Math.round(c.WIN / decided * 100) + '%' : '—';
+      $('st-pips').textContent = (net > 0 ? '+' : '') + net.toFixed(1);
       var shown = list.filter(function (s) { return state.filter === 'ALL' || s.status === state.filter; });
-      $('tq-demo-banner').style.display = state.demo ? 'block' : 'none';
-      if (!sel.length) { $('tq-signals').innerHTML = '<div class="tq-empty">Select at least one indicator to see its signals.</div>'; return; }
-      if (!shown.length) { $('tq-signals').innerHTML = '<div class="tq-empty">No signals yet for this selection. New signals appear here automatically.</div>'; return; }
-      $('tq-signals').innerHTML = shown.map(function (s) {
-        var lot = calcLot(state.balance, state.risk, s), side = String(s.side).toUpperCase();
-        var lotHtml = lot
-          ? (lot.lot >= 0.01 ? '<span>Lot size: <strong>' + lot.lot.toFixed(2) + '</strong></span>' : '<span>Lot size: <strong>&lt; 0.01</strong> (balance too small for this stop)</span>') +
-            '<span>Risk: <strong>$' + lot.riskUsd.toFixed(2) + '</strong> (' + state.risk + '% of $' + Number(state.balance).toLocaleString() + ')</span>'
-          : '<span>Lot size not available for this symbol.</span>';
-        return '<article class="tq-signal ' + (side === 'BUY' ? 'is-buy' : 'is-sell') + '">' +
-          '<div class="tq-sig-head"><span class="tq-side">' + esc(side) + '</span><span class="tq-sym">' + esc(s.symbol) + '</span>' +
-          '<span class="tq-meta">' + esc(TF_LABEL[s.tf] || s.tf) + ' · ' + esc(indName(s.indicatorId)) + '</span>' +
-          '<span class="tq-status st-' + esc(s.status) + '">' + esc(s.status === 'BE' ? 'BREAK EVEN' : s.status) + '</span></div>' +
-          '<div class="tq-levels"><div class="tq-level"><span>Entry</span><b>' + fmtPrice(s.symbol, s.entry) + '</b></div>' +
-          '<div class="tq-level sl"><span>Stop Loss</span><b>' + fmtPrice(s.symbol, s.sl) + '</b></div>' +
-          '<div class="tq-level tp"><span>Take Profit</span><b>' + fmtPrice(s.symbol, s.tp) + '</b></div>' +
-          '<div class="tq-level"><span>Risk : Reward</span><b>1 : ' + rr(s) + '</b></div></div>' +
-          '<div class="tq-lot">' + lotHtml + '</div>' +
-          '<div class="tq-sig-foot"><span>' + esc(fmtDate(s.createdAt)) + (s.closedAt ? ' → closed ' + esc(fmtDate(s.closedAt)) : '') + '</span>' +
-          '<button type="button" class="tq-link-btn" data-view="' + esc(s.signalId) + '"><i class="fa-solid fa-chart-line"></i> Show on chart</button></div></article>';
-      }).join('');
+      var box = $('tq-signals');
+      if (state.error && !state.loaded) { box.innerHTML = '<div class="tq-empty">Signals are temporarily unavailable. Please refresh in a moment.</div>'; return; }
+      if (!sel.length) { box.innerHTML = '<div class="tq-empty">Select a signal source to see its trades.</div>'; return; }
+      if (!shown.length) { box.innerHTML = '<div class="tq-empty">No trades in the last 7 days for this selection. New trades appear here automatically.</div>'; return; }
+      box.innerHTML = '<div class="tq-table-wrap"><table class="tq-table"><thead><tr><th>Opened</th><th>Trade #</th><th>Pair</th><th>Side</th><th>Entry</th><th>SL</th><th>TP</th><th>Status</th><th>Pips</th></tr></thead><tbody>' +
+        shown.map(function (s) {
+          var side = String(s.side).toUpperCase(), open = !!state.open[s.signalId];
+          var moved = (s.updates || []).length ? ' <i class="fa-solid fa-rotate tq-moved" title="SL/TP updated ' + s.updates.length + ' time(s)"></i>' : '';
+          return '<tr class="tq-row' + (open ? ' is-open' : '') + '" data-row="' + esc(s.signalId) + '">' +
+            '<td>' + esc(fmtShort(s.createdAt)) + '</td><td class="mono">#' + esc(s.ticket || '') + '</td><td><b>' + esc(s.symbol) + '</b></td>' +
+            '<td><span class="tq-side ' + (side === 'BUY' ? 'b' : 's') + '">' + esc(side) + '</span></td>' +
+            '<td class="mono">' + fmtPrice(s.symbol, s.entry) + '</td><td class="mono sl">' + fmtPrice(s.symbol, s.sl) + moved + '</td><td class="mono tp">' + fmtPrice(s.symbol, s.tp) + '</td>' +
+            '<td><span class="tq-status st-' + esc(s.status) + '">' + esc(s.status === 'BE' ? 'BREAK EVEN' : s.status) + '</span></td><td>' + pipsCell(s) + '</td></tr>' +
+            (open ? '<tr class="tq-detail-row"><td colspan="9">' + detailHtml(s) + '</td></tr>' : '');
+        }).join('') + '</tbody></table></div>';
     }
     $('tq-signals').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-view]'); if (!b) return;
+      var b = e.target.closest('[data-view]');
+      if (!b) {
+        var row = e.target.closest('[data-row]'); if (!row) return;
+        var id = row.getAttribute('data-row'); state.open[id] = !state.open[id]; renderSignals(); return;
+      }
       var s = state.signals.filter(function (x) { return x.signalId === b.getAttribute('data-view'); })[0]; if (!s) return;
-      state.symbol = s.symbol; state.tf = String(s.tf || state.tf);
+      state.symbol = s.symbol;
       if (SYMBOLS.indexOf(state.symbol) < 0) { SYMBOLS.push(state.symbol); fillSelect('tq-symbol', SYMBOLS, state.symbol); }
-      $('tq-symbol').value = state.symbol; $('tq-tf').value = state.tf; persist();
+      $('tq-symbol').value = state.symbol; persist();
       if (state.view === 'tq' && tq) {
         var t0 = Math.floor(new Date(s.createdAt).getTime() / 1000);
         tq.setSignals(tqSignals());
@@ -285,9 +271,9 @@
     });
 
     function loadSignals() {
-      var q = '/api/signals?limit=200&indicators=' + encodeURIComponent((state.selected || []).join(','));
-      return getJson(q).then(function (d) { state.signals = d.signals || []; state.demo = false; })
-        .catch(function () { state.signals = demoSignals(); state.demo = true; })
+      var q = '/api/signals?days=7&limit=300&indicators=' + encodeURIComponent((state.selected || []).join(','));
+      return getJson(q).then(function (d) { state.signals = d.signals || []; state.loaded = true; state.error = false; })
+        .catch(function () { state.error = true; })
         .then(function () { renderSignals(); if (state.view === 'tq' && tq) tq.setSignals(tqSignals()); });
     }
     getJson('/api/signals/indicators').then(function (d) { state.indicators = d.indicators; })
