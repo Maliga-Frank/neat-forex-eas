@@ -3137,14 +3137,3 @@ a[href^="mailto:"]:not(.support-email-link){display:inline-block;padding:.15rem 
 .cookie-bar.resume-bar{top:5rem;bottom:auto}
 
 
-/* EA showcase: words always beside the picture */
-.svc-grid .floating-ea-showcase { flex-wrap: nowrap; min-height: 150px; }
-.svc-grid .floating-ea-words { flex: 1; min-width: 0; }
-
-@media (max-width: 480px) {
-  .svc-grid .floating-ea-showcase { gap: 0.8rem; }
-  .svc-grid .floating-ea-photo-wrap { width: 104px; height: 84px; }
-  .svc-grid .floating-ea-name { font-size: 1.35rem; }
-  .svc-grid .floating-ea-short-desc { font-size: 0.8rem; }
-}
-
