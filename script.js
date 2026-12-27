@@ -675,7 +675,7 @@ function initCopyTradeBrokers() {
           </div>
         </div>
         <div class="copy-signal-list">
-          ${(broker.copySignals || []).map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="copy-signal"><span>${sig.name}</span><strong><i class="fa-solid fa-copy"></i> Click to copy ${sig.name.replace(/ \(.*/, '')}</strong></a>`).join('')
+          ${(broker.copySignals || []).map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="copy-signal"><span>${sig.name}</span><strong class="btn buy"><i class="fa-solid fa-copy"></i> Click to copy ${sig.name.replace(/ \(.*/, '')}</strong></a>`).join('')
             || `<button type="button" class="btn demo" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')">Coming soon</button>`}
         </div>
         <div id="copy-soon-notice-${broker.id}" class="copy-soon-feedback hidden" role="status" aria-live="polite"></div>
@@ -753,7 +753,7 @@ function initHomeLiveness() {
           <img src="${ea.img}" alt="${ea.name}">
           <span class="ea-drift-text">
             <span class="ea-drift-name">${ea.name}</span>
-            <span class="ea-drift-pair">${ea.pair} &middot; Live</span>
+            <span class="ea-drift-pair">Live on ${ea.pair}</span>
           </span>
         </a>
       `;
@@ -763,7 +763,7 @@ function initHomeLiveness() {
         <img src="${ea.img}" alt="${ea.name}">
         <span class="ea-drift-text">
           <span class="ea-drift-name">${ea.name}</span>
-          <span class="ea-drift-pair">${ea.pair} &middot; Soon</span>
+          <span class="ea-drift-pair">Coming soon</span>
         </span>
       </a>
     `;
@@ -775,7 +775,7 @@ function initReferralHomeLiveness() {
   if (!grid) return;
   const brokersSorted = getSortedBrokersAlphabetically();
   grid.innerHTML = brokersSorted.map(broker => {
-    const modeText = broker.verificationMode === 'automatic' ? 'Auto Verified' : 'Manual &middot; 24h';
+    const modeText = broker.verificationMode === 'automatic' ? 'Auto Verified' : 'Checked within 24 hours';
     return `
       <div class="broker-stationary-card">
         <span class="broker-stationary-square">
@@ -927,16 +927,10 @@ function resetFilters() {
   renderProducts(EAPRODUCTS);
 }
 
+let chartCurrency = '';
 function formatBalanceUsd(val) {
-  return `${Number(val || 0).toFixed(2)}%`;
-}
-function unusedUsd(val) {
-  const num = Number(val || 0);
-  const absFormatted = Math.abs(num).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-  return num < 0 ? `-$${absFormatted}` : `$${absFormatted}`;
+  const n = Number(val) || 0;
+  return `${n > 0 ? '+' : ''}${n.toFixed(0)} ${chartCurrency}`.trim();
 }
 
 function renderMyfxbookGrowthChart(points, meta = {}) {
@@ -948,34 +942,8 @@ function renderMyfxbookGrowthChart(points, meta = {}) {
     return;
   }
 
-  const rawStart =
-    meta.initialBalance ??
-    meta.startingBalance ??
-    meta.balanceStart ??
-    points[0]?.initialBalance ??
-    points[0]?.startingBalance ??
-    points[0]?.balance ??
-    0;
-
-  let currentBalance = Number(rawStart) || 0;
-
-  const balanceSeries = points.map((pt, idx) => {
-    if (typeof pt.balance === 'number') {
-      currentBalance = Number(pt.balance);
-    } else {
-      const pnl = Number(pt.profit ?? pt.dailyProfit ?? pt.change ?? pt.growth ?? 0);
-      currentBalance += pnl;
-    }
-
-    return {
-      date: pt.date || `Day ${idx + 1}`,
-      balance: Number(pt.gain) || 0
-    };
-  });
-
-  const normalized = balanceSeries.length === 1
-    ? [{ date: balanceSeries[0].date, balance: 0 }, balanceSeries[0]]
-    : balanceSeries;
+  chartCurrency = meta.currency || '';
+  const normalized = [{ date: points[0].date, balance: 0 }, ...points.map((pt) => ({ date: pt.date, balance: Number(pt.pnl) || 0 }))];
 
   const width = 460;
   const height = 152;
@@ -1115,7 +1083,7 @@ function initEaDetailPage() {
   const badgeEl = document.getElementById('detail-badge');
   if (badgeEl) {
     badgeEl.className = 'ea-badge-pill detail-xau-tag';
-    badgeEl.innerHTML = `<i class="fa-solid fa-coins"></i> ${ea.pair} &middot; ${ea.badge}`;
+    badgeEl.innerHTML = `<i class="fa-solid fa-coins"></i> Trades ${ea.pair}`;
   }
   const imgEl = document.getElementById('detail-img');
   const titleEl = document.getElementById('detail-title');
@@ -1687,3 +1655,50 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.body.appendChild(bar);
 });
+
+// Remembers typed fields, scroll position and last page for 7 days, in this browser only
+(() => {
+  const KEY = 'tq_draft', WEEK = 7 * 86400000;
+  const page = location.pathname + location.search;
+  const home = location.pathname === '/' || location.pathname === '/index.html';
+  let d = { pages: {} };
+  try { d = JSON.parse(localStorage.getItem(KEY)) || d; } catch {}
+  if (Date.now() - d.t > WEEK) d = { pages: {} };
+  const save = () => { d.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
+  const me = () => (d.pages[page] ||= { f: {}, y: 0 });
+  const ok = (el) => el.id && el.matches('input,select') && !/code|password|checkbox|color|file/.test(el.id + ' ' + el.type);
+  const record = (e) => { if (ok(e.target)) { me().f[e.target.id] = e.target.value; d.last = page; save(); } };
+  const fill = () => Object.entries(d.pages[page]?.f || {}).forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (!el || !v || el.value === v) return;
+    el.value = v;
+    ['input', 'change'].forEach((type) => el.dispatchEvent(new Event(type, { bubbles: true })));
+  });
+
+  window.addEventListener('load', () => {
+    const last = d.last;
+    const y = d.pages[page]?.y;
+    fill();
+    if (y && !location.hash && !window.scrollY) setTimeout(() => window.scrollTo(0, y), 300);
+    if (typeof openCheckout === 'function') {
+      const open = openCheckout;
+      openCheckout = (...args) => { open(...args); fill(); };
+    }
+    if (home && last && last !== page && last.startsWith('/')) {
+      const bar = document.createElement('div');
+      bar.className = 'cookie-bar resume-bar';
+      bar.innerHTML = '<p>Welcome back.</p><a class="btn buy">Continue where you left off</a><button type="button" class="btn demo">Dismiss</button>';
+      bar.querySelector('a').href = last;
+      bar.querySelector('button').onclick = () => { delete d.last; save(); bar.remove(); };
+      document.body.appendChild(bar);
+    }
+    document.addEventListener('input', record);
+    document.addEventListener('change', record);
+    window.addEventListener('pagehide', () => {
+      if (home) return;
+      me().y = window.scrollY;
+      d.last = page;
+      save();
+    });
+  });
+})();

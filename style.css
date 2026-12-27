@@ -3113,3 +3113,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .walk h2{font:400 2rem var(--font-display);margin-bottom:.8rem}
 .walk ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;padding-left:1.2rem}
 .walk li span{display:block;color:var(--ink-soft);font-size:.9rem}
+
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.svc-grid{gap:.9rem;background:none;border:0;grid-template-columns:1fr}
+.svc-grid a,.home-kh-float-card.is-static{border-radius:28px;border:2px solid transparent;background:linear-gradient(var(--surface-card),var(--surface-card)) padding-box,conic-gradient(from var(--a),var(--border-line) 0 65%,#22c55e 80%,#3b82f6 88%,var(--border-line)) border-box;animation:orbit 5s linear infinite}
+.svc-grid a:nth-child(2n),.home-kh-float-card:nth-child(2){animation-duration:7s;animation-delay:-3s}
+.svc-grid a:nth-child(3n),.home-kh-float-card:nth-child(3){animation-duration:9s;animation-direction:reverse}
+@keyframes orbit{to{--a:360deg}}
+@media (prefers-reduced-motion:reduce){.svc-grid a,.home-kh-float-card.is-static{animation:none}}
+.svc-grid .floating-ea-showcase{margin:0;max-width:none}
+@media (min-width:600px){.svc-grid{grid-template-columns:repeat(2,1fr)}.svc-grid .floating-ea-showcase{grid-column:span 2}}
+@media (min-width:1000px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+.band-shade-referrals,.band-shade-copy{background:#E8ECE6}
+.band-shade-copy{padding-top:0}
+.copy-signal{align-items:center;background:var(--surface-card);color:var(--ink-primary);border:1px solid var(--border-line)}
+.copy-signal strong{color:#fff}
+.showcase-sub-box:has(#pricing-options-stack){display:flex;flex-direction:column}
+#pricing-options-stack{flex:1}
+#pricing-options-stack .price-tier-row{flex:1}
+a,a:hover,.support-email-link:hover{text-decoration:none}
+a[href^="mailto:"]:not(.support-email-link){display:inline-block;padding:.15rem .6rem;border-radius:10px;background:var(--surface-paper);border:1px solid var(--border-line);color:var(--brand-secondary);font-family:var(--font-mono);font-weight:600;overflow-wrap:anywhere}
+
+.cookie-bar.resume-bar{top:5rem;bottom:auto}
