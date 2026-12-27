@@ -1639,22 +1639,6 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutEmailEl.addEventListener('input', onCheckoutEmailInput);
   }
 });
-document.addEventListener('DOMContentLoaded', () => {
-  try { if (localStorage.getItem('tq_consent')) return; } catch { return; }
-  const bar = document.createElement('div');
-  bar.className = 'cookie-bar';
-  bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Cookie choice');
-  bar.innerHTML = '<p>Allow Trustpilot review invitations? Other parts of the site work either way. <a href="/privacy.html">Details</a></p><button type="button" class="btn demo" data-c="yes">Allow</button><button type="button" class="btn demo" data-c="no">Reject</button>';
-  bar.addEventListener('click', (e) => {
-    const c = e.target.dataset.c;
-    if (!c) return;
-    localStorage.setItem('tq_consent', c);
-    bar.remove();
-    if (c === 'yes') location.reload();
-  });
-  document.body.appendChild(bar);
-});
 
 // Remembers typed fields, scroll position and last page for 7 days, in this browser only
 (() => {
@@ -1676,21 +1660,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.addEventListener('load', () => {
-    const last = d.last;
     const y = d.pages[page]?.y;
     fill();
     if (y && !location.hash && !window.scrollY) setTimeout(() => window.scrollTo(0, y), 300);
     if (typeof openCheckout === 'function') {
       const open = openCheckout;
       openCheckout = (...args) => { open(...args); fill(); };
-    }
-    if (home && last && last !== page && last.startsWith('/')) {
-      const bar = document.createElement('div');
-      bar.className = 'cookie-bar resume-bar';
-      bar.innerHTML = '<p>Welcome back.</p><a class="btn buy">Continue where you left off</a><button type="button" class="btn demo">Dismiss</button>';
-      bar.querySelector('a').href = last;
-      bar.querySelector('button').onclick = () => { delete d.last; save(); bar.remove(); };
-      document.body.appendChild(bar);
     }
     document.addEventListener('input', record);
     document.addEventListener('change', record);

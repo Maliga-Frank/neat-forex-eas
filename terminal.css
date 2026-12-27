@@ -173,3 +173,25 @@
 .tq-d-none{font-size:.8rem;color:var(--ink-muted);margin:0 0 .7rem}
 
 .tq-seg{display:flex;flex-direction:column}
+
+.tq-grid>*,.tq-panel{min-width:0;max-width:100%}
+@media (max-width:1000px){.tq-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .tq-table{min-width:0;display:block}
+  .tq-table thead{display:none}
+  .tq-table tbody{display:block}
+  .tq-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--border-line);padding:.4rem}
+  .tq-table td{border:0;padding:.35rem;white-space:normal;overflow-wrap:anywhere}
+  .tq-row td::before{display:block;font-size:.62rem;text-transform:uppercase;color:var(--ink-muted)}
+  .tq-row td:nth-child(1)::before{content:"Opened"}
+  .tq-row td:nth-child(2)::before{content:"Trade #"}
+  .tq-row td:nth-child(3)::before{content:"Pair"}
+  .tq-row td:nth-child(4)::before{content:"Side"}
+  .tq-row td:nth-child(5)::before{content:"Entry"}
+  .tq-row td:nth-child(6)::before{content:"Stop loss"}
+  .tq-row td:nth-child(7)::before{content:"Take profit"}
+  .tq-row td:nth-child(8)::before{content:"Status"}
+  .tq-row td:nth-child(9)::before{content:"Pips"}
+  .tq-detail-row td{grid-column:1/-1}
+  .tq-detail .tq-d-grid{grid-template-columns:minmax(0,1fr)}
+}
