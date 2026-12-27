@@ -15,14 +15,14 @@
   <script>
     (function(w,d,s,r,n){w.TrustpilotObject=n;w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)};
       a=d.createElement(s);a.async=1;a.src=r;a.type='text/java'+s;f=d.getElementsByTagName(s)[0];
-      f.parentNode.insertBefore(a,f)})(window,document,'script', 'https://invitejs.trustpilot.com/tp.min.js', 'tp');
+      localStorage.getItem('tq_consent')==='yes'&&f.parentNode.insertBefore(a,f)})(window,document,'script', 'https://invitejs.trustpilot.com/tp.min.js', 'tp');
     tp('register', 'rdMNgbDzwi9VfRaR');
   </script>
 </head>
 <body data-page="ea-detail">
   <header class="navbar">
     <div class="nav-left">
-      <a href="/index.html" class="logo brand-mark" style="text-decoration: none;" aria-label="Tradoquent Home">
+      <a href="/" class="logo brand-mark" style="text-decoration: none;" aria-label="Tradoquent Home">
         <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
         <span class="brand-wordmark">Tradoquent</span>
       </a>
@@ -40,7 +40,7 @@
       <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
     </div>
     <ul class="sidebar-links">
-      <li><a href="/index.html" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
       <li><a href="/products.html" class="sidebar-link active" data-page-link="products"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
       <li><a href="/signal-terminal.html" class="sidebar-link" data-page-link="signal-terminal"><i class="fa-solid fa-chart-line"></i> Signal Terminal</a></li>
       <li><a href="/referrals.html" class="sidebar-link" data-page-link="referrals"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
@@ -64,7 +64,7 @@
     <section id="product-detail-section" class="content-section section-detail active">
       <div class="detail-nav-actions">
         <a href="/products.html" class="back-btn" style="text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Back to Fleet</a>
-        <a href="/index.html" class="back-btn" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Back to Home</a>
+        <a href="/" class="back-btn" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Back to Home</a>
       </div>
 
       <div class="strategy-rules-container-full">
@@ -77,7 +77,7 @@
         <h2 id="detail-title">EA Title</h2>
         <p id="detail-desc" class="detail-lead-desc">Detailed description...</p>
 
-        <h3 class="detail-sub-heading"><i class="fa-solid fa-list-check"></i> Strategy Rules &amp; Characteristics</h3>
+        <h3 class="detail-sub-heading"><i class="fa-solid fa-list-check"></i> Before you run it</h3>
         <div class="floating-rules-grid" id="characteristics-container"></div>
       </div>
 
@@ -96,7 +96,7 @@
               <h3><i class="fa-solid fa-chart-line"></i> Verified Performance</h3>
               <span id="myfxbook-live-pill" class="myfxbook-live-pill">LIVE</span>
             </div>
-            <p>Audited track record on Myfxbook.</p>
+            <p>Track record on Myfxbook.</p>
           </div>
 
           <div class="metrics-four-grid">
@@ -120,7 +120,7 @@
 
           <div class="myfxbook-chart-card">
             <div class="myfxbook-chart-header">
-              <span class="myfxbook-chart-title"><i class="fa-solid fa-chart-area"></i> Balance Curve ($)</span>
+              <span class="myfxbook-chart-title"><i class="fa-solid fa-chart-area"></i> Cumulative profit / loss (%)</span>
               <span id="myfxbook-chart-updated" class="myfxbook-chart-updated">Connecting to Myfxbook...</span>
             </div>
             <div id="myfxbook-chart-wrap" class="myfxbook-chart-wrap">
@@ -141,6 +141,8 @@
         </div>
       </div>
 
+      <section class="walk"><h2>How to get started</h2><ol><li><strong>Choose your access</strong><span>Try the free demo, buy a plan from 3 months, or claim it through a partner broker.</span></li><li><strong>Get your file and key</strong><span>Verify your email. After payment or approval we email your license key and .ex5 download link.</span></li><li><strong>Install in MetaTrader 5</strong><span>Open File, then Open Data Folder, and put the file in MQL5/Experts. Refresh the Navigator.</span></li><li><strong>Allow and attach</strong><span>Enable algorithmic trading, add the WebRequest address from your email, then drag the EA to a XAUUSD chart and enter your key.</span></li></ol></section>
+
       <div class="youtube-sliding-section">
         <h3><i class="fa-brands fa-youtube"></i> Historical Backtest &amp; Strategy Videos</h3>
         <p class="sub-box-caption">Scroll horizontally to watch backtest executions and setup walkthroughs.</p>
@@ -149,19 +151,19 @@
           <div class="video-thumb-card">
             <h4>Glisten Bars Inputs</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/BeJjmFJCcjU" title="Video 1" allowfullscreen></iframe>
+              <iframe src="https://www.youtube-nocookie.com/embed/BeJjmFJCcjU" title="Input settings walkthrough" allowfullscreen></iframe>
             </div>
           </div>
           <div class="video-thumb-card">
             <h4>Backtest 1</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/eaZ_Kz_bbvg" title="Video 2" allowfullscreen></iframe>
+              <iframe src="https://www.youtube-nocookie.com/embed/eaZ_Kz_bbvg" title="Backtest recording 1" allowfullscreen></iframe>
             </div>
           </div>
           <div class="video-thumb-card">
             <h4>Backtest 2</h4>
             <div class="video-wrapper-small">
-              <iframe src="https://www.youtube.com/embed/zmzs9QJ-dfc" title="Video 3" allowfullscreen></iframe>
+              <iframe src="https://www.youtube-nocookie.com/embed/zmzs9QJ-dfc" title="Backtest recording 2" allowfullscreen></iframe>
             </div>
           </div>
         </div>
@@ -173,7 +175,7 @@
     <div class="footer-container">
       <div class="footer-col footer-brand-col">
         <div class="footer-logo">Tradoquent</div>
-        <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
+        <p>Automated trading tools for MetaTrader 5. Trading carries a risk of loss.</p>
         <div class="footer-social-row" aria-label="Official community and results links">
           <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel"><i class="fa-brands fa-telegram"></i></a>
           <a href="https://discord.gg/6TP52hG5P" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
@@ -192,7 +194,7 @@
       <div class="footer-col">
         <h4>Navigation</h4>
         <ul class="footer-links">
-          <li><a href="/index.html" data-page-link="home">Home</a></li>
+          <li><a href="/" data-page-link="home">Home</a></li>
           <li><a href="/products.html" data-page-link="products">Expert Advisors</a></li>
           <li><a href="/signal-terminal.html" data-page-link="signal-terminal">Signal Terminal</a></li>
           <li><a href="/referrals.html" data-page-link="referrals">Referrals Plan</a></li>

@@ -15,14 +15,14 @@
   <script>
     (function(w,d,s,r,n){w.TrustpilotObject=n;w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)};
       a=d.createElement(s);a.async=1;a.src=r;a.type='text/java'+s;f=d.getElementsByTagName(s)[0];
-      f.parentNode.insertBefore(a,f)})(window,document,'script', 'https://invitejs.trustpilot.com/tp.min.js', 'tp');
+      localStorage.getItem('tq_consent')==='yes'&&f.parentNode.insertBefore(a,f)})(window,document,'script', 'https://invitejs.trustpilot.com/tp.min.js', 'tp');
     tp('register', 'rdMNgbDzwi9VfRaR');
   </script>
 </head>
 <body data-page="referrals">
   <header class="navbar">
     <div class="nav-left">
-      <a href="/index.html" class="logo brand-mark" style="text-decoration: none;" aria-label="Tradoquent Home">
+      <a href="/" class="logo brand-mark" style="text-decoration: none;" aria-label="Tradoquent Home">
         <img src="/images/brand.jpg" alt="Tradoquent logo" class="brand-logo-img">
         <span class="brand-wordmark">Tradoquent</span>
       </a>
@@ -40,7 +40,7 @@
       <button type="button" id="close-btn" class="close-btn" aria-label="Close Navigation">&times;</button>
     </div>
     <ul class="sidebar-links">
-      <li><a href="/index.html" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/" class="sidebar-link" data-page-link="home"><i class="fa-solid fa-house"></i> Home</a></li>
       <li><a href="/products.html" class="sidebar-link" data-page-link="products"><i class="fa-solid fa-robot"></i> Expert Advisors</a></li>
       <li><a href="/signal-terminal.html" class="sidebar-link" data-page-link="signal-terminal"><i class="fa-solid fa-chart-line"></i> Signal Terminal</a></li>
       <li><a href="/referrals.html" class="sidebar-link active" data-page-link="referrals"><i class="fa-solid fa-handshake"></i> Referrals Plan</a></li>
@@ -57,13 +57,13 @@
 
   <main class="main-container">
     <section id="referrals-section" class="content-section section-referrals active">
-      <a href="/index.html" class="back-btn light-back-btn" style="text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      <a href="/" class="back-btn light-back-btn" style="text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
 
       <div class="hero">
         <span class="editorial-kicker">IB Partner Program</span>
         <h1>Referrals Plan</h1>
         <p class="subtitle">
-          New traders who create accounts using our referral links or referral codes get offers to access our Expert Advisors for free. Each referral EA is tied strictly to <strong>1 trading account number</strong> for a lifetime—and whenever updates are released, eligible referral accounts can download updates. Choose your EA after submitting your details: automatic brokers verify directly through our backend, while manual brokers move to <strong>Pending Approval</strong> (up to 24 hours) with an email confirmation and persistent status for your account number and email together when you return.
+          New traders who create accounts using our referral links or referral codes get offers to access our Expert Advisors for free. Each referral EA is tied strictly to <strong>1 trading account number</strong> for a lifetime—and whenever updates are released, eligible referral accounts can download updates. <strong>Requirements:</strong> your broker account must be opened with our link or code, identity verification completed, and at least $500 deposited. We check these before approval. Choose your EA after submitting your details: automatic brokers verify directly through our backend, while manual brokers move to <strong>Pending Approval</strong> (up to 24 hours) with an email confirmation and persistent status for your account number and email together when you return.
         </p>
       </div>
 
@@ -91,7 +91,7 @@
     <div class="footer-container">
       <div class="footer-col footer-brand-col">
         <div class="footer-logo">Tradoquent</div>
-        <p>Institutional automated trading solutions engineered for MetaTrader 5 with strict risk controls and verified track records.</p>
+        <p>Automated trading tools for MetaTrader 5. Trading carries a risk of loss.</p>
         <div class="footer-social-row" aria-label="Official community and results links">
           <a href="https://t.me/tradoquent" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-telegram" title="Telegram Channel" aria-label="Telegram Channel"><i class="fa-brands fa-telegram"></i></a>
           <a href="https://discord.gg/6TP52hG5P" target="_blank" rel="noopener noreferrer" class="footer-social-btn social-discord" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
@@ -110,7 +110,7 @@
       <div class="footer-col">
         <h4>Navigation</h4>
         <ul class="footer-links">
-          <li><a href="/index.html" data-page-link="home">Home</a></li>
+          <li><a href="/" data-page-link="home">Home</a></li>
           <li><a href="/products.html" data-page-link="products">Expert Advisors</a></li>
           <li><a href="/signal-terminal.html" data-page-link="signal-terminal">Signal Terminal</a></li>
           <li><a href="/referrals.html" data-page-link="referrals">Referrals Plan</a></li>

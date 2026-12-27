@@ -121,7 +121,7 @@
       if (state.mode === 'tq') {
         note(''); state.view = 'tq';
         $('tq-feed-field').style.display = 'none'; setBars(true); syncIndButtons();
-        $('tq-credit-text').innerHTML = 'Tradoquent Chart built with <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts&trade;</a>. Draw with the left toolbar &mdash; your drawings and indicators are saved in this browser until you delete them. Signals are drawn automatically.';
+        $('tq-credit-text').innerHTML = 'Built with <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts</a>';
         return mountTq().catch(function (err) {
           destroyTq(); state.view = 'tv';
           note((err && err.message ? err.message : 'Candle data is not available.') + ' Showing the TradingView chart instead.');
@@ -133,7 +133,7 @@
     function renderTv() {
       root.setAttribute('data-tq-theme', state.theme);
       $('tq-feed-field').style.display = ''; setBars(false);
-      $('tq-credit-text').textContent = "Use the chart's own toolbar for indicators, drawing tools and symbol search. TradingView's free chart cannot save drawings after a refresh - use the Tradoquent chart for that. If a broker feed shows no data, TradingView does not allow that feed on free website charts - use OANDA or FXCM.";
+      $('tq-credit-text').textContent = '';
       mountTv($('tq-chart'), baseCfg(state.feed + ':' + state.symbol, state.tf, state.theme));
     }
     $('tq-mode-tv').addEventListener('click', function () { state.mode = 'tv'; persist(); renderChart(); });

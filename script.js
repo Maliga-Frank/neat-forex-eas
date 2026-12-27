@@ -4,7 +4,7 @@ const DEFAULT_VERIFY_COOLDOWN_SEC = 45;
 const TP_INVITE_STORAGE_PREFIX = 'tq_tp_invited_v1_';
 
 const PAGE_ROUTES = {
-  home: '/index.html',
+  home: '/',
   products: '/products.html',
   'ea-detail': '/ea.html',
 'signal-terminal': '/signal-terminal.html',
@@ -81,7 +81,7 @@ const EAPRODUCTS = [
     id: 'glisten-bars',
     live: true,
     name: 'Glisten Bars',
-    badge: 'Live · Best Seller',
+    badge: 'Live',
     pair: 'XAUUSD',
     strategyType: 'Breakout',
     returnTimeframe: 'Daily',
@@ -91,8 +91,8 @@ const EAPRODUCTS = [
     price6Months: '360.00',
     price1Year: '680.00',
     priceOnce: '1200.00',
-    shortDesc: 'A breakout EA designed for Gold that places pending orders beyond confirmed swing points with strict drawdown control.',
-    desc: 'Glisten Bars reads the XAUUSD chart for confirmed swing highs and lows that are still intact in multiple timeframes, then places buy-stop and sell-stop orders just beyond them, so a trade opens only if price actually breaks the level. Every order carries its own stop loss and take profit, and unfilled orders expire on their own. ',
+    shortDesc: 'A Gold breakout EA that trades only when price breaks a confirmed level.',
+    desc: 'Glisten Bars looks for swing highs and lows on XAUUSD that are still intact on several timeframes. It places buy-stop and sell-stop orders just beyond them, so a trade opens only if price breaks the level. Each order has a stop loss and take profit, and unfilled orders expire.',
     img: '/images/glisten-bars.jpg',
     myfxbookAccountId: '12356141',
     myfxbookUrl: 'https://www.myfxbook.com/portfolio/glisten-bars-cents/12356141',
@@ -101,20 +101,19 @@ const EAPRODUCTS = [
     monthly: '--',
     dd: '--',
     characteristics: [
-      { text: 'Optimized strictly for XAUUSD (Gold).', type: 'dos' },
-      { text: 'Built in timeframes therefore works the same when placed on any timeframe.', type: 'dos' },
-      { text: 'Built-in automated news filter pauses trading before high-impact FOMC releases.', type: 'dos' },
-      { text: 'Works for any broker, best for ECN broker with raw spreads.', type: 'dos' },
-      { text: 'Recommended Minimum balance is 600$.', type: 'dos' },
-      { text: 'Backtest based on real ticks before using real account.', type: 'dos' },
-      { text: 'Do not use inputs that are not favourable with your balance.', type: 'dont' },
-      { text: 'Do not manually override automated stop-loss thresholds during trades.', type: 'dont' }
+      { text: 'Trades XAUUSD (Gold) only. It works the same on any chart timeframe.', type: 'dos' },
+      { text: 'Recommended minimum balance: $600.', type: 'dos' },
+      { text: 'Works with any broker. A raw-spread ECN account suits it best.', type: 'dos' },
+      { text: 'Includes a news filter that pauses trading before FOMC releases.', type: 'dos' },
+      { text: 'Backtest on real ticks and try a demo account before going live.', type: 'dos' },
+      { text: 'Keep the lot settings suited to your balance.', type: 'dont' },
+      { text: 'Do not move or remove the stop loss by hand during a trade.', type: 'dont' }
     ]
   },
   {
     id: 'validator',
     live: false,
-    name: 'Validator',
+    name: 'Validator System',
     badge: 'Coming Soon',
     pair: 'To be announced',
     strategyType: 'To be announced',
@@ -139,7 +138,7 @@ const BROKER_PARTNERS = [
   {
     id: 'exness',
     name: 'Exness',
-    verificationMode: 'automatic',
+    verificationMode: 'manual',
     logo: '/images/broker-exness.jpg',
     referralUrl: 'https://one.toexness.com/boarding/sign-up/a/10kxpmq2kh',
     referralCode: '10kxpmq2kh',
@@ -414,6 +413,7 @@ function renderReferralBrokerCard(broker, eaOptionsHtml) {
           </div>
         </div>
 
+        <label class="consent"><input type="checkbox" required> I agree to the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>.</label>
         <div id="ref-code-panel-${broker.id}" class="code-verify-panel hidden">
           <label for="ref-code-input-${broker.id}">Enter 6-Digit Code Sent to Your Email</label>
           <div class="email-verify-row">
@@ -444,6 +444,7 @@ function initReferralBrokers() {
   const autoBrokers = brokersSorted.filter(b => b.verificationMode === 'automatic');
   const manualBrokers = brokersSorted.filter(b => b.verificationMode === 'manual');
 
+  autoContainer.parentElement.hidden = !autoBrokers.length;
   autoContainer.innerHTML = autoBrokers.map(b => renderReferralBrokerCard(b, eaOptionsHtml)).join('');
   manualContainer.innerHTML = manualBrokers.map(b => renderReferralBrokerCard(b, eaOptionsHtml)).join('');
 }
@@ -671,12 +672,11 @@ function initCopyTradeBrokers() {
           </div>
           <div class="broker-links-col">
             <p class="broker-copy-note">${broker.copyNote}</p>
-            <div class="broker-copy-actions">
-              ${(broker.copySignals && broker.copySignals.length)
-                ? broker.copySignals.map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="btn buy broker-copy-btn"><i class="fa-solid fa-copy"></i> ${sig.name}</a>`).join('')
-                : `<button type="button" class="btn demo broker-copy-btn" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')"><i class="fa-regular fa-clock"></i> Coming Soon</button>`}
-            </div>
           </div>
+        </div>
+        <div class="copy-signal-list">
+          ${(broker.copySignals || []).map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="copy-signal"><span>${sig.name}</span><strong><i class="fa-solid fa-copy"></i> Click to copy ${sig.name.replace(/ \(.*/, '')}</strong></a>`).join('')
+            || `<button type="button" class="btn demo" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')">Coming soon</button>`}
         </div>
         <div id="copy-soon-notice-${broker.id}" class="copy-soon-feedback hidden" role="status" aria-live="polite"></div>
       </div>
@@ -928,6 +928,9 @@ function resetFilters() {
 }
 
 function formatBalanceUsd(val) {
+  return `${Number(val || 0).toFixed(2)}%`;
+}
+function unusedUsd(val) {
   const num = Number(val || 0);
   const absFormatted = Math.abs(num).toLocaleString('en-US', {
     minimumFractionDigits: 2,
@@ -966,12 +969,12 @@ function renderMyfxbookGrowthChart(points, meta = {}) {
 
     return {
       date: pt.date || `Day ${idx + 1}`,
-      balance: Number(currentBalance.toFixed(2))
+      balance: Number(pt.gain) || 0
     };
   });
 
   const normalized = balanceSeries.length === 1
-    ? [{ date: balanceSeries[0].date, balance: Number(rawStart) || 0 }, balanceSeries[0]]
+    ? [{ date: balanceSeries[0].date, balance: 0 }, balanceSeries[0]]
     : balanceSeries;
 
   const width = 460;
@@ -1012,7 +1015,7 @@ function renderMyfxbookGrowthChart(points, meta = {}) {
   const midVal = (maxVal + minVal) / 2;
 
   chartWrap.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" class="myfxbook-svg-chart" role="img" aria-label="Myfxbook Balance Curve">
+    <svg viewBox="0 0 ${width} ${height}" class="myfxbook-svg-chart" role="img" aria-label="Cumulative profit or loss">
       <defs>
         <linearGradient id="mfxGrowthFill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
@@ -1102,6 +1105,7 @@ function initEaDetailPage() {
     return;
   }
 
+  if (params.get('id') && requestedId !== ea.id) { window.location.replace(getEaUrl(ea.id)); return; }
   currentSelectedId = ea.id;
   document.title = `${ea.name} | Tradoquent`;
   let canonicalEl = document.querySelector('link[rel="canonical"]');
@@ -1153,15 +1157,6 @@ function initEaDetailPage() {
         </div>
         <div class="tier-btn-right">
           <a href="${apiUrl(`/api/download-demo/${ea.id}`)}" class="btn demo"><i class="fa-solid fa-download"></i> Demo</a>
-        </div>
-      </div>
-      <div class="price-tier-row">
-        <div class="tier-info-left">
-          <span class="tier-title-label">Monthly</span>
-          <span class="tier-price-val">$${ea.priceMonthly} / mo</span>
-        </div>
-        <div class="tier-btn-right">
-          <button type="button" class="btn buy" onclick="openCheckout('${ea.id}', '${ea.priceMonthly}', 'Monthly Subscription')"><i class="fa-solid fa-shield-halved"></i> Subscribe</button>
         </div>
       </div>
       <div class="price-tier-row">
@@ -1408,7 +1403,7 @@ function openCheckout(productId, price, tierName) {
   };
 
   document.getElementById('modal-product-title').innerText = `${ea.name} - ${tierName}`;
-  document.getElementById('modal-product-price').innerText = `$${price} USD`;
+  document.getElementById('modal-product-price').innerHTML = `$${Number(price).toFixed(2)} USD<small class="consent">By paying you agree to the <a href="/terms.html">Terms</a>, <a href="/refund.html">Refund Policy</a> and <a href="/privacy.html">Privacy Policy</a>.</small>`;
 
   const emailInput = document.getElementById('checkout-email');
   const codeInput = document.getElementById('checkout-code-input');
@@ -1644,7 +1639,6 @@ function finalizeSuccessfulOrder(data) {
     tags: ['purchase', currentCheckoutState.productId]
   });
 
-  showPurchasePulse(currentCheckoutState.price);
 }
 
 function closeCheckout() {
@@ -1676,4 +1670,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (checkoutEmailEl) {
     checkoutEmailEl.addEventListener('input', onCheckoutEmailInput);
   }
+});
+document.addEventListener('DOMContentLoaded', () => {
+  try { if (localStorage.getItem('tq_consent')) return; } catch { return; }
+  const bar = document.createElement('div');
+  bar.className = 'cookie-bar';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Cookie choice');
+  bar.innerHTML = '<p>Allow Trustpilot review invitations? Other parts of the site work either way. <a href="/privacy.html">Details</a></p><button type="button" class="btn demo" data-c="yes">Allow</button><button type="button" class="btn demo" data-c="no">Reject</button>';
+  bar.addEventListener('click', (e) => {
+    const c = e.target.dataset.c;
+    if (!c) return;
+    localStorage.setItem('tq_consent', c);
+    bar.remove();
+    if (c === 'yes') location.reload();
+  });
+  document.body.appendChild(bar);
 });

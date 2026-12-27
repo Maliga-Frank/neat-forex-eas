@@ -15,7 +15,7 @@
 
   --ink-primary: #141A17;
   --ink-soft: #44443c;
-  --ink-muted: #7E7869;
+  --ink-muted: #696456;
   --ink-on-dark: #f0efed;
   --ink-on-dark-muted: #d6dde6;
 
@@ -3090,3 +3090,26 @@ pre,
 
 /* Copy trading: signal buttons */
 .broker-copy-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;width:100%;background:var(--border-line);border:1px solid var(--border-line)}
+.svc-grid a{display:grid;grid-template-columns:2rem 1fr;gap:.1rem .7rem;padding:1.2rem;background:var(--surface-card);color:var(--ink-primary);text-decoration:none}
+.svc-grid a:hover,.svc-grid a:focus-visible{background:var(--brand-primary-tint)}
+.svc-grid i{grid-row:span 2;font-size:1.3rem;color:var(--brand-primary);align-self:center}
+.svc-grid span{font-size:.85rem;color:var(--ink-soft)}
+.copy-signal-list{display:flex;flex-direction:column;gap:.6rem;padding-top:1rem}
+.copy-signal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;padding:1rem;border-radius:12px;background:var(--surface-dark);color:var(--ink-on-dark);text-decoration:none}
+.copy-signal strong{color:#4ade80}
+.floating-rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.consent{display:block;font:400 .8rem/1.5 var(--font-body);color:var(--ink-soft)}
+.cookie-bar{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:2000;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem;background:var(--surface-card);border:1px solid var(--ink-primary);border-radius:12px}
+.cookie-bar p{flex:1 1 260px}
+.section-detail .strategy-rules-container-full{background:var(--surface-card);border-color:var(--border-line);color:var(--ink-primary)}
+.section-detail .strategy-rules-container-full h2,.section-detail .detail-lead-desc,.section-detail .detail-sub-heading{color:var(--ink-primary)}
+.section-detail .detail-top-header .detail-xau-tag{background:var(--xau-tag-light-bg);color:var(--xau-tag-light-text)}
+.section-detail .floating-rule-card{background:var(--surface-paper);color:var(--ink-primary);border-color:var(--border-line)}
+.walk{margin-bottom:1.75rem}
+.walk h2{font:400 2rem var(--font-display);margin-bottom:.8rem}
+.walk ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;padding-left:1.2rem}
+.walk li span{display:block;color:var(--ink-soft);font-size:.9rem}
