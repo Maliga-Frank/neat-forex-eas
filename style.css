@@ -3136,19 +3136,10 @@ a[href^="mailto:"]:not(.support-email-link){display:inline-block;padding:.15rem 
 
 .cookie-bar.resume-bar{top:5rem;bottom:auto}
 
-/* EA showcase: fits beside the picture without making the boxes taller */
-.svc-grid .floating-ea-showcase { flex-wrap: nowrap; gap: 0.8rem; height: 84px; overflow: hidden; }
+/* EA showcase: words beside the picture, full description shown */
+.svc-grid .floating-ea-showcase { flex-wrap: nowrap; gap: 0.8rem; }
 .svc-grid .floating-ea-photo-wrap { width: 92px; height: 72px; }
 .svc-grid .floating-ea-words { flex: 1; min-width: 0; gap: 0; }
 .svc-grid .floating-ea-type { display: none; }
 .svc-grid .floating-ea-name { font-size: 1.2rem; }
-.svc-grid .floating-ea-short-desc {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-
-
+.svc-grid .floating-ea-short-desc { font-size: 0.75rem; line-height: 1.35; }
