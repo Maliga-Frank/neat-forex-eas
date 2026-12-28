@@ -56,56 +56,7 @@
       <div class="hero">
         <span class="editorial-kicker">Available Systems</span>
         <h1>Expert Advisor Fleet</h1>
-        <p class="subtitle">Filter our institutional algorithms by name, asset pair, MQL5 strategy type (Hedging, Martingale, Averaging), or budget range.</p>
-      </div>
-
-      <div class="filter-toolbar">
-        <button type="button" id="filter-toggle-btn" class="filter-toggle-btn" aria-expanded="false" aria-controls="filter-drawer">
-          <i class="fa-solid fa-sliders"></i>
-          <span>Filters</span>
-          <span id="active-filter-count" class="filter-count-pill hidden">0</span>
-          <i id="filter-chevron" class="fa-solid fa-chevron-down filter-chevron"></i>
-        </button>
-        <button type="button" class="reset-filter-btn inline-reset-btn" onclick="resetFilters()">Reset</button>
-      </div>
-
-      <div id="filter-drawer" class="filter-drawer">
-        <div class="filter-bar">
-          <div class="filter-group">
-            <label for="filter-name">Search by Name</label>
-            <input type="text" id="filter-name" placeholder="e.g. Glisten Bars, Trend..." oninput="filterProducts()">
-          </div>
-          <div class="filter-group">
-            <label for="filter-strategy">Strategy Type</label>
-            <select id="filter-strategy" onchange="filterProducts()">
-              <option value="all">All Strategies</option>
-              <option value="Scalper">Scalper</option>
-              <option value="Trend">Trend Following</option>
-              <option value="Averaging">Averaging / Grid</option>
-              <option value="Hedging">Hedging</option>
-              <option value="Martingale">Martingale</option>
-              <option value="Breakout">Breakout</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-pair">Currency Pair</label>
-            <select id="filter-pair" onchange="filterProducts()">
-              <option value="all">All Assets</option>
-              <option value="XAUUSD">XAUUSD (Gold)</option>
-              <option value="EURUSD">EURUSD / GBPUSD</option>
-              <option value="Multi">Multi-Currency</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-budget">Budget Range</label>
-            <select id="filter-budget" onchange="filterProducts()">
-              <option value="all">All Budgets</option>
-              <option value="0-150">$0 - $150</option>
-              <option value="151-200">$151 - $200</option>
-              <option value="201-500">$201 - $500</option>
-            </select>
-          </div>
-        </div>
+        <p class="subtitle">We offer MetaTrader 5 Expert Advisors for multiple markets, including gold and currency pairs, built around different strategies and account sizes. Choose a system below to see how it trades, its track record and pricing.</p>
       </div>
 
       <div id="products-grid-container" class="products-grid"></div>

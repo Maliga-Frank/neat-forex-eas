@@ -3146,3 +3146,16 @@ a[href^="mailto:"]:not(.support-email-link){display:inline-block;padding:.15rem 
 .ea-card-points{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;width:100%;text-align:center}
 .ea-card-points li{border-top:1px solid #C9A45C;padding-top:.8rem;color:#d6dde6;font-size:.9rem}
 .ea-card-points strong{display:block;color:#fff;margin-bottom:.25rem}
+
+/* Page headings start at the left, in line with the Back button */
+body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-page="copy-trading"] .hero,body[data-page="contact"] .hero,body[data-page="knowledge-hub"] .hero{margin-left:0!important;margin-right:auto!important;align-self:flex-start;text-align:left}
+/* Homepage opening screen */
+.home-stage-inner.tq-lead{min-height:calc(100svh - 100px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:1.6rem}
+.tq-lead .home-hero-copy{text-align:left;margin:0;max-width:900px}
+.tq-lead .home-hero-copy h1{text-align:left;font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.05}
+.tq-lead .home-hero-copy .subtitle{text-align:left;margin-left:0;max-width:640px}
+.lead-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.lead-facts{list-style:none;padding:1.6rem 0 0;margin:0;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;border-top:1px solid #C9A45C}
+.lead-facts li{color:var(--ink-soft);line-height:1.6}
+.lead-facts strong{display:block;color:var(--ink-primary);margin-bottom:.3rem}
+.svc-title{font:400 2.4rem var(--font-display);margin-bottom:1.2rem}
