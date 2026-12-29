@@ -3159,3 +3159,18 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
 .lead-facts li{color:var(--ink-soft);line-height:1.6}
 .lead-facts strong{display:block;color:var(--ink-primary);margin-bottom:.3rem}
 .svc-title{font:400 2.4rem var(--font-display);margin-bottom:1.2rem}
+
+/* Opening screen */
+.tq-lead .home-hero-copy h1{font-size:clamp(3rem,7.5vw,6rem)}
+.tq-lead .home-hero-copy .subtitle{font-size:clamp(1.05rem,1.6vw,1.35rem);max-width:760px}
+.tq-lead .floating-ea-showcase{width:100%;max-width:none;margin:0;flex-wrap:nowrap;gap:1.4rem;padding:1.4rem 0;border-top:1px solid #C9A45C}
+.tq-lead .floating-ea-photo-wrap{width:clamp(120px,28vw,280px);height:auto;aspect-ratio:4/3}
+.tq-lead .floating-ea-words{flex:1;min-width:0}
+.tq-lead .floating-ea-name{font-size:clamp(1.5rem,3vw,2.4rem)}
+.tq-lead .floating-ea-short-desc{font-size:clamp(.9rem,1.4vw,1.15rem)}
+/* What you can do here: dark navy boxes, soft gold light */
+.svc-grid a{background:linear-gradient(#152030,#152030) padding-box,conic-gradient(from var(--a),#6f603f 0 65%,#C9A45C 80%,#E6CF9A 88%,#6f603f) border-box;color:#fff}
+.svc-grid a:hover,.svc-grid a:focus-visible{background:linear-gradient(#1d2c42,#1d2c42) padding-box,linear-gradient(#C9A45C,#C9A45C) border-box}
+.svc-grid span{color:#b8c2d1}
+.svc-grid i{color:#E6CF9A}
+@media (min-width:1000px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
