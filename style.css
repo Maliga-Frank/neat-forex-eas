@@ -3196,3 +3196,26 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
 .svc-grid a:nth-child(3n){animation-duration:7s;animation-direction:reverse}
 .svc-grid a:hover,.svc-grid a:focus-visible{background:linear-gradient(#1d2c42,#1d2c42) padding-box,linear-gradient(#C9A45C,#C9A45C) border-box}
 @media (prefers-reduced-motion:reduce){.svc-grid a{animation:none}}
+
+/* First screen: title near the top, EA picture near the bottom */
+.home-stage-band.band-shade-overview:has(.tq-lead){min-height:0;padding:0 1.25rem}
+.home-stage-inner.tq-lead{min-height:calc(100vh - 90px);min-height:calc(100svh - 90px);justify-content:flex-start;align-items:center;text-align:center;gap:0;padding:clamp(1.2rem,4vh,3rem) 0 clamp(1rem,3vh,2rem)}
+.tq-lead .home-hero-copy{margin:0 auto;max-width:1000px;text-align:center}
+.tq-lead .home-hero-copy h1{text-align:center;font-size:clamp(2.4rem,min(9vw,9vh),5rem);margin:0 0 clamp(.8rem,2.5vh,1.4rem)}
+.tq-lead .home-hero-copy .subtitle{text-align:center;margin:0 auto;max-width:760px;font-size:clamp(1.2rem,min(5vw,3vh),1.5rem);line-height:1.6}
+.tq-lead .floating-ea-showcase{margin:auto 0 0;justify-content:center;text-align:left;width:100%;max-width:900px}
+.tq-lead .floating-ea-photo-wrap{height:clamp(140px,30vh,300px);width:auto;max-width:45%}
+.tq-lead .floating-ea-words{flex:0 1 420px}
+@media (max-width:600px){
+  .tq-lead .floating-ea-showcase{flex-direction:column;text-align:center;gap:.6rem;padding-top:1rem}
+  .tq-lead .floating-ea-photo-wrap{width:100%;max-width:340px;height:clamp(150px,28vh,260px);aspect-ratio:auto}
+  .tq-lead .floating-ea-words{flex:none;width:100%;align-items:center;min-height:6.5rem}
+}
+@media (max-width:600px){
+  .tq-lead .floating-ea-photo-wrap{height:clamp(130px,23vh,240px)}
+  .tq-lead .home-hero-copy .subtitle{font-size:clamp(1.05rem,4.8vw,1.25rem);line-height:1.55}
+}
+@media (min-width:900px){
+  .tq-lead .floating-ea-name{font-size:clamp(1.8rem,4.6vh,2.6rem)}
+  .tq-lead .floating-ea-short-desc{font-size:clamp(1.05rem,2.5vh,1.35rem)}
+}
