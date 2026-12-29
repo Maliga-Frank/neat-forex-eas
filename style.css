@@ -3174,3 +3174,25 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
 .svc-grid span{color:#b8c2d1}
 .svc-grid i{color:#E6CF9A}
 @media (min-width:1000px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* First screen: title, words and EA picture all fit on one screen, no dividing line */
+.band-shade-overview:has(.tq-lead){padding-top:1rem;padding-bottom:1rem}
+.home-stage-inner.tq-lead{min-height:calc(100vh - 140px);min-height:calc(100svh - 140px);justify-content:center;gap:clamp(1rem,3vh,2rem)}
+.tq-lead .home-hero-copy h1{font-size:clamp(2rem,min(5vw,8vh),4.4rem);margin-bottom:.6rem}
+.tq-lead .home-hero-copy .subtitle{font-size:clamp(.95rem,min(1.4vw,2.4vh),1.2rem);margin-bottom:0}
+.tq-lead .floating-ea-showcase{border:0;padding:0}
+.tq-lead .floating-ea-photo-wrap{width:auto;height:clamp(110px,30vh,280px);aspect-ratio:4/3;max-width:40%}
+.tq-lead .floating-ea-name{font-size:clamp(1.3rem,min(2.6vw,4.4vh),2.1rem)}
+.tq-lead .floating-ea-short-desc{font-size:clamp(.85rem,min(1.2vw,2.2vh),1.05rem)}
+@media (max-width:600px){
+  .tq-lead .floating-ea-showcase{gap:.8rem}
+  .tq-lead .floating-ea-photo-wrap{width:38%;height:auto}
+}
+/* Referral brokers: no boxes, just picture and words */
+.broker-stationary-card{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+/* Moving soft gold light around the service boxes */
+.svc-grid a{border-width:3px;background:linear-gradient(#152030,#152030) padding-box,conic-gradient(from var(--a),#3a3a3c 0 55%,#C9A45C 75%,#FFE7A8 85%,#C9A45C 92%,#3a3a3c) border-box;animation:orbit 4s linear infinite}
+.svc-grid a:nth-child(2n){animation-duration:5.5s;animation-delay:-2s}
+.svc-grid a:nth-child(3n){animation-duration:7s;animation-direction:reverse}
+.svc-grid a:hover,.svc-grid a:focus-visible{background:linear-gradient(#1d2c42,#1d2c42) padding-box,linear-gradient(#C9A45C,#C9A45C) border-box}
+@media (prefers-reduced-motion:reduce){.svc-grid a{animation:none}}
