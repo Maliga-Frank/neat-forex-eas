@@ -226,20 +226,33 @@
         '<button type="button" class="tq-link-btn" data-view="' + esc(s.signalId) + '"><i class="fa-solid fa-chart-line"></i> Show on chart</button>' +
         '</div>';
     }
+    function olderButton(show) {
+      var btn = $('tq-older');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button'; btn.id = 'tq-older'; btn.className = 'btn demo'; btn.textContent = 'Show older trades';
+        btn.style.marginTop = '.8rem';
+        btn.addEventListener('click', function () { state.limit = state.signals.length + 30; loadSignals(); });
+        $('tq-signals').insertAdjacentElement('afterend', btn);
+      }
+      btn.hidden = !show;
+    }
     function renderSignals() {
       var sel = state.selected || [];
       var list = state.signals.filter(function (s) { return sel.indexOf(s.indicatorId) > -1; });
       var c = { OPEN: 0, WIN: 0, LOSS: 0, BE: 0 }, net = 0;
-      list.forEach(function (s) { c[s.status] = (c[s.status] || 0) + 1; if (s.status !== 'OPEN') net += Number(s.pips) || 0; });
+      var weekAgo = Date.now() - 7 * 86400000;
+      olderButton(sel.length && (!state.limit || state.signals.length >= state.limit));
+      list.filter(function (s) { return s.status === 'OPEN' || new Date(s.createdAt).getTime() >= weekAgo; }).forEach(function (s) { c[s.status] = (c[s.status] || 0) + 1; if (s.status !== 'OPEN') net += Number(s.pips) || 0; });
       var decided = c.WIN + c.LOSS;
-      $('st-total').textContent = list.length; $('st-win').textContent = c.WIN; $('st-loss').textContent = c.LOSS; $('st-be').textContent = c.BE;
+      $('st-total').textContent = c.OPEN + c.WIN + c.LOSS + c.BE || 0; $('st-win').textContent = c.WIN; $('st-loss').textContent = c.LOSS; $('st-be').textContent = c.BE;
       $('st-rate').textContent = decided ? Math.round(c.WIN / decided * 100) + '%' : '—';
       $('st-pips').textContent = (net > 0 ? '+' : '') + net.toFixed(1);
       var shown = list.filter(function (s) { return state.filter === 'ALL' || s.status === state.filter; });
       var box = $('tq-signals');
       if (state.error && !state.loaded) { box.innerHTML = '<div class="tq-empty">Signals are temporarily unavailable. Please refresh in a moment.</div>'; return; }
       if (!sel.length) { box.innerHTML = '<div class="tq-empty">Select a signal source to see its trades.</div>'; return; }
-      if (!shown.length) { box.innerHTML = '<div class="tq-empty">No trades in the last 7 days for this selection. New trades appear here automatically.</div>'; return; }
+      if (!shown.length) { box.innerHTML = '<div class="tq-empty">No trades to show for this selection. New trades appear here automatically.</div>'; return; }
       box.innerHTML = '<div class="tq-table-wrap"><table class="tq-table"><thead><tr><th>Opened</th><th>Trade #</th><th>Pair</th><th>Side</th><th>Entry</th><th>SL</th><th>TP</th><th>Status</th><th>Pips</th></tr></thead><tbody>' +
         shown.map(function (s) {
           var side = String(s.side).toUpperCase(), open = !!state.open[s.signalId];
@@ -271,7 +284,7 @@
     });
 
     function loadSignals() {
-      var q = '/api/signals?days=7&limit=300&indicators=' + encodeURIComponent((state.selected || []).join(','));
+      var q = '/api/signals?' + (state.limit ? 'days=3650&limit=' + state.limit : 'days=7&limit=300') + '&indicators=' + encodeURIComponent((state.selected || []).join(','));
       return getJson(q).then(function (d) { state.signals = d.signals || []; state.loaded = true; state.error = false; })
         .catch(function () { state.error = true; })
         .then(function () { renderSignals(); if (state.view === 'tq' && tq) tq.setSignals(tqSignals()); });
