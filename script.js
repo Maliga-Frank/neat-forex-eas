@@ -137,6 +137,7 @@ const EAPRODUCTS = [
 const BROKER_PARTNERS = [
   {
     id: 'exness',
+    perks: 'Perks: fast withdrawals and swap-free account options.',
     name: 'Exness',
     verificationMode: 'manual',
     logo: '/images/broker-exness.jpg',
@@ -147,6 +148,7 @@ const BROKER_PARTNERS = [
   },
   {
     id: 'hfm',
+    perks: 'Perks: deposit bonuses, contests and copy trading.',
     name: 'HFM',
     verificationMode: 'manual',
     logo: '/images/broker-hfm.jpg',
@@ -160,6 +162,7 @@ const BROKER_PARTNERS = [
   },
   {
     id: 'tickmill',
+    perks: 'Perks: raw-spread accounts and trading promotions.',
     name: 'Tickmill',
     verificationMode: 'manual',
     logo: '/images/broker-tickmill.jpg',
@@ -167,6 +170,18 @@ const BROKER_PARTNERS = [
     referralCode: 'IB41276012',
     supportsCopyTrade: true,
     copyNote: 'Competitive commission structure and tight spreads on major pairs.'
+  },
+  {
+    id: 'xm',
+    perks: 'Perks: deposit bonuses and trading competitions.',
+    name: 'XM',
+    verificationMode: 'manual',
+    logo: '/images/broker-xm.jpg',
+    referralUrl: 'https://www.xmglobal.com/referral?token=FqWBmcm12K274T7_p2h9-Q',
+    referralCode: 'RAFE63CMN',
+    supportsCopyTrade: true,
+    copyNote: 'Copy trading with XM is coming soon.',
+    copySignals: []
   }
 ];
 
@@ -373,6 +388,7 @@ function renderReferralBrokerCard(broker, eaOptionsHtml) {
           <h3 class="broker-title">${broker.name}</h3>
         </div>
         <div class="broker-links-col">
+          <p class="broker-copy-note">${broker.perks} Availability depends on your country and the broker's terms.</p>
           <div class="broker-register-cta-wrap">
             <a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="broker-register-cta-btn">
               <i class="fa-solid fa-arrow-up-right-from-square"></i> Click here to register
@@ -675,7 +691,8 @@ function initCopyTradeBrokers() {
           </div>
         </div>
         <div class="copy-signal-list">
-          ${(broker.copySignals || []).map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="copy-signal"><span>${sig.name}</span><strong class="btn buy"><i class="fa-solid fa-copy"></i> Click to copy ${sig.name.replace(/ \(.*/, '')}</strong></a>`).join('')
+          ${(broker.copySignals || []).length ? `<a href="${broker.referralUrl}" target="_blank" rel="noopener noreferrer" class="copy-signal"><span>First, open your ${broker.name} account</span><strong class="btn buy">Click to register</strong></a>` : ''}
+          ${(broker.copySignals || []).map(sig => `<a href="${sig.url}" target="_blank" rel="noopener noreferrer" class="copy-signal"><span>${sig.name}</span><strong class="btn buy"><i class="fa-solid fa-copy"></i> Click to copy</strong></a>`).join('')
             || `<button type="button" class="btn demo" onclick="showCopyComingSoonNotice('${broker.id}', '${safeName}')">Coming soon</button>`}
         </div>
         <div id="copy-soon-notice-${broker.id}" class="copy-soon-feedback hidden" role="status" aria-live="polite"></div>
