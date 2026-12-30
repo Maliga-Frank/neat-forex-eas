@@ -3238,3 +3238,23 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
   .tq-lead .home-hero-copy h1{font-size:clamp(3rem,4.6vw,4.8rem)}
   .tq-lead .home-hero-copy .subtitle{font-size:1.3rem}
 }
+
+/* First screen: words start at the left, partner brokers fill the bottom */
+.home-stage-inner.tq-lead{justify-items:start;text-align:left;align-content:space-between}
+.tq-lead .home-hero-copy,.tq-lead .home-hero-copy h1,.tq-lead .home-hero-copy .subtitle{text-align:left;margin-left:0}
+.tq-lead .floating-ea-showcase{text-align:left;max-width:520px}
+.tq-lead .floating-ea-words{align-items:flex-start}
+.lead-partners{grid-column:1/-1;width:100%;border-top:1px solid rgba(230,207,154,.3);padding-top:1rem}
+.lead-partners p{color:#E6CF9A;font:600 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.lead-partners div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.lead-partners span{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:#fff;font-weight:600;font-size:.9rem}
+.lead-partners img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+@media (max-width:600px){
+  .home-stage-inner.tq-lead{gap:1rem;padding:1.2rem 0}
+  .tq-lead .home-hero-copy h1{font-size:clamp(2rem,8vw,2.6rem)}
+  .tq-lead .home-hero-copy .subtitle{font-size:1.02rem;line-height:1.55}
+  .tq-lead .floating-ea-photo-wrap{height:clamp(110px,18svh,200px)}
+  .tq-lead .floating-ea-words{min-height:5.6rem}
+  .lead-partners div{gap:.4rem}
+  .lead-partners span{flex-direction:column;font-size:.75rem;gap:.3rem}
+}

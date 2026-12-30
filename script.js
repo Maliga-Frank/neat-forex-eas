@@ -148,7 +148,7 @@ const BROKER_PARTNERS = [
   },
   {
     id: 'hfm',
-    perks: 'Perks: deposit bonuses, contests and copy trading.',
+    perks: 'Perks: deposit bonus.',
     name: 'HFM',
     verificationMode: 'manual',
     logo: '/images/broker-hfm.jpg',
@@ -162,7 +162,7 @@ const BROKER_PARTNERS = [
   },
   {
     id: 'tickmill',
-    perks: 'Perks: raw-spread accounts and trading promotions.',
+    perks: 'Perks: free trading tool subscriptions when you reach the required trading volume (lots).',
     name: 'Tickmill',
     verificationMode: 'manual',
     logo: '/images/broker-tickmill.jpg',
