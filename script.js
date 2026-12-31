@@ -139,7 +139,7 @@ const BROKER_PARTNERS = [
     id: 'exness',
     perks: 'Perks: fast withdrawals and swap-free account options.',
     name: 'Exness',
-    verificationMode: 'manual',
+    verificationMode: 'automatic',
     logo: '/images/broker-exness.jpg',
     referralUrl: 'https://one.toexness.com/boarding/sign-up/a/10kxpmq2kh',
     referralCode: '10kxpmq2kh',
