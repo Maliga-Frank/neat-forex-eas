@@ -3258,3 +3258,17 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
   .lead-partners div{gap:.4rem}
   .lead-partners span{flex-direction:column;font-size:.75rem;gap:.3rem}
 }
+
+/* Referral and copy trading: two cards */
+.home-partner{background:#EFECE2;padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4vw,3rem)}
+.home-partner .home-stage-inner{display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:1180px;width:100%;margin:0 auto}
+.partner-card{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;background:var(--surface-card);border:1px solid var(--border-line);border-top:3px solid #C9A45C;border-radius:18px;padding:clamp(1.3rem,3vw,2.4rem);text-align:left;min-width:0}
+.partner-card h2{font:400 clamp(2rem,3vw,2.7rem)/1.1 var(--font-display);margin:0}
+.partner-card p,.partner-card li{color:var(--ink-soft);line-height:1.6;margin:0}
+.partner-card ul,.partner-card ol{margin:0;padding-left:1.2rem;display:grid;gap:.4rem}
+.partner-card small{color:var(--ink-muted)}
+.partner-card .btn{margin-top:auto}
+.partner-card #broker-stationary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:100%;margin:0}
+@media (min-width:900px){.home-partner .home-stage-inner{grid-template-columns:1fr 1fr;align-items:stretch}}
+/* Phone: the dark first screen covers the whole display */
+@media (max-width:600px){.home-stage-inner.tq-lead{min-height:calc(100vh - 60px);align-content:space-between}}
