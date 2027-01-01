@@ -3297,3 +3297,9 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
   .tq-lead .floating-ea-photo-wrap img{width:100%;height:100%;object-fit:cover}
   .tq-lead .floating-ea-words{flex:none}
 }
+
+/* Phone: a medium-sized EA picture, centred in the spare space */
+@media (max-width:600px){
+  .tq-lead .floating-ea-showcase{justify-content:center}
+  .tq-lead .floating-ea-photo-wrap{flex:0 1 clamp(120px,24svh,220px)}
+}
