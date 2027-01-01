@@ -3272,3 +3272,19 @@ body[data-page="products"] .hero,body[data-page="referrals"] .hero,body[data-pag
 @media (min-width:900px){.home-partner .home-stage-inner{grid-template-columns:1fr 1fr;align-items:stretch}}
 /* Phone: the dark first screen covers the whole display */
 @media (max-width:600px){.home-stage-inner.tq-lead{min-height:calc(100vh - 60px);align-content:space-between}}
+
+/* Phone: brokers always inside the first screen; dark cover still reaches the bottom */
+@media (max-width:600px){
+  .home-stage-band.band-shade-overview:has(.tq-lead){min-height:calc(100vh - 60px)}
+  .home-stage-inner.tq-lead{min-height:calc(100svh - 80px);padding:.8rem 0;gap:.5rem;align-content:space-between}
+  .tq-lead .home-hero-copy h1{font-size:clamp(1.6rem,min(7.6vw,4.6svh),2.5rem);margin-bottom:.4rem}
+  .tq-lead .home-hero-copy .subtitle{font-size:clamp(.86rem,min(3.9vw,2.2svh),1.05rem);line-height:1.45}
+  .tq-lead .floating-ea-showcase{gap:.35rem}
+  .tq-lead .floating-ea-photo-wrap{height:clamp(80px,17svh,200px)}
+  .tq-lead .floating-ea-words{min-height:0;gap:0}
+  .tq-lead .floating-ea-name{font-size:1.15rem}
+  .tq-lead .floating-ea-short-desc{font-size:.8rem;line-height:1.35}
+  .lead-partners{padding-top:.5rem}
+  .lead-partners p{margin-bottom:.35rem}
+  .lead-partners img{width:30px;height:30px}
+}
